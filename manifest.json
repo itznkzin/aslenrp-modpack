@@ -1,7 +1,7 @@
 {
   "name": "Aslen RP",
   "version": "2026.12.04-2044",
-  "server": "localhost:25565",
+  "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
