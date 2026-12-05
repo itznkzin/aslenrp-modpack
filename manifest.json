@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "2026.12.04-2309",
+  "version": "2026.12.04-2312",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.19.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.19.0.jar",
-      "sha1": "70b055836b12e3990691806e2d7d8ad9675d7007",
-      "size": 456989,
+      "path": "mods/aslen-core-0.21.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.21.0.jar",
+      "sha1": "2e3e4c296778bfb551ca5a1d3fc13e0ff58814a9",
+      "size": 543041,
       "mode": "always"
     },
     {
