@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: https://mc-heads.net; style-src 'self'; script-src 'self'">
+  <title>Aslen RP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="vignette"></div>
+
+  <!-- TELA DE LOGIN -->
+  <section id="screen-login" class="screen">
+    <div class="card login-card">
+      <img class="logo-login" src="../../assets/logo.png" alt="Aslen RP">
+      <p class="subtitle">Escolha seu nick para entrar em Aslen</p>
+
+      <form id="login-form" autocomplete="off">
+        <input id="nick-input" type="text" maxlength="16" placeholder="Seu nick" spellcheck="false">
+        <p id="login-error" class="error" hidden></p>
+        <button type="submit" class="btn btn-gold">ENTRAR</button>
+      </form>
+      <p class="hint">Modo de teste: por enquanto o login é só com o nick.</p>
+    </div>
+  </section>
+
+  <!-- TELA PRINCIPAL -->
+  <section id="screen-home" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mini-crest" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 L60 12 V34 C60 52 47 64 32 70 C17 64 4 52 4 34 V12 Z"/></svg>
+        <span>ASLEN <b>RP</b></span>
+      </div>
+      <button id="btn-settings" class="icon-btn" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </header>
+
+    <main class="home">
+      <img class="logo-home" src="../../assets/logo.png" alt="Aslen RP">
+      <p class="tagline">Sobreviva aos 100 andares!</p>
+    </main>
+
+    <footer class="playbar">
+      <div class="player">
+        <img id="avatar" alt="" src="">
+        <div>
+          <div class="label">Jogando como</div>
+          <div id="player-nick" class="nick"></div>
+          <button id="btn-logout" class="link">Trocar nick</button>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div id="status-text" class="status">Pronto para jogar</div>
+        <div class="bar"><div id="bar-fill" class="fill"></div></div>
+      </div>
+
+      <button id="btn-play" class="btn btn-gold btn-play">JOGAR</button>
+    </footer>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <div id="settings-modal" class="modal" hidden>
+    <div class="card modal-card">
+      <h2>Configurações</h2>
+
+      <label class="field">
+        <span>Memória para o jogo: <b id="ram-value"></b></span>
+        <input id="ram-slider" type="range" min="2048" max="16384" step="512">
+        <small id="ram-hint"></small>
+      </label>
+
+      <div class="field">
+        <span>Skin</span>
+        <div class="skin-row">
+          <canvas id="skin-preview" width="64" height="64"></canvas>
+          <div class="skin-actions">
+            <div class="row" style="margin:0 0 8px">
+              <button id="btn-skin-choose" class="btn btn-dark">Escolher arquivo .png</button>
+              <button id="btn-skin-remove" class="btn btn-dark">Remover</button>
+            </div>
+            <label class="check"><input id="skin-slim" type="checkbox"> Braços finos (modelo Alex)</label>
+            <small id="skin-hint">Arquivo PNG de skin do Minecraft, 64x64. Vale para todos no servidor.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btn-open-game" class="btn btn-dark">Abrir pasta do jogo</button>
+        <button id="btn-open-logs" class="btn btn-dark">Abrir logs</button>
+      </div>
+
+      <div class="row end">
+        <span id="app-version" class="muted"></span>
+        <button id="btn-close-settings" class="btn btn-gold">SALVAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
