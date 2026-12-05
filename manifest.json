@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "2026.12.04-2229",
+  "version": "2026.12.04-2309",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -18,6 +18,13 @@
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/fabric-api-0.92.12%2B1.20.1.jar",
       "sha1": "3e9cdd3e2f827ca9a259df9eb8e31949437b6bd4",
       "size": 2137232,
+      "mode": "always"
+    },
+    {
+      "path": "mods/emi-1.1.24+1.20.1+fabric.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/emi-1.1.24%2B1.20.1%2Bfabric.jar",
+      "sha1": "fe02a2fa876cf7a651db39af12d3d2c02d0ae397",
+      "size": 1124008,
       "mode": "always"
     }
   ],
