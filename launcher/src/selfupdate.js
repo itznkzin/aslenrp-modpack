@@ -2,7 +2,7 @@
 // O .exe nunca muda, então o Windows não volta a bloquear.
 const path = require('node:path');
 const fs = require('node:fs');
-const { fetchJson, downloadFile, sha1OfFile } = require('./download');
+const { fetchManifest, downloadFile, sha1OfFile } = require('./download');
 
 const APP_ROOT = path.join(__dirname, '..');
 
@@ -17,7 +17,7 @@ function safe(rel) {
 async function checkLauncherUpdate(manifestUrl, currentVersion) {
   if (!manifestUrl) return false;
   const manifest = await Promise.race([
-    fetchJson(`${manifestUrl}${manifestUrl.includes('?') ? '&' : '?'}t=${Date.now()}`),
+    fetchManifest(manifestUrl),
     new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
   ]);
   const info = manifest && manifest.launcher;

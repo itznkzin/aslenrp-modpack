@@ -29,7 +29,7 @@
     }
   ],
   "launcher": {
-    "version": "0.3.2",
+    "version": "0.3.3",
     "files": [
       {
         "path": "src/config.js",
@@ -39,7 +39,7 @@
       {
         "path": "src/download.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/download.js",
-        "sha1": "d465df99febb4d183af7861313fbe9eb26fd234e"
+        "sha1": "01481fcf63d801f5a7fe708f9ee2f25e1a92be4d"
       },
       {
         "path": "src/fabric.js",
@@ -64,7 +64,7 @@
       {
         "path": "src/modpack.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/modpack.js",
-        "sha1": "4d9d7ca1488c4c68aa4e3b88fae59df793d3e4c5"
+        "sha1": "8b42571be4620210d0cf93d969542e003af720a6"
       },
       {
         "path": "src/preload.js",
@@ -74,7 +74,7 @@
       {
         "path": "src/selfupdate.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/selfupdate.js",
-        "sha1": "9512d0591dd2f76d4f0ea86bde2ceb74883943bb"
+        "sha1": "9cae9ba4717a5ef8c5c79bc7e8adcc2cd37a9f78"
       },
       {
         "path": "src/settings.js",

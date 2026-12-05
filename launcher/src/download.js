@@ -82,4 +82,18 @@ async function runPool(items, limit, worker) {
   await Promise.all(runners);
 }
 
-module.exports = { fetchJson, downloadFile, sha1OfFile, runPool };
+// Lê a lista oficial direto da API do GitHub (sem o atraso de ~5 min do raw.githubusercontent).
+// Se a API falhar (limite de acessos), usa o link normal.
+async function fetchManifest(rawUrl) {
+  const m = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/.exec(rawUrl);
+  if (m) {
+    try {
+      const api = `https://api.github.com/repos/${m[1]}/${m[2]}/contents/${m[4]}?ref=${m[3]}`;
+      const res = await fetch(api, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/vnd.github.raw+json' } });
+      if (res.ok) return await res.json();
+    } catch { /* cai no link normal */ }
+  }
+  return fetchJson(`${rawUrl}${rawUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
+}
+
+module.exports = { fetchManifest, fetchJson, downloadFile, sha1OfFile, runPool };

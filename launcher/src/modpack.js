@@ -12,7 +12,7 @@
 // mode "always" = sempre igual ao oficial; mode "once" = só na primeira instalação.
 const fs = require('node:fs');
 const path = require('node:path');
-const { fetchJson, downloadFile, sha1OfFile, runPool } = require('./download');
+const { fetchManifest, downloadFile, sha1OfFile, runPool } = require('./download');
 
 function statePath(gameRoot) {
   return path.join(gameRoot, '.launcher', 'installed.json');
@@ -52,7 +52,7 @@ async function isUpToDate(full, entry, cachedSha1) {
 
 async function syncModpack(gameRoot, manifestUrl, onStatus) {
   onStatus({ phase: 'modpack', text: 'Verificando atualizações do modpack...', progress: null });
-  const manifest = await fetchJson(`${manifestUrl}${manifestUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
+  const manifest = await fetchManifest(manifestUrl);
   if (!manifest || !Array.isArray(manifest.files)) throw new Error('A lista do modpack (manifest.json) está inválida.');
 
   const state = readState(gameRoot);
