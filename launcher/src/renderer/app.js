@@ -168,7 +168,7 @@ $('btn-skin-choose').addEventListener('click', async () => {
   if (!res.ok) { if (res.error) skinHint(res.error, true); return; }
   currentSkin = res.skin;
   refreshSkinUi();
-  skinHint('Skin salva! Ela aparece da próxima vez que você entrar no servidor.');
+  skinHint('Skin salva! Se o jogo estiver aberto, ela troca em poucos segundos.');
 });
 $('btn-skin-remove').addEventListener('click', async () => {
   currentSkin = await window.launcher.removeSkin();
