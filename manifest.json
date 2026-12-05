@@ -1,0 +1,24 @@
+{
+  "name": "Aslen RP",
+  "version": "2026.12.04-2044",
+  "server": "localhost:25565",
+  "strictFolders": [
+    "mods"
+  ],
+  "files": [
+    {
+      "path": "mods/aslen-core-0.16.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.16.0.jar",
+      "sha1": "12f0dc64d32349d4ddd88660a1dfedd5feabc74a",
+      "size": 391685,
+      "mode": "always"
+    },
+    {
+      "path": "mods/fabric-api-0.92.12+1.20.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/fabric-api-0.92.12%2B1.20.1.jar",
+      "sha1": "3e9cdd3e2f827ca9a259df9eb8e31949437b6bd4",
+      "size": 2137232,
+      "mode": "always"
+    }
+  ]
+}
