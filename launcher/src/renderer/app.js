@@ -105,12 +105,13 @@ async function init() {
 
   const settings = await window.launcher.getSettings();
   currentSkin = await window.launcher.getSkin();
-  if (settings.nick) {
+  if (settings.nick && settings.senha) {
     setNick(settings.nick);
     show('home');
   } else {
     show('login');
-    $('nick-input').focus();
+    if (settings.nick) { $('nick-input').value = settings.nick; $('senha-input').focus(); }
+    else $('nick-input').focus();
   }
 
   window.launcher.onStatus(setStatus);
@@ -119,7 +120,8 @@ async function init() {
 // ---------- Login ----------
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const result = await window.launcher.login($('nick-input').value);
+  const result = await window.launcher.login($('nick-input').value, $('senha-input').value);
+  $('senha-input').value = '';
   const err = $('login-error');
   if (!result.ok) {
     err.textContent = result.error;

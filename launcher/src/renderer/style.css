@@ -69,7 +69,7 @@ body {
 .subtitle { color: var(--muted); margin: 8px 0 22px; }
 .hint { color: var(--muted); font-size: 12px; margin: 16px 0 0; }
 
-input[type="text"] {
+input[type="text"], input[type="password"] {
   width: 100%;
   padding: 13px 14px;
   font-size: 16px;
@@ -81,7 +81,7 @@ input[type="text"] {
   text-align: center;
   user-select: text;
 }
-input[type="text"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,164,65,0.18); }
+input[type="text"]:focus, input[type="password"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,164,65,0.18); }
 .error { color: var(--danger); font-size: 13px; margin: 10px 0 0; }
 
 /* ---------- Botões ---------- */

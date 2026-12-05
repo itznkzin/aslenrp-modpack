@@ -5,7 +5,7 @@ contextBridge.exposeInMainWorld('launcher', {
   info: () => ipcRenderer.invoke('app:info'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (partial) => ipcRenderer.invoke('settings:save', partial),
-  login: (nick) => ipcRenderer.invoke('auth:login', nick),
+  login: (nick, senha) => ipcRenderer.invoke('auth:login', nick, senha),
   logout: () => ipcRenderer.invoke('auth:logout'),
   play: () => ipcRenderer.invoke('game:play'),
   openFolder: (which) => ipcRenderer.invoke('folders:open', which),

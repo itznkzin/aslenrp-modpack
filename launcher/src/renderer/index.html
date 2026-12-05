@@ -15,14 +15,15 @@
   <section id="screen-login" class="screen">
     <div class="card login-card">
       <img class="logo-login" src="../../assets/logo.png" alt="Aslen RP">
-      <p class="subtitle">Escolha seu nick para entrar em Aslen</p>
+      <p class="subtitle">Entre na sua conta de Aslen</p>
 
       <form id="login-form" autocomplete="off">
-        <input id="nick-input" type="text" maxlength="16" placeholder="Seu nick" spellcheck="false">
+        <input id="nick-input" type="text" maxlength="16" placeholder="Nick" spellcheck="false">
+        <input id="senha-input" type="password" maxlength="32" placeholder="Senha" style="margin-top:10px">
         <p id="login-error" class="error" hidden></p>
         <button type="submit" class="btn btn-gold">ENTRAR</button>
       </form>
-      <p class="hint">Modo de teste: por enquanto o login é só com o nick.</p>
+      <p class="hint">Primeira vez? Escolha um nick e uma senha: a conta é criada quando você entrar no servidor.</p>
     </div>
   </section>
 
@@ -49,7 +50,7 @@
         <div>
           <div class="label">Jogando como</div>
           <div id="player-nick" class="nick"></div>
-          <button id="btn-logout" class="link">Trocar nick</button>
+          <button id="btn-logout" class="link">Sair da conta</button>
         </div>
       </div>
 

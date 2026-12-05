@@ -1,5 +1,5 @@
 // Processo principal do launcher Aslen RP (Electron).
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, safeStorage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 
@@ -75,20 +75,39 @@ ipcMain.handle('app:info', () => ({
   totalRamMb: Math.floor(require('node:os').totalmem() / 1024 / 1024)
 }));
 
-ipcMain.handle('settings:get', () => settings.get());
-ipcMain.handle('settings:save', (_e, partial) => settings.save(partial));
+ipcMain.handle('settings:get', () => { const s = settings.get(); return { ...s, senha: s.senha ? true : false }; });
+ipcMain.handle('settings:save', (_e, partial) => { const { senha, nick, ...rest } = partial || {}; const s = settings.save(rest); return { ...s, senha: !!s.senha }; });
 
-ipcMain.handle('auth:login', (_e, nick) => {
+// A senha fica guardada criptografada pelo Windows (só esse usuário do PC consegue ler).
+function encryptPassword(pw) {
+  if (safeStorage.isEncryptionAvailable()) return 'enc:' + safeStorage.encryptString(pw).toString('base64');
+  return 'b64:' + Buffer.from(pw, 'utf8').toString('base64');
+}
+
+function decryptPassword(stored) {
+  if (!stored) return '';
+  try {
+    if (stored.startsWith('enc:')) return safeStorage.decryptString(Buffer.from(stored.slice(4), 'base64'));
+    if (stored.startsWith('b64:')) return Buffer.from(stored.slice(4), 'base64').toString('utf8');
+  } catch { /* senha ilegível: pede de novo */ }
+  return '';
+}
+
+ipcMain.handle('auth:login', (_e, nick, senha) => {
   const clean = String(nick || '').trim();
   if (!/^[A-Za-z0-9_]{3,16}$/.test(clean)) {
     return { ok: false, error: 'O nick precisa ter de 3 a 16 caracteres: letras, números ou _' };
   }
-  settings.save({ nick: clean });
+  const pw = String(senha || '');
+  if (pw.length < 4 || pw.length > 32 || /\s/.test(pw)) {
+    return { ok: false, error: 'A senha precisa ter de 4 a 32 caracteres, sem espaços.' };
+  }
+  settings.save({ nick: clean, senha: encryptPassword(pw) });
   return { ok: true, nick: clean };
 });
 
 ipcMain.handle('auth:logout', () => {
-  settings.save({ nick: '' });
+  settings.save({ nick: '', senha: '' });
   return { ok: true };
 });
 
@@ -96,6 +115,14 @@ ipcMain.handle('game:play', async () => {
   if (game.isRunning()) return { ok: false, error: 'O jogo já está aberto.' };
   const s = settings.get();
   if (!s.nick) return { ok: false, error: 'Faça login primeiro.' };
+  const senha = decryptPassword(s.senha);
+  if (!senha) return { ok: false, error: 'Entre de novo com seu nick e senha (clique em "Sair da conta").' };
+
+  // Entrega a senha pro jogo num arquivo que o mod lê e apaga assim que o Minecraft abre.
+  try {
+    fs.mkdirSync(game.gameDir(), { recursive: true });
+    fs.writeFileSync(path.join(game.gameDir(), '.aslen-login'), Buffer.from(senha, 'utf8').toString('base64'));
+  } catch { /* sem o arquivo, o jogador digita /login no jogo */ }
 
   try {
     await game.play({
