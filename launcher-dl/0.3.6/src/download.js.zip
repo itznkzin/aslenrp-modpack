@@ -38,7 +38,8 @@ async function downloadOnce(url, dest, expectedSha1, onBytes) {
   });
   await pipeline(Readable.fromWeb(res.body), meter, fs.createWriteStream(tmp));
 
-  const expectedLen = Number(res.headers.get('content-length')) || 0;
+  // Com compressão (gzip), o content-length é do arquivo comprimido: não dá para comparar.
+  const expectedLen = res.headers.get('content-encoding') ? 0 : (Number(res.headers.get('content-length')) || 0);
   const onDisk = fs.statSync(tmp).size;
   if ((expectedLen && total !== expectedLen) || onDisk !== total) {
     fs.rmSync(tmp, { force: true });
