@@ -29,7 +29,7 @@
     }
   ],
   "launcher": {
-    "version": "0.3.4",
+    "version": "0.3.5",
     "files": [
       {
         "path": "src/config.js",
@@ -39,7 +39,7 @@
       {
         "path": "src/download.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/download.js",
-        "sha1": "01481fcf63d801f5a7fe708f9ee2f25e1a92be4d"
+        "sha1": "ff1828748e7593ee1ef22ea8cbc4083a965ef953"
       },
       {
         "path": "src/fabric.js",
@@ -59,7 +59,7 @@
       {
         "path": "src/main.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/main.js",
-        "sha1": "2847d700b653cd66207dd00f05da1fbd266c8c8a"
+        "sha1": "4ea730cf1092e0469301ffe3b367507edf8682a0"
       },
       {
         "path": "src/modpack.js",
@@ -69,7 +69,7 @@
       {
         "path": "src/preload.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/preload.js",
-        "sha1": "0b95b257c951da4af89438439e5e237841675c31"
+        "sha1": "b7dc179b6942a49b28787f3388adb99ea4b942f3"
       },
       {
         "path": "src/selfupdate.js",
@@ -84,17 +84,17 @@
       {
         "path": "src/renderer/app.js",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/renderer/app.js",
-        "sha1": "ccc3fd519d50e1fb99510a2c8366c345faf47dc6"
+        "sha1": "29124fb883f61f653b7cccd44452b04990d7d0ba"
       },
       {
         "path": "src/renderer/index.html",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/renderer/index.html",
-        "sha1": "b310d2c2749a3361fabdc425ce648da3d8f43be2"
+        "sha1": "178fa95587aa65e7f7b61c90e134466277eac46f"
       },
       {
         "path": "src/renderer/style.css",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher/src/renderer/style.css",
-        "sha1": "ce23deca3685df3928a01e1eacd49e49314fc039"
+        "sha1": "d625a0f9055adcde079e1807978dda7d78d5535c"
       },
       {
         "path": "assets/icon.png",

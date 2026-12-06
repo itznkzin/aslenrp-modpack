@@ -84,9 +84,28 @@ async function runPool(items, limit, worker) {
 
 // Lê a lista oficial direto da API do GitHub (sem o atraso de ~5 min do raw.githubusercontent).
 // Se a API falhar (limite de acessos), usa o link normal.
+/** Commit mais novo do branch, lido do próprio git do GitHub (sem limite por hora e sem cache). */
+async function latestCommit(owner, repo, branch) {
+  const res = await fetch(`https://github.com/${owner}/${repo}.git/info/refs?service=git-upload-pack`, {
+    headers: { 'User-Agent': USER_AGENT }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const txt = await res.text();
+  const m = new RegExp(`([0-9a-f]{40}) refs/heads/${branch}\\b`).exec(txt);
+  if (!m) throw new Error('branch não encontrado');
+  return m[1];
+}
+
 async function fetchManifest(rawUrl) {
   const m = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/.exec(rawUrl);
   if (m) {
+    // 1) Pelo commit mais novo: o link com o código do commit nunca vem de cache velho.
+    try {
+      const sha = await latestCommit(m[1], m[2], m[3]);
+      const res = await fetch(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${sha}/${m[4]}`, { headers: { 'User-Agent': USER_AGENT } });
+      if (res.ok) return await res.json();
+    } catch { /* tenta a API */ }
+    // 2) API do GitHub (tem limite de 60 consultas por hora por IP)
     try {
       const api = `https://api.github.com/repos/${m[1]}/${m[2]}/contents/${m[4]}?ref=${m[3]}`;
       const res = await fetch(api, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/vnd.github.raw+json' } });

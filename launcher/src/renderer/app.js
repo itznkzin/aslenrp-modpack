@@ -68,7 +68,20 @@ function skinHint(text, isError) {
   h.classList.toggle('error', !!isError);
 }
 
+async function atualizarVersoes() {
+  const el = $('versoes');
+  if (!el) return;
+  el.textContent = `Launcher v${info.version}`;
+  try {
+    const { instalada, nova } = await window.launcher.modpackInfo();
+    let t = `Launcher v${info.version}  ·  Aslen Core v${instalada || nova || '?'}`;
+    if (nova && instalada && nova !== instalada) t += `  ·  nova versão v${nova}: clique em Jogar`;
+    el.textContent = t;
+  } catch { /* mostra só o launcher */ }
+}
+
 function setStatus({ phase, text, progress }) {
+  if (phase === 'running' || phase === 'idle') atualizarVersoes();
   const status = $('status-text');
   const fill = $('bar-fill');
   status.textContent = text || '';
@@ -102,6 +115,7 @@ async function init() {
   info = await window.launcher.info();
   document.title = info.serverName;
   $('app-version').textContent = `Launcher v${info.version}`;
+  atualizarVersoes();
 
   const settings = await window.launcher.getSettings();
   currentSkin = await window.launcher.getSkin();

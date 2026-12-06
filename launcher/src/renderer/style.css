@@ -185,3 +185,5 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
 .check input { accent-color: var(--gold); }
 #skin-hint.error { color: var(--danger); }
 .modal-card { max-height: calc(100vh - 40px); overflow-y: auto; }
+
+.versoes { color: rgba(232,192,98,.65); font-size: 13px; letter-spacing: .06em; margin: 14px 0 0 4px; font-family: inherit; }

@@ -75,6 +75,26 @@ ipcMain.handle('app:info', () => ({
   totalRamMb: Math.floor(require('node:os').totalmem() / 1024 / 1024)
 }));
 
+// Versão do mod Aslen Core instalada e a mais nova publicada
+ipcMain.handle('modpack:info', async () => {
+  const achar = (paths) => {
+    for (const p of paths) { const m = /aslen-core-([^/\\]+)\.jar$/.exec(p); if (m) return m[1]; }
+    return null;
+  };
+  let instalada = null, nova = null;
+  try {
+    const inst = JSON.parse(fs.readFileSync(path.join(game.gameDir(), '.launcher', 'installed.json'), 'utf8'));
+    instalada = achar(Object.keys(inst.files || {}));
+  } catch { /* ainda não instalou */ }
+  try {
+    const { fetchManifest } = require('./download');
+    const man = await fetchManifest(config.manifestUrl);
+    const lista = man.files || man.mods || [];
+    nova = achar(lista.map((f) => f.path || ''));
+  } catch { /* sem internet */ }
+  return { instalada, nova };
+});
+
 ipcMain.handle('settings:get', () => { const s = settings.get(); return { ...s, senha: s.senha ? true : false }; });
 ipcMain.handle('settings:save', (_e, partial) => { const { senha, nick, ...rest } = partial || {}; const s = settings.save(rest); return { ...s, senha: !!s.senha }; });
 
