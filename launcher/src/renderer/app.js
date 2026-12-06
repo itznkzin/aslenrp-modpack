@@ -1,4 +1,4 @@
-// Interface do launcher: login por nick, botão Jogar e configurações.
+// Interface do launcher: login, status do servidor, novidades, botão Jogar e ajustes.
 const $ = (id) => document.getElementById(id);
 
 const screens = { login: $('screen-login'), home: $('screen-home') };
@@ -74,10 +74,100 @@ async function atualizarVersoes() {
   el.textContent = `Launcher v${info.version}`;
   try {
     const { instalada, nova } = await window.launcher.modpackInfo();
-    let t = `Launcher v${info.version}  ·  Aslen Core v${instalada || nova || '?'}`;
-    if (nova && instalada && nova !== instalada) t += `  ·  nova versão v${nova}: clique em Jogar`;
+    let t = `Launcher v${info.version}\nAslen Core v${instalada || nova || '?'}`;
+    if (nova && instalada && nova !== instalada) t += `\nNova versão v${nova}: clique em Jogar`;
     el.textContent = t;
   } catch { /* mostra só o launcher */ }
+}
+
+// ---------- Status do servidor ----------
+function hora() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+async function atualizarStatus() {
+  let st = { online: false };
+  try { st = await window.launcher.serverStatus(); } catch { /* offline */ }
+  const sub = $('st-online-sub');
+  $('st-online').textContent = st.online ? 'Online' : 'Offline';
+  sub.textContent = st.online ? 'ATIVO' : 'FORA DO AR';
+  sub.className = 'stat-sub ' + (st.online ? 'ok' : 'off');
+  $('st-players').textContent = st.online ? `${st.players} / ${st.max}` : '-';
+  $('st-ping').textContent = st.online && typeof st.ping === 'number' ? `${st.ping} ms` : '-';
+  $('st-ping-sub').textContent = `ATUALIZADO ${hora()}`;
+}
+
+// ---------- Novidades e comunidade ----------
+const ICONES = {
+  discord: 'M20 5.5A17 17 0 0 0 15.8 4l-.5 1a15.6 15.6 0 0 0-6.6 0l-.5-1A17 17 0 0 0 4 5.5C1.4 9.4.7 13.2 1 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 12 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8A17 17 0 0 0 23 17c.4-4.4-.7-8.2-3-11.5zM8.5 14.6c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z',
+  whatsapp: 'M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8a11 11 0 0 1-4.4-4c-.6-.8-1.1-1.9-1.1-2.9s.6-1.6.8-1.8c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 3.8 3.3c.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.4.2.5.3 0 .1 0 .7-.2 1.4z',
+  instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.2 3.2 0 0 1 4.9 17.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.7 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z',
+  youtube: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z',
+  tiktok: 'M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z'
+};
+const NOMES = { discord: ['Discord', 'SUPORTE'], whatsapp: ['WhatsApp', 'COMUNIDADE'], instagram: ['Instagram', 'NOVIDADES'], youtube: ['YouTube', 'VÍDEOS'], tiktok: ['TikTok', 'CLIPES'] };
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function svgIcon(d) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg'); s.setAttribute('viewBox', '0 0 24 24');
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); s.appendChild(p);
+  return s;
+}
+
+async function carregarNovidades() {
+  let dados = { news: [], links: {}, banner: null };
+  try { dados = await window.launcher.news(); } catch { /* sem internet */ }
+
+  if (dados.banner) {
+    if (dados.banner.tag) document.querySelector('.banner-tag').textContent = dados.banner.tag;
+    if (dados.banner.titulo) $('banner-titulo').textContent = dados.banner.titulo;
+    if (dados.banner.subtitulo) $('banner-sub').textContent = dados.banner.subtitulo;
+    if (dados.banner.texto) $('banner-texto').textContent = dados.banner.texto;
+  }
+
+  const box = $('community-links');
+  const links = Object.entries(dados.links || {}).filter(([k, v]) => ICONES[k] && /^https:\/\//.test(v));
+  if (links.length) {
+    box.replaceChildren();
+    for (const [k, url] of links) {
+      const b = el('button', 'comm-btn');
+      b.appendChild(svgIcon(ICONES[k]));
+      b.appendChild(el('span', null, NOMES[k][0]));
+      b.appendChild(el('small', null, NOMES[k][1]));
+      b.addEventListener('click', () => window.launcher.openUrl(url));
+      box.appendChild(b);
+    }
+  }
+
+  const list = $('news-list');
+  list.replaceChildren();
+  const news = (dados.news || []).slice(0, 12);
+  if (!news.length) {
+    const c = el('div', 'card news');
+    c.appendChild(el('p', 'muted small', 'Nenhuma novidade por enquanto.'));
+    list.appendChild(c);
+    return;
+  }
+  for (const n of news) {
+    const c = el('div', 'card news');
+    const top = el('div', 'news-top');
+    const tipo = String(n.tag || 'ATUALIZAÇÃO');
+    const tag = el('span', 'news-tag', tipo.toUpperCase());
+    if (/evento/i.test(tipo)) tag.classList.add('evento');
+    if (/aviso/i.test(tipo)) tag.classList.add('aviso');
+    top.appendChild(tag);
+    top.appendChild(el('span', 'news-date', n.data || ''));
+    c.appendChild(top);
+    if (n.titulo) c.appendChild(el('h3', null, n.titulo));
+    if (n.texto) c.appendChild(el('p', null, n.texto));
+    list.appendChild(c);
+  }
 }
 
 function setStatus({ phase, text, progress }) {
@@ -129,6 +219,9 @@ async function init() {
   }
 
   window.launcher.onStatus(setStatus);
+  atualizarStatus();
+  setInterval(atualizarStatus, 30000);
+  carregarNovidades();
 }
 
 // ---------- Login ----------
@@ -198,6 +291,13 @@ $('ram-slider').addEventListener('input', (e) => {
   $('ram-value').textContent = formatGb(Number(e.target.value));
 });
 $('btn-settings').addEventListener('click', openSettings);
+$('nav-pasta').addEventListener('click', () => window.launcher.openFolder('game'));
+$('nav-inicio').addEventListener('click', () => { $('news-list').scrollTop = 0; });
+$('nav-novidades').addEventListener('click', () => {
+  const lista = $('news-list');
+  lista.scrollTop = 0;
+  lista.classList.remove('pulse'); void lista.offsetWidth; lista.classList.add('pulse');
+});
 $('btn-close-settings').addEventListener('click', async () => {
   await window.launcher.saveSettings({ ramMb: Number($('ram-slider').value) });
   $('settings-modal').hidden = true;

@@ -11,12 +11,12 @@ let win = null;
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1080,
-    height: 640,
-    minWidth: 900,
-    minHeight: 560,
+    width: 1280,
+    height: 760,
+    minWidth: 1100,
+    minHeight: 680,
     resizable: true,
-    backgroundColor: '#0f0c0a',
+    backgroundColor: '#070b18',
     title: config.serverName,
     autoHideMenuBar: true,
     icon: fs.existsSync(path.join(__dirname, '..', 'assets', 'icon.png'))
@@ -76,6 +76,30 @@ ipcMain.handle('app:info', () => ({
 }));
 
 // Versão do mod Aslen Core instalada e a mais nova publicada
+// Status do servidor (online, jogadores, ping) e novidades do manifest.
+let manifestCache = null, manifestCacheEm = 0;
+async function manifestRecente() {
+  if (manifestCache && Date.now() - manifestCacheEm < 60_000) return manifestCache;
+  const { fetchManifest } = require('./download');
+  manifestCache = await fetchManifest(config.manifestUrl);
+  manifestCacheEm = Date.now();
+  return manifestCache;
+}
+ipcMain.handle('server:status', async () => {
+  let endereco = `${config.serverHost}:${config.serverPort}`;
+  try { const m = await manifestRecente(); if (m && typeof m.server === 'string' && m.server.trim()) endereco = m.server.trim(); } catch { /* usa o config */ }
+  try { return await require('./status').consultar(endereco); } catch { return { online: false }; }
+});
+ipcMain.handle('news:get', async () => {
+  try {
+    const m = await manifestRecente();
+    return { news: Array.isArray(m.news) ? m.news : [], links: m.links || {}, banner: m.banner || null };
+  } catch { return { news: [], links: {}, banner: null }; }
+});
+ipcMain.handle('open:url', (_e, url) => {
+  if (typeof url === 'string' && /^https:\/\//.test(url)) shell.openExternal(url);
+});
+
 ipcMain.handle('modpack:info', async () => {
   const achar = (paths) => {
     for (const p of paths) { const m = /aslen-core-([^/\\]+)\.jar$/.exec(p); if (m) return m[1]; }

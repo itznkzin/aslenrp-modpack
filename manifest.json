@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "2026.12.06-1306",
+  "version": "2026.12.06-1313",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -29,83 +29,126 @@
     }
   ],
   "launcher": {
-    "version": "0.3.6",
+    "version": "0.4.0",
     "files": [
       {
         "path": "src/config.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/config.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/config.js.zip",
         "sha1": "61e7a46bc0668912ab76f627b2a488892efbae5e"
       },
       {
         "path": "src/download.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/download.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/download.js.zip",
         "sha1": "edca900e2a9fe445a6bd97e7b6da15e08ca2a066"
       },
       {
         "path": "src/fabric.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/fabric.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/fabric.js.zip",
         "sha1": "8e04ac32e4bd08e0e7a84bc6a6aceea6423361fd"
       },
       {
         "path": "src/game.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/game.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/game.js.zip",
         "sha1": "39fd4eac8a7d43892abe6528e3d59f621b0c9582"
       },
       {
         "path": "src/java.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/java.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/java.js.zip",
         "sha1": "e00f1358666b472ac65810436af5b5ba7a6839b4"
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/main.js.zip",
-        "sha1": "4ea730cf1092e0469301ffe3b367507edf8682a0"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/main.js.zip",
+        "sha1": "96a4aa344ac9b9634720911368e353558833128c"
       },
       {
         "path": "src/modpack.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/modpack.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/modpack.js.zip",
         "sha1": "8b42571be4620210d0cf93d969542e003af720a6"
       },
       {
         "path": "src/preload.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/preload.js.zip",
-        "sha1": "b7dc179b6942a49b28787f3388adb99ea4b942f3"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/preload.js.zip",
+        "sha1": "5e33cb19c951869e74c7266025fc5d9d37b5edae"
       },
       {
         "path": "src/selfupdate.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/selfupdate.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/selfupdate.js.zip",
         "sha1": "9cae9ba4717a5ef8c5c79bc7e8adcc2cd37a9f78"
       },
       {
         "path": "src/settings.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/settings.js.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/settings.js.zip",
         "sha1": "d70c064460527a3227c190a5659883912a156d60"
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/renderer/app.js.zip",
-        "sha1": "29124fb883f61f653b7cccd44452b04990d7d0ba"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/app.js.zip",
+        "sha1": "5fa70ee548590f6b9a5c033fb2ec634672e4ff45"
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/renderer/index.html.zip",
-        "sha1": "178fa95587aa65e7f7b61c90e134466277eac46f"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/index.html.zip",
+        "sha1": "2c3504ecc4792b4930f9c7ea2cd373876ce7446b"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/src/renderer/style.css.zip",
-        "sha1": "d625a0f9055adcde079e1807978dda7d78d5535c"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/style.css.zip",
+        "sha1": "f8aa2dc25dd4c132e5f311e9cc4eae0f7176dbbc"
       },
       {
         "path": "assets/icon.png",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/assets/icon.png.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/assets/icon.png.zip",
         "sha1": "78e12a0b34ccc8ff959308e319ef141cb0d0b60e"
       },
       {
         "path": "assets/logo.png",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.3.6/assets/logo.png.zip",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/assets/logo.png.zip",
         "sha1": "1d91fabc4bc11bd7d260d1d241725406adad9561"
+      },
+      {
+        "path": "src/status.js",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/status.js.zip",
+        "sha1": "9f3b834435f6736021a5ae3da821572413b94011"
+      },
+      {
+        "path": "src/renderer/fundo.png",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/fundo.png.zip",
+        "sha1": "876bd78aa3c393f226c57c5d89bad329705c4767"
       }
     ]
-  }
+  },
+  "banner": {
+    "tag": "ANDAR ATUAL",
+    "titulo": "Andar 1",
+    "subtitulo": "Planícies do Despertar",
+    "texto": "Derrote Gorvak no topo da torre para liberar o próximo andar."
+  },
+  "links": {},
+  "news": [
+    {
+      "tag": "Atualização",
+      "data": "06/12",
+      "titulo": "Launcher novo!",
+      "texto": "Visual novo, status do servidor ao vivo (online, jogadores e ping) e novidades direto aqui no launcher."
+    },
+    {
+      "tag": "Atualização",
+      "data": "06/12",
+      "titulo": "O aço chegou ao Aslen",
+      "texto": "Fornalha de tijolo, aço na bigorna e minigame de 5 golpes. Só o Ferreiro nível 2 forja aço bom.\n\nAdaga e Espada de Aço têm habilidades na tecla Z: Lâmina Envenenada e Corte Perfurante."
+    },
+    {
+      "tag": "Evento",
+      "data": "06/12",
+      "titulo": "Andar 1 em construção",
+      "texto": "As Planícies do Despertar estão quase prontas: lago, rio, floresta, a cidade inicial e a torre de Gorvak no centro."
+    },
+    {
+      "tag": "Aviso",
+      "data": "06/12",
+      "titulo": "Dummy de Treino",
+      "texto": "Suporte de armadura + fardo de feno. Bata nele para ver seu dano e DPS."
+    }
+  ]
 }
