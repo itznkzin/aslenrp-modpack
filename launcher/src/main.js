@@ -9,6 +9,42 @@ const game = require('./game');
 
 let win = null;
 
+const ICO = path.join(__dirname, '..', 'assets', 'icon.ico');
+const PNG = path.join(__dirname, '..', 'assets', 'icon.png');
+
+function iconeDaJanela() {
+  if (process.platform === 'win32' && fs.existsSync(ICO)) return ICO;
+  return fs.existsSync(PNG) ? PNG : undefined;
+}
+
+// O .exe continua o mesmo (para o Windows não bloquear); quem mostra o ícone certo são os atalhos.
+// Todo atalho que abre este launcher (área de trabalho, menu Iniciar e barra de tarefas) passa a usar o icon.ico.
+function consertarAtalhos() {
+  if (process.platform !== 'win32' || !fs.existsSync(ICO)) return;
+  const exe = path.resolve(process.execPath).toLowerCase();
+  const appData = app.getPath('appData');
+  const pastas = [
+    app.getPath('desktop'),
+    path.join(app.getPath('home'), 'Desktop'),
+    path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs'),
+    path.join(appData, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar')
+  ];
+  for (const pasta of new Set(pastas)) {
+    let nomes = [];
+    try { nomes = fs.readdirSync(pasta); } catch { continue; }
+    for (const nome of nomes) {
+      if (!nome.toLowerCase().endsWith('.lnk')) continue;
+      const lnk = path.join(pasta, nome);
+      try {
+        const info = shell.readShortcutLink(lnk);
+        if (!info.target || path.resolve(info.target).toLowerCase() !== exe) continue;
+        if (info.icon && path.resolve(info.icon).toLowerCase() === ICO.toLowerCase()) continue;
+        shell.writeShortcutLink(lnk, 'update', { icon: ICO, iconIndex: 0 });
+      } catch { /* atalho de outro programa ou sem permissão: ignora */ }
+    }
+  }
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1280,
@@ -19,9 +55,7 @@ function createWindow() {
     backgroundColor: '#070b18',
     title: config.serverName,
     autoHideMenuBar: true,
-    icon: fs.existsSync(path.join(__dirname, '..', 'assets', 'icon.png'))
-      ? path.join(__dirname, '..', 'assets', 'icon.png')
-      : undefined,
+    icon: iconeDaJanela(),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -55,6 +89,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(async () => {
+    try { consertarAtalhos(); } catch { /* nunca impede o launcher de abrir */ }
     try {
       const { checkLauncherUpdate } = require('./selfupdate');
       if (await checkLauncherUpdate(config.manifestUrl, app.getVersion())) {
