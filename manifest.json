@@ -29,7 +29,7 @@
     }
   ],
   "launcher": {
-    "version": "0.4.1",
+    "version": "0.4.2",
     "files": [
       {
         "path": "src/config.js",
@@ -58,8 +58,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.1/src/main.js.zip",
-        "sha1": "8d8f222741d8b96fe356c469f7fece78750b0101"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.2/src/main.js.zip",
+        "sha1": "80080a25fe874530f7da987edb15913715d189e2"
       },
       {
         "path": "src/modpack.js",
@@ -126,28 +126,28 @@
   "banner": {
     "tag": "ANDAR ATUAL",
     "titulo": "Andar 1",
-    "subtitulo": "Plan\u00edcies do Despertar",
-    "texto": "Derrote Gorvak no topo da torre para liberar o pr\u00f3ximo andar."
+    "subtitulo": "Planícies do Despertar",
+    "texto": "Derrote Gorvak no topo da torre para liberar o próximo andar."
   },
   "links": {},
   "news": [
     {
-      "tag": "Atualiza\u00e7\u00e3o",
+      "tag": "Atualização",
       "data": "06/12",
       "titulo": "Launcher novo!",
       "texto": "Visual novo, status do servidor ao vivo (online, jogadores e ping) e novidades direto aqui no launcher."
     },
     {
-      "tag": "Atualiza\u00e7\u00e3o",
+      "tag": "Atualização",
       "data": "06/12",
-      "titulo": "O a\u00e7o chegou ao Aslen",
-      "texto": "Fornalha de tijolo, a\u00e7o na bigorna e minigame de 5 golpes. S\u00f3 o Ferreiro n\u00edvel 2 forja a\u00e7o bom.\n\nAdaga e Espada de A\u00e7o t\u00eam habilidades na tecla Z: L\u00e2mina Envenenada e Corte Perfurante."
+      "titulo": "O aço chegou ao Aslen",
+      "texto": "Fornalha de tijolo, aço na bigorna e minigame de 5 golpes. Só o Ferreiro nível 2 forja aço bom.\n\nAdaga e Espada de Aço têm habilidades na tecla Z: Lâmina Envenenada e Corte Perfurante."
     },
     {
       "tag": "Evento",
       "data": "06/12",
-      "titulo": "Andar 1 em constru\u00e7\u00e3o",
-      "texto": "As Plan\u00edcies do Despertar est\u00e3o quase prontas: lago, rio, floresta, a cidade inicial e a torre de Gorvak no centro."
+      "titulo": "Andar 1 em construção",
+      "texto": "As Planícies do Despertar estão quase prontas: lago, rio, floresta, a cidade inicial e a torre de Gorvak no centro."
     },
     {
       "tag": "Aviso",

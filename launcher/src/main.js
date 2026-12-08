@@ -9,6 +9,24 @@ const game = require('./game');
 
 let win = null;
 
+// Abre sem aceleração gráfica: em algumas placas de vídeo/drivers a janela nem aparecia.
+app.disableHardwareAcceleration();
+
+// Registro de erros em %APPDATA%\Aslen RP\launcher-log.txt (para descobrir problemas em PCs de outros jogadores).
+function log(...partes) {
+  try {
+    const arq = path.join(app.getPath('userData'), 'launcher-log.txt');
+    fs.mkdirSync(path.dirname(arq), { recursive: true });
+    fs.appendFileSync(arq, `[${new Date().toISOString()}] ${partes.map(String).join(' ')}\n`);
+  } catch { /* ignora */ }
+}
+process.on('uncaughtException', (e) => {
+  log('ERRO', e && e.stack || e);
+  try { dialog.showErrorBox('Aslen RP - erro', String(e && e.stack || e)); } catch { /* ignora */ }
+});
+process.on('unhandledRejection', (e) => log('PROMESSA', e && e.stack || e));
+app.on('child-process-gone', (_e, d) => log('PROCESSO', d.type, d.reason, d.exitCode));
+
 const ICO = path.join(__dirname, '..', 'assets', 'icon.ico');
 const PNG = path.join(__dirname, '..', 'assets', 'icon.png');
 
@@ -64,6 +82,9 @@ function createWindow() {
     }
   });
   win.setMenu(null);
+  win.webContents.on('render-process-gone', (_e, d) => log('JANELA', d.reason, d.exitCode));
+  win.webContents.on('did-fail-load', (_e, c, d) => log('CARREGAR', c, d));
+  win.center();
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 
   // Links externos abrem no navegador, nunca dentro do launcher.
@@ -97,8 +118,14 @@ if (!app.requestSingleInstanceLock()) {
         app.exit(0);
         return;
       }
-    } catch { /* sem internet ou GitHub fora: abre a versão atual */ }
-    createWindow();
+    } catch (e) { log('UPDATE', e && e.message); /* sem internet ou GitHub fora: abre a versão atual */ }
+    try {
+      createWindow();
+      log('JANELA OK', app.getVersion());
+    } catch (e) {
+      log('JANELA ERRO', e && e.stack || e);
+      dialog.showErrorBox('Aslen RP - erro ao abrir', String(e && e.stack || e));
+    }
   });
   app.on('window-all-closed', () => app.quit());
 }
