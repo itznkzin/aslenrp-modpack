@@ -49,10 +49,10 @@ function iconeDaJanela() {
 }
 
 // O .exe continua o mesmo (para o Windows não bloquear); quem mostra o ícone certo são os atalhos.
-// Todo atalho que abre este launcher (área de trabalho, menu Iniciar e barra de tarefas) passa a usar o icon.ico.
+// Antes isso usava shell.readShortcutLink dentro do launcher, mas em alguns PCs certos atalhos
+// derrubavam o processo inteiro sem erro. Agora roda num PowerShell separado: se falhar, o launcher nem percebe.
 function consertarAtalhos() {
   if (process.platform !== 'win32' || !fs.existsSync(ICO)) return;
-  const exe = path.resolve(process.execPath).toLowerCase();
   const appData = app.getPath('appData');
   const pastas = [
     app.getPath('desktop'),
@@ -60,20 +60,24 @@ function consertarAtalhos() {
     path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs'),
     path.join(appData, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar')
   ];
-  for (const pasta of new Set(pastas)) {
-    let nomes = [];
-    try { nomes = fs.readdirSync(pasta); } catch { continue; }
-    for (const nome of nomes) {
-      if (!nome.toLowerCase().endsWith('.lnk')) continue;
-      const lnk = path.join(pasta, nome);
-      try {
-        const info = shell.readShortcutLink(lnk);
-        if (!info.target || path.resolve(info.target).toLowerCase() !== exe) continue;
-        if (info.icon && path.resolve(info.icon).toLowerCase() === ICO.toLowerCase()) continue;
-        shell.writeShortcutLink(lnk, 'update', { icon: ICO, iconIndex: 0 });
-      } catch { /* atalho de outro programa ou sem permissão: ignora */ }
-    }
-  }
+  const q = (t) => "'" + String(t).replace(/'/g, "''") + "'";
+  const script = [
+    '$ErrorActionPreference = "SilentlyContinue"',
+    '$exe = ' + q(path.resolve(process.execPath)),
+    '$ico = ' + q(ICO),
+    '$sh = New-Object -ComObject WScript.Shell',
+    'foreach ($p in @(' + [...new Set(pastas)].map(q).join(',') + ')) {',
+    '  Get-ChildItem -LiteralPath $p -Filter *.lnk | ForEach-Object {',
+    '    try { $l = $sh.CreateShortcut($_.FullName)',
+    '      if ($l.TargetPath -ieq $exe -and $l.IconLocation -notlike ($ico + "*")) { $l.IconLocation = $ico + ",0"; $l.Save() } } catch {}',
+    '  }',
+    '}'
+  ].join('\n');
+  const { spawn } = require('node:child_process');
+  const ps = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand',
+    Buffer.from(script, 'utf16le').toString('base64')], { windowsHide: true, detached: true, stdio: 'ignore' });
+  ps.on('error', (e) => log('ATALHOS', e && e.message));
+  ps.unref();
 }
 
 function createWindow() {
@@ -131,7 +135,7 @@ if (!travaOk) {
   app.on('will-quit', () => log('SAINDO'));
   app.whenReady().then(async () => {
     log('PRONTO');
-    try { consertarAtalhos(); } catch { /* nunca impede o launcher de abrir */ }
+    log('VERIFICANDO ATUALIZACAO');
     try {
       const { checkLauncherUpdate } = require('./selfupdate');
       if (await checkLauncherUpdate(config.manifestUrl, app.getVersion())) {
@@ -144,6 +148,7 @@ if (!travaOk) {
     try {
       createWindow();
       log('JANELA OK', app.getVersion());
+      setTimeout(() => { try { consertarAtalhos(); } catch (e) { log('ATALHOS', e && e.message); } }, 3000);
     } catch (e) {
       log('JANELA ERRO', e && e.stack || e);
       dialog.showErrorBox('Aslen RP - erro ao abrir', String(e && e.stack || e));
