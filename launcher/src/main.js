@@ -3,29 +3,42 @@ const { app, BrowserWindow, ipcMain, shell, dialog, safeStorage } = require('ele
 const path = require('node:path');
 const fs = require('node:fs');
 
-const config = require('./config');
-const settings = require('./settings');
-const game = require('./game');
-
 let win = null;
 
 // Abre sem aceleração gráfica: em algumas placas de vídeo/drivers a janela nem aparecia.
 app.disableHardwareAcceleration();
 
-// Registro de erros em %APPDATA%\Aslen RP\launcher-log.txt (para descobrir problemas em PCs de outros jogadores).
+// Registro de erros: launcher-log.txt ao lado do Aslen RP.exe (ou em %APPDATA%\\Aslen RP se a pasta não aceitar escrita).
 function log(...partes) {
-  try {
-    const arq = path.join(app.getPath('userData'), 'launcher-log.txt');
-    fs.mkdirSync(path.dirname(arq), { recursive: true });
-    fs.appendFileSync(arq, `[${new Date().toISOString()}] ${partes.map(String).join(' ')}\n`);
-  } catch { /* ignora */ }
+  const linha = `[${new Date().toISOString()}] ${partes.map(String).join(' ')}\n`;
+  const pastas = [path.dirname(process.execPath)];
+  try { pastas.push(app.getPath('userData')); } catch { /* ignora */ }
+  for (const pasta of pastas) {
+    try {
+      fs.mkdirSync(pasta, { recursive: true });
+      fs.appendFileSync(path.join(pasta, 'launcher-log.txt'), linha);
+      return;
+    } catch { /* tenta a próxima */ }
+  }
 }
+log('INICIO', process.versions.electron, process.platform, process.getSystemVersion ? process.getSystemVersion() : '');
 process.on('uncaughtException', (e) => {
   log('ERRO', e && e.stack || e);
   try { dialog.showErrorBox('Aslen RP - erro', String(e && e.stack || e)); } catch { /* ignora */ }
 });
 process.on('unhandledRejection', (e) => log('PROMESSA', e && e.stack || e));
 app.on('child-process-gone', (_e, d) => log('PROCESSO', d.type, d.reason, d.exitCode));
+
+let config, settings, game;
+try {
+  config = require('./config');
+  settings = require('./settings');
+  game = require('./game');
+  log('MODULOS OK');
+} catch (e) {
+  log('MODULOS ERRO', e && e.stack || e);
+  throw e;
+}
 
 const ICO = path.join(__dirname, '..', 'assets', 'icon.ico');
 const PNG = path.join(__dirname, '..', 'assets', 'icon.png');
@@ -99,8 +112,14 @@ function send(channel, payload) {
 }
 
 // Só uma cópia do launcher aberta por vez.
-if (!app.requestSingleInstanceLock()) {
-  app.quit();
+let travaOk = true;
+try { travaOk = app.requestSingleInstanceLock(); } catch (e) { log('TRAVA ERRO', e && e.stack || e); }
+log('TRAVA', travaOk, 'userData=', (() => { try { return app.getPath('userData'); } catch (e) { return 'ERRO ' + e.message; } })());
+if (!travaOk) {
+  app.whenReady().then(() => {
+    dialog.showErrorBox('Aslen RP', 'O launcher já parece estar aberto (ou travado em segundo plano).\n\nFeche o "Aslen RP" no Gerenciador de Tarefas e tente de novo.');
+    app.quit();
+  });
 } else {
   app.on('second-instance', () => {
     if (win) {
@@ -109,11 +128,14 @@ if (!app.requestSingleInstanceLock()) {
     }
   });
 
+  app.on('will-quit', () => log('SAINDO'));
   app.whenReady().then(async () => {
+    log('PRONTO');
     try { consertarAtalhos(); } catch { /* nunca impede o launcher de abrir */ }
     try {
       const { checkLauncherUpdate } = require('./selfupdate');
       if (await checkLauncherUpdate(config.manifestUrl, app.getVersion())) {
+        log('ATUALIZOU, reiniciando');
         app.relaunch();
         app.exit(0);
         return;
