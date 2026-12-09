@@ -1,16 +1,37 @@
 {
   "name": "Aslen RP",
-  "version": "20261208201614",
+  "version": "20261208203254",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.49.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.49.0.jar",
-      "sha1": "83986f13c5b3b263f3e6edc0a4975126d9483f08",
-      "size": 1593857,
+      "path": "mods/player-animation-lib-fabric-1.0.2-rc1+1.20.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/player-animation-lib-fabric-1.0.2-rc1%2B1.20.jar",
+      "sha1": "9182c38bcf614d0ed7091b15f7e099a7f2fb3617",
+      "size": 181008,
+      "mode": "always"
+    },
+    {
+      "path": "mods/cloth-config-11.1.136-fabric.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/cloth-config-11.1.136-fabric.jar",
+      "sha1": "d5fe84a0cc9ed5c7290a76ba570e1f8716afecab",
+      "size": 1172214,
+      "mode": "always"
+    },
+    {
+      "path": "mods/bettercombat-fabric-1.9.0+1.20.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/bettercombat-fabric-1.9.0%2B1.20.1.jar",
+      "sha1": "5a86bc3e543c764411bd20c56d1a33d7d73de26d",
+      "size": 907055,
+      "mode": "always"
+    },
+    {
+      "path": "mods/aslen-core-0.49.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.49.1.jar",
+      "sha1": "e3ace15cddc178a50a6618af980e8e226e9975bf",
+      "size": 1601953,
       "mode": "always"
     },
     {
