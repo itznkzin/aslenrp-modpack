@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261208221802",
+  "version": "20261210182907",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.50.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.50.0.jar",
-      "sha1": "a4266aedbf5f1055e932a092343319f4f548a82c",
-      "size": 1746481,
+      "path": "mods/aslen-core-0.51.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.51.0.jar",
+      "sha1": "bc22e0b18f708fe8305bebbd6572e5551bc790e9",
+      "size": 2236209,
       "mode": "always"
     },
     {
@@ -53,6 +53,13 @@
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/emi-1.1.24%2B1.20.1%2Bfabric.jar",
       "sha1": "fe02a2fa876cf7a651db39af12d3d2c02d0ae397",
       "size": 1124008,
+      "mode": "always"
+    },
+    {
+      "path": "mods/Axiom-6.2.0-for-MC1.20.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/Axiom-6.2.0-for-MC1.20.1.jar",
+      "sha1": "12768112d1b45600222d2fd55ba2ac1a6facc3d2",
+      "size": 46423846,
       "mode": "always"
     }
   ],
