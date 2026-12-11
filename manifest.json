@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261210194558",
+  "version": "20261210204321",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -64,7 +64,7 @@
     }
   ],
   "launcher": {
-    "version": "0.4.5",
+    "version": "0.4.6",
     "files": [
       {
         "path": "src/config.js",
@@ -93,8 +93,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.4/src/main.js.zip",
-        "sha1": "0e7179c3b27d18b74bb968e8bea99de90875f30f"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.6/src/main.js.zip",
+        "sha1": "18ad2aad9ab01d4a4cee9f46067284e53a235967"
       },
       {
         "path": "src/modpack.js",
@@ -118,18 +118,18 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/app.js.zip",
-        "sha1": "5fa70ee548590f6b9a5c033fb2ec634672e4ff45"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.6/src/renderer/app.js.zip",
+        "sha1": "0457013b9d1d1b93a8f37f80f22acd9eaa634283"
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/index.html.zip",
-        "sha1": "2c3504ecc4792b4930f9c7ea2cd373876ce7446b"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.6/src/renderer/index.html.zip",
+        "sha1": "aab1b51c202850cc6149c8dcbaf08dadcf717783"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/renderer/style.css.zip",
-        "sha1": "f8aa2dc25dd4c132e5f311e9cc4eae0f7176dbbc"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.6/src/renderer/style.css.zip",
+        "sha1": "85c0157d11a44f637a0e995e41ec5577f3e85096"
       },
       {
         "path": "assets/icon.png",
