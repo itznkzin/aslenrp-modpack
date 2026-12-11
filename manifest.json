@@ -64,7 +64,7 @@
     }
   ],
   "launcher": {
-    "version": "0.5.2",
+    "version": "0.5.3",
     "files": [
       {
         "path": "src/config.js",
@@ -118,8 +118,8 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.2/src/renderer/app.js.zip",
-        "sha1": "7ccd00044863566f733f200985b1798abf50f084"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.3/src/renderer/app.js.zip",
+        "sha1": "9362ca0dc9e0791ef784b65bb7e2312927f2be78"
       },
       {
         "path": "src/renderer/index.html",
