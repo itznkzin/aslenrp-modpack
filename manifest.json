@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261211200151",
+  "version": "20261211201640",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.67.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.67.0.jar",
-      "sha1": "12f02122d00038f0eef58b179932e72b4fd9f52e",
-      "size": 4889404,
+      "path": "mods/aslen-core-0.69.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.69.0.jar",
+      "sha1": "e2f42edd6fec77b0ef4eaf95189c6dbcc22081dc",
+      "size": 4914279,
       "mode": "always"
     },
     {
@@ -213,6 +213,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.69.0",
+      "data": "11/12",
+      "titulo": "Viagens, monumento e NPCs",
+      "itens": [
+        "Viajar entre andares agora tem preço (mais alto, mais caro)",
+        "Monumento da Vida dentro do castelo negro: clique para ver os nomes",
+        "Corrigida a aparência do Alquimista, Mizuki, Gunnar e Baraka"
+      ]
+    },
     {
       "versao": "0.67.0",
       "data": "11/12",
