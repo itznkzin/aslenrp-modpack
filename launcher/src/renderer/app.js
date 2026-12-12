@@ -7,6 +7,7 @@ let busy = false;
 
 function show(name) {
   Object.entries(screens).forEach(([key, el]) => { el.hidden = key !== name; });
+  document.body.classList.toggle('na-home', name === 'home');
 }
 
 const FALLBACK_AVATAR = 'data:image/svg+xml,' + encodeURIComponent(
@@ -91,7 +92,9 @@ async function atualizarStatus() {
   const sub = $('st-online-sub');
   $('st-online').textContent = st.online ? 'Online' : 'Offline';
   sub.textContent = st.online ? 'ATIVO' : 'FORA DO AR';
-  sub.className = 'stat-sub ' + (st.online ? 'ok' : 'off');
+  sub.className = st.online ? 'ok' : 'off';
+  const luz = $('chip-luz');
+  if (luz) luz.className = 'chip-luz ' + (st.online ? 'ok' : 'off');
   $('st-players').textContent = st.online ? `${st.players} / ${st.max}` : '-';
   $('st-ping').textContent = st.online && typeof st.ping === 'number' ? `${st.ping} ms` : '-';
   $('st-ping-sub').textContent = `ATUALIZADO ${hora()}`;
@@ -120,12 +123,43 @@ function svgIcon(d) {
   return s;
 }
 
+const ANDARES = {
+  1: ['Planícies do Despertar', 'Derrote o Frostwatch no topo da torre para liberar o próximo andar.'],
+  2: ['Deserto de Urbus', 'Derrote o Escorpião-Rei no topo da torre para liberar o próximo andar.'],
+  3: ['Floresta dos Ventos', 'Explore a floresta e as montanhas de Zumfut. O chefe da torre chega em breve.'],
+  4: ['Savana Dourada', 'Explore os platôs e a savana de Rovia. O chefe da torre chega em breve.'],
+  5: ['Campos de Cerejeira', 'Explore as cerejeiras e os campos de Karluin. O chefe da torre chega em breve.'],
+};
+/** Andar em que o jogador estava da última vez que jogou (o jogo grava isso na pasta do jogo). */
+async function aplicarAndar() {
+  let a = null;
+  try { if (window.launcher.andar) a = await window.launcher.andar(); } catch { /* ainda não jogou */ }
+  if (!a || !a.atual) return;
+  const atual = Number(a.atual), max = Math.max(atual, Number(a.max) || atual);
+  $('banner-titulo').textContent = 'Andar ' + atual;
+  const info = ANDARES[atual];
+  if (info) { $('banner-sub').textContent = info[0]; $('banner-texto').textContent = info[1]; }
+  document.querySelectorAll('.degrau').forEach((d, i) => {
+    if (d.classList.contains('topo-torre')) return;
+    const n = i + 1;
+    d.classList.toggle('atual', n === atual);
+    d.classList.toggle('aberto', n !== atual && n <= max);
+  });
+}
+
 async function carregarNovidades() {
-  let dados = { news: [], links: {}, banner: null };
+  let dados = { news: [], changelog: [], links: {}, banner: null };
   try { dados = await window.launcher.news(); } catch { /* sem internet */ }
 
   if (dados.banner) {
     if (dados.banner.tag) document.querySelector('.banner-tag').textContent = dados.banner.tag;
+    const m = /(\d+)/.exec(dados.banner.titulo || '');
+    if (m) document.querySelectorAll('.degrau').forEach((d, i) => {
+      const n = i + 1, atual = Number(m[1]);
+      if (d.classList.contains('topo-torre')) return;
+      d.classList.toggle('atual', n === atual);
+      d.classList.toggle('aberto', n < atual || n === atual + 1);
+    });
     if (dados.banner.titulo) $('banner-titulo').textContent = dados.banner.titulo;
     if (dados.banner.subtitulo) $('banner-sub').textContent = dados.banner.subtitulo;
     if (dados.banner.texto) $('banner-texto').textContent = dados.banner.texto;
@@ -144,6 +178,8 @@ async function carregarNovidades() {
       box.appendChild(b);
     }
   }
+
+  mostrarChangelog(dados.changelog || []);
 
   const list = $('news-list');
   list.replaceChildren();
@@ -170,6 +206,33 @@ async function carregarNovidades() {
   }
 }
 
+/** Changelog: um cartão por versão, com um resumo curtinho em tópicos (o mais novo em cima). */
+function mostrarChangelog(lista) {
+  const box = $('changelog-list');
+  box.replaceChildren();
+  const itens = lista.slice(0, 20);
+  if (!itens.length) {
+    const c = el('div', 'card news');
+    c.appendChild(el('p', 'muted small', 'Nenhuma atualização registrada ainda.'));
+    box.appendChild(c);
+    return;
+  }
+  itens.forEach((v, i) => {
+    const c = el('div', 'card news changelog');
+    const top = el('div', 'news-top');
+    const tag = el('span', 'news-tag', 'VERSÃO ' + String(v.versao || ''));
+    if (i === 0) tag.appendChild(el('b', 'cl-novo', 'NOVO'));
+    top.appendChild(tag);
+    top.appendChild(el('span', 'news-date', v.data || ''));
+    c.appendChild(top);
+    if (v.titulo) c.appendChild(el('h3', null, v.titulo));
+    const ul = el('ul', 'cl-itens');
+    for (const it of (Array.isArray(v.itens) ? v.itens : [])) ul.appendChild(el('li', null, String(it)));
+    c.appendChild(ul);
+    box.appendChild(c);
+  });
+}
+
 function setStatus({ phase, text, progress }) {
   if (phase === 'running' || phase === 'idle') atualizarVersoes();
   const status = $('status-text');
@@ -179,7 +242,10 @@ function setStatus({ phase, text, progress }) {
 
   busy = !['idle', 'error', 'running'].includes(phase);
   $('btn-play').disabled = busy || phase === 'running';
-  $('btn-play').textContent = phase === 'running' ? 'JOGANDO' : busy ? 'AGUARDE...' : 'JOGAR';
+  const txt = document.querySelector('#btn-play .btn-start-txt');
+  const sub = document.querySelector('#btn-play small');
+  if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'JOGAR';
+  if (sub) sub.textContent = phase === 'running' ? 'bom jogo!' : busy ? 'preparando' : 'entrar no Aslen';
   $('btn-logout').disabled = busy;
 
   if (phase === 'idle' || phase === 'error') {
@@ -221,7 +287,7 @@ async function init() {
   window.launcher.onStatus(setStatus);
   atualizarStatus();
   setInterval(atualizarStatus, 30000);
-  carregarNovidades();
+  carregarNovidades().finally(aplicarAndar);
 }
 
 // ---------- Login ----------
@@ -291,13 +357,22 @@ $('ram-slider').addEventListener('input', (e) => {
   $('ram-value').textContent = formatGb(Number(e.target.value));
 });
 $('btn-settings').addEventListener('click', openSettings);
-$('nav-pasta').addEventListener('click', () => window.launcher.openFolder('game'));
-$('nav-inicio').addEventListener('click', () => { $('news-list').scrollTop = 0; });
-$('nav-novidades').addEventListener('click', () => {
-  const lista = $('news-list');
+function ativar(id) { document.querySelectorAll('.anel').forEach((a) => a.classList.toggle('ativo', a.id === id)); }
+// a janela de mensagens abre junto com o launcher; a casinha (Início) esconde, o balão (Novidades) mostra de novo
+$('nav-inicio').addEventListener('click', () => { ativar('nav-inicio'); document.body.classList.add('sem-mensagens'); });
+// a janela mostra o Changelog (padrão ao abrir) ou as Novidades
+function abrirAba(qual) {
+  ativar(qual === 'changelog' ? 'nav-changelog' : 'nav-novidades');
+  document.body.classList.remove('sem-mensagens');
+  $('mensagens-titulo').textContent = qual === 'changelog' ? 'CHANGELOG' : 'MENSAGENS DO SISTEMA';
+  $('changelog-list').hidden = qual !== 'changelog';
+  $('news-list').hidden = qual === 'changelog';
+  const lista = $(qual === 'changelog' ? 'changelog-list' : 'news-list');
   lista.scrollTop = 0;
   lista.classList.remove('pulse'); void lista.offsetWidth; lista.classList.add('pulse');
-});
+}
+$('nav-novidades').addEventListener('click', () => abrirAba('novidades'));
+$('nav-changelog').addEventListener('click', () => abrirAba('changelog'));
 $('btn-close-settings').addEventListener('click', async () => {
   await window.launcher.saveSettings({ ramMb: Number($('ram-slider').value) });
   $('settings-modal').hidden = true;
@@ -307,5 +382,47 @@ $('settings-modal').addEventListener('click', (e) => {
 });
 $('btn-open-game').addEventListener('click', () => window.launcher.openFolder('game'));
 $('btn-open-logs').addEventListener('click', () => window.launcher.openFolder('logs'));
+
+// ---------- relógio do topo ----------
+function relogio() { const r = $('relogio'); if (r) r.textContent = hora(); }
+relogio(); setInterval(relogio, 15000);
+
+// ---------- Tema de Natal: liga sozinho de 1 de dezembro a 6 de janeiro ----------
+(function natal() {
+  const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
+  if (!((m === 12) || (m === 1 && dia <= 6))) return;
+  document.body.classList.add('natal');
+  // luzinhas
+  const pisca = $('pisca');
+  const n = Math.max(18, Math.round(window.innerWidth / 46));
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('span');
+    b.className = `lampada c${i % 4}`;
+    b.style.animationDelay = `${(i % 4) * 0.4 + Math.random() * 0.3}s`;
+    pisca.appendChild(b);
+  }
+  // neve caindo (flocos em pixel, combinando com o fundo)
+  const cv = $('neve'), ctx = cv.getContext('2d');
+  let W = 0, H = 0;
+  const flocos = [];
+  function tamanho() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  tamanho(); window.addEventListener('resize', tamanho);
+  for (let i = 0; i < 140; i++) {
+    flocos.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.floor(Math.random() * 3), v: 0.35 + Math.random() * 0.9, f: Math.random() * Math.PI * 2 });
+  }
+  let ultimo = performance.now();
+  function passo(t) {
+    const dt = Math.min(50, t - ultimo) / 16.7; ultimo = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of flocos) {
+      p.y += p.v * dt; p.f += 0.01 * dt; p.x += Math.sin(p.f) * 0.35 * dt;
+      if (p.y > H + 4) { p.y = -4; p.x = Math.random() * W; }
+      ctx.fillStyle = `rgba(255,255,255,${0.45 + p.s * 0.15})`;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s * 2, p.s * 2);
+    }
+    requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+})();
 
 init();

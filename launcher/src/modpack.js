@@ -14,6 +14,25 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { fetchManifest, downloadFile, sha1OfFile, runPool } = require('./download');
 
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Apaga um arquivo do jogo. No Windows, um .jar em uso (Minecraft aberto, ou travado em segundo plano)
+ * não pode ser apagado: tenta de novo por alguns segundos e, se continuar preso, explica o que fazer.
+ */
+async function apagar(full, rel) {
+  for (let i = 0; i < 10; i++) {
+    try { fs.rmSync(full, { force: true }); return; } catch (e) {
+      if (!['EBUSY', 'EPERM', 'EACCES'].includes(e && e.code)) throw e;
+      if (i === 9) {
+        throw new Error(`O Minecraft ainda está aberto e usando "${path.basename(rel)}". Feche o jogo ` +
+          '(se precisar, no Gerenciador de Tarefas finalize "javaw.exe" / "Java(TM) Platform SE binary") e clique em Jogar de novo.');
+      }
+      await espera(700);
+    }
+  }
+}
+
 function statePath(gameRoot) {
   return path.join(gameRoot, '.launcher', 'installed.json');
 }
@@ -104,7 +123,7 @@ async function syncModpack(gameRoot, manifestUrl, onStatus) {
   const official = new Set(manifest.files.map((f) => String(f.path).replace(/\\/g, '/')));
   for (const oldPath of Object.keys(state.files || {})) {
     if (!official.has(oldPath)) {
-      try { fs.rmSync(safeResolve(gameRoot, oldPath), { force: true }); } catch { /* ignora */ }
+      await apagar(safeResolve(gameRoot, oldPath), oldPath);
     }
   }
 
@@ -115,7 +134,7 @@ async function syncModpack(gameRoot, manifestUrl, onStatus) {
     for (const name of fs.readdirSync(dir)) {
       const rel = `${String(folder).replace(/\\/g, '/').replace(/\/$/, '')}/${name}`;
       const full = path.join(dir, name);
-      if (!official.has(rel) && fs.statSync(full).isFile()) fs.rmSync(full, { force: true });
+      if (!official.has(rel) && fs.statSync(full).isFile()) await apagar(full, rel);
     }
   }
 

@@ -8,163 +8,186 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- cenário -->
   <div class="bg"></div>
-  <div class="vignette"></div>
+  <div class="bg-sombra"></div>
+  <div class="grade"></div>
+  <canvas id="neve" class="neve"></canvas>
+  <div id="pisca" class="pisca"></div>
 
   <!-- TELA DE LOGIN -->
   <section id="screen-login" class="screen login-screen">
-    <div class="card login-card">
-      <img class="logo-login" src="../../assets/logo.png" alt="Aslen RP">
-      <p class="subtitle">Entre na sua conta de Aslen</p>
-
-      <form id="login-form" autocomplete="off">
-        <input id="nick-input" type="text" maxlength="16" placeholder="Nick" spellcheck="false">
-        <input id="senha-input" type="password" maxlength="32" placeholder="Senha">
-        <p id="login-error" class="error" hidden></p>
-        <button type="submit" class="btn btn-gold">ENTRAR</button>
-      </form>
-      <p class="hint">Primeira vez? Escolha um nick e uma senha: a conta é criada quando você entrar no servidor.</p>
+    <div class="janela login-janela">
+      <div class="janela-topo">
+        <span class="janela-ponto"></span>
+        <span>ACESSO AO SISTEMA</span>
+        <span class="janela-id">ASLEN · ANDAR 1</span>
+      </div>
+      <div class="janela-corpo">
+        <div class="logo-wrap login-logo-wrap">
+          <img class="logo-login" src="../../assets/logo.png" alt="Aslen RP">
+          <svg class="gorro gorro-login" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M6 38 C14 14 34 4 52 10 C46 18 44 26 46 34 Z" fill="#d23a43"/>
+            <rect x="2" y="34" width="48" height="10" rx="5" fill="#f4f6fb"/>
+            <circle cx="54" cy="10" r="6" fill="#f4f6fb"/>
+          </svg>
+        </div>
+        <p class="natal-login">Feliz Natal, aventureiro</p>
+        <form id="login-form" autocomplete="off">
+          <label class="campo"><span>NICK</span><input id="nick-input" type="text" maxlength="16" placeholder="seu nick" spellcheck="false"></label>
+          <label class="campo"><span>SENHA</span><input id="senha-input" type="password" maxlength="32" placeholder="••••••"></label>
+          <p id="login-error" class="error" hidden></p>
+          <button type="submit" class="btn btn-link">ENTRAR</button>
+        </form>
+        <p class="hint">Primeira vez? Escolha um nick e uma senha. A conta é criada quando você entra no servidor.</p>
+      </div>
     </div>
   </section>
 
   <!-- TELA PRINCIPAL -->
   <section id="screen-home" class="screen home-screen" hidden>
-    <!-- Barra lateral -->
-    <aside class="sidebar">
-      <div class="side-brand">
-        <img class="side-logo" src="../../assets/logo.png" alt="Aslen RP">
-        <p class="side-tagline">Sobreviva aos 100 andares.<br>Cada andar, um chefe. Cada morte, um preço.</p>
-      </div>
 
-      <nav class="side-nav">
-        <button class="nav-item active" id="nav-inicio">
-          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>
-          <span>Início</span>
-        </button>
-        <button class="nav-item" id="nav-novidades">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16v13H7l-3 3zM7 8h10v2H7zm0 4h7v2H7z"/></svg>
-          <span>Novidades</span>
-        </button>
-        <button class="nav-item" id="btn-settings">
-          <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
-          <span>Ajustes</span>
-        </button>
-        <button class="nav-item" id="nav-pasta">
-          <svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>
-          <span>Pasta do jogo</span>
-        </button>
-      </nav>
-
-      <div class="side-alert">
-        <b>Atenção à sua segurança</b>
-        <p>A equipe do Aslen nunca pede sua senha. Não passe sua conta para ninguém.</p>
-      </div>
-
-      <p id="versoes" class="versoes"></p>
-    </aside>
-
-    <!-- Conteúdo -->
-    <main class="content">
-      <div class="col-left">
-        <div class="card banner">
-          <div class="banner-tag">ANDAR ATUAL</div>
-          <h1 id="banner-titulo">Andar 1</h1>
-          <h2 id="banner-sub">Planícies do Despertar</h2>
-          <p id="banner-texto">Derrote Gorvak no topo da torre para liberar o próximo andar.</p>
-        </div>
-
-        <div class="stats">
-          <div class="card stat">
-            <div class="stat-head"><span class="stat-ico ico-server"></span><small>SERVIDOR</small></div>
-            <div id="st-online" class="stat-val">...</div>
-            <div id="st-online-sub" class="stat-sub">verificando</div>
-          </div>
-          <div class="card stat">
-            <div class="stat-head"><span class="stat-ico ico-players"></span><small>JOGADORES</small></div>
-            <div id="st-players" class="stat-val">-</div>
-            <div class="stat-sub">no Aslen</div>
-          </div>
-          <div class="card stat">
-            <div class="stat-head"><span class="stat-ico ico-ping"></span><small>PING</small></div>
-            <div id="st-ping" class="stat-val">-</div>
-            <div id="st-ping-sub" class="stat-sub">-</div>
-          </div>
-        </div>
-
-        <div class="card community">
-          <div class="community-head">
-            <span>COMUNIDADE ASLEN</span>
-            <span class="badge">OFICIAL</span>
-          </div>
-          <div id="community-links" class="community-links">
-            <p class="muted small">Em breve.</p>
-          </div>
+    <!-- topo -->
+    <header class="topo">
+      <div class="marca">
+        <div class="logo-wrap">
+          <img class="marca-logo" src="../../assets/logo.png" alt="Aslen RP">
+          <svg class="gorro" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M6 38 C14 14 34 4 52 10 C46 18 44 26 46 34 Z" fill="#d23a43"/>
+            <rect x="2" y="34" width="48" height="10" rx="5" fill="#f4f6fb"/>
+            <circle cx="54" cy="10" r="6" fill="#f4f6fb"/>
+          </svg>
         </div>
       </div>
-
-      <div class="col-right">
-        <div class="news-title">ÚLTIMAS DO ASLEN</div>
-        <div id="news-list" class="news-list">
-          <div class="card news"><p class="muted small">Carregando novidades...</p></div>
-        </div>
+      <div class="topo-chips">
+        <div class="chip"><span class="chip-luz" id="chip-luz"></span><b id="st-online">...</b><small id="st-online-sub">verificando</small></div>
+        <div class="chip"><small>JOGADORES</small><b id="st-players">-</b></div>
+        <div class="chip"><small>PING</small><b id="st-ping">-</b><small id="st-ping-sub" class="esconde">-</small></div>
+        <div class="chip relogio"><b id="relogio">--:--</b></div>
       </div>
+    </header>
+
+    <!-- centro: o andar -->
+    <main class="palco">
+      <div class="natal-faixa"><span class="floco">❄</span> Evento de Natal no Aslen <span class="floco">❄</span></div>
+      <div class="andar">
+        <div class="banner-tag">ANDAR ATUAL</div>
+        <h1><span id="banner-titulo">Andar 1</span><em>/ 100</em></h1>
+        <h2 id="banner-sub">Planícies do Despertar</h2>
+        <p id="banner-texto">Derrote o chefe no topo da torre para liberar o próximo andar.</p>
+      </div>
+
+      <!-- a torre: andares em escada -->
+      <div class="torre" aria-hidden="true">
+        <div class="degrau atual"><b>1</b></div>
+        <div class="degrau aberto"><b>2</b></div>
+        <div class="degrau"><b>3</b></div>
+        <div class="degrau"><b>4</b></div>
+        <div class="degrau"><b>5</b></div>
+        <div class="degrau"><b>6</b></div>
+        <div class="degrau"><b>7</b></div>
+        <div class="degrau"><b>8</b></div>
+        <div class="degrau"><b>9</b></div>
+        <div class="degrau topo-torre"><b>100</b></div>
+      </div>
+
+      <div class="aviso"><b>Segurança:</b> a equipe do Aslen nunca pede sua senha.</div>
     </main>
 
-    <!-- Barra de baixo -->
-    <footer class="playbar">
-      <div class="player">
-        <img id="avatar" alt="" src="">
-        <div>
-          <div class="label">CONTA</div>
-          <div id="player-nick" class="nick"></div>
-          <button id="btn-logout" class="link">Sair da conta</button>
+    <!-- menu em anéis (direita) -->
+    <nav class="aneis">
+      <button class="anel" id="nav-inicio" title="Início">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Início</span>
+      </button>
+      <button class="anel" id="nav-novidades" title="Novidades">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v13H7l-3 3zM7 8h10v2H7zm0 4h7v2H7z"/></svg><span>Novidades</span>
+      </button>
+      <button class="anel ativo" id="nav-changelog" title="Changelog">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8.5 11h9v1.8h-9zm0 3.6h9v1.8h-9zm0 3.6h6v1.8h-6zM3 5h1.8v17H3z"/></svg><span>Changelog</span>
+      </button>
+      <button class="anel" id="btn-settings" title="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Ajustes</span>
+      </button>
+    </nav>
+
+    <!-- janela de mensagens -->
+    <aside class="janela mensagens">
+      <div class="janela-topo">
+        <span class="janela-ponto"></span>
+        <span id="mensagens-titulo">CHANGELOG</span>
+      </div>
+      <div id="changelog-list" class="news-list">
+        <div class="card news"><p class="muted small">Carregando changelog...</p></div>
+      </div>
+      <div id="news-list" class="news-list" hidden>
+        <div class="card news"><p class="muted small">Carregando novidades...</p></div>
+      </div>
+      <div class="comunidade">
+        <div class="comunidade-titulo">COMUNIDADE</div>
+        <div id="community-links" class="community-links"><p class="muted small">Em breve.</p></div>
+      </div>
+    </aside>
+
+    <!-- HUD do jogador (embaixo) -->
+    <footer class="hud">
+      <div class="hud-jogador">
+        <div class="hud-avatar"><img id="avatar" alt="" src=""></div>
+        <div class="hud-info">
+          <div class="hud-linha">
+            <span id="player-nick" class="nick"></span>
+            <button id="btn-logout" class="link">sair</button>
+          </div>
+          <div class="hp">
+            <div class="hp-trilho"><div id="bar-fill" class="fill"></div></div>
+          </div>
+          <div class="hud-linha baixo">
+            <span id="status-text" class="status">Pronto para jogar</span>
+            <span id="versoes" class="versoes"></span>
+          </div>
         </div>
       </div>
-
-      <div class="progress-area">
-        <div class="label">ASLEN RP</div>
-        <div id="status-text" class="status">Pronto para jogar</div>
-        <div class="bar"><div id="bar-fill" class="fill"></div></div>
-      </div>
-
-      <button id="btn-play" class="btn btn-gold btn-play">JOGAR</button>
+      <button id="btn-play" class="btn-start"><span class="btn-start-txt">JOGAR</span><small>entrar no Aslen</small></button>
     </footer>
   </section>
 
-  <!-- CONFIGURAÇÕES -->
+  <!-- AJUSTES -->
   <div id="settings-modal" class="modal" hidden>
-    <div class="card modal-card">
-      <h2>Ajustes</h2>
+    <div class="janela modal-card">
+      <div class="janela-topo">
+        <span class="janela-ponto"></span>
+        <span>AJUSTES</span>
+      </div>
+      <div class="janela-corpo">
+        <label class="field">
+          <span>Memória para o jogo: <b id="ram-value"></b></span>
+          <input id="ram-slider" type="range" min="2048" max="16384" step="512">
+          <small id="ram-hint"></small>
+        </label>
 
-      <label class="field">
-        <span>Memória para o jogo: <b id="ram-value"></b></span>
-        <input id="ram-slider" type="range" min="2048" max="16384" step="512">
-        <small id="ram-hint"></small>
-      </label>
-
-      <div class="field">
-        <span>Skin</span>
-        <div class="skin-row">
-          <canvas id="skin-preview" width="64" height="64"></canvas>
-          <div class="skin-actions">
-            <div class="row tight">
-              <button id="btn-skin-choose" class="btn btn-dark">Escolher arquivo .png</button>
-              <button id="btn-skin-remove" class="btn btn-dark">Remover</button>
+        <div class="field">
+          <span>Skin</span>
+          <div class="skin-row">
+            <canvas id="skin-preview" width="64" height="64"></canvas>
+            <div class="skin-actions">
+              <div class="row tight">
+                <button id="btn-skin-choose" class="btn btn-dark">Escolher arquivo .png</button>
+                <button id="btn-skin-remove" class="btn btn-dark">Remover</button>
+              </div>
+              <label class="check"><input id="skin-slim" type="checkbox"> Braços finos (modelo Alex)</label>
+              <small id="skin-hint">Arquivo PNG de skin do Minecraft, 64x64. Vale para todos no servidor.</small>
             </div>
-            <label class="check"><input id="skin-slim" type="checkbox"> Braços finos (modelo Alex)</label>
-            <small id="skin-hint">Arquivo PNG de skin do Minecraft, 64x64. Vale para todos no servidor.</small>
           </div>
         </div>
-      </div>
 
-      <div class="row">
-        <button id="btn-open-game" class="btn btn-dark">Abrir pasta do jogo</button>
-        <button id="btn-open-logs" class="btn btn-dark">Abrir logs</button>
-      </div>
+        <div class="row">
+          <button id="btn-open-game" class="btn btn-dark">Abrir pasta do jogo</button>
+          <button id="btn-open-logs" class="btn btn-dark">Abrir logs</button>
+        </div>
 
-      <div class="row end">
-        <span id="app-version" class="muted"></span>
-        <button id="btn-close-settings" class="btn btn-gold">SALVAR</button>
+        <div class="row end">
+          <span id="app-version" class="muted"></span>
+          <button id="btn-close-settings" class="btn btn-link">SALVAR</button>
+        </div>
       </div>
     </div>
   </div>

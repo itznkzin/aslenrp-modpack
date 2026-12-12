@@ -182,8 +182,8 @@ ipcMain.handle('server:status', async () => {
 ipcMain.handle('news:get', async () => {
   try {
     const m = await manifestRecente();
-    return { news: Array.isArray(m.news) ? m.news : [], links: m.links || {}, banner: m.banner || null };
-  } catch { return { news: [], links: {}, banner: null }; }
+    return { news: Array.isArray(m.news) ? m.news : [], changelog: Array.isArray(m.changelog) ? m.changelog : [], links: m.links || {}, banner: m.banner || null };
+  } catch { return { news: [], changelog: [], links: {}, banner: null }; }
 });
 ipcMain.handle('open:url', (_e, url) => {
   if (typeof url === 'string' && /^https:\/\//.test(url)) shell.openExternal(url);
@@ -208,6 +208,10 @@ ipcMain.handle('modpack:info', async () => {
   return { instalada, nova };
 });
 
+ipcMain.handle('andar:get', () => {
+  // o jogo grava aqui o andar em que o jogador está (mod aslen-core)
+  try { return JSON.parse(fs.readFileSync(path.join(game.gameDir(), '.launcher', 'andar.json'), 'utf8')); } catch { return null; }
+});
 ipcMain.handle('settings:get', () => { const s = settings.get(); return { ...s, senha: s.senha ? true : false }; });
 ipcMain.handle('settings:save', (_e, partial) => { const { senha, nick, ...rest } = partial || {}; const s = settings.save(rest); return { ...s, senha: !!s.senha }; });
 
@@ -264,11 +268,14 @@ ipcMain.handle('game:play', async () => {
       onStatus: (status) => send('game:status', status),
       onStarted: () => {
         send('game:status', { phase: 'running', text: 'Minecraft aberto. Bom jogo!' });
-        if (win && !win.isDestroyed()) win.minimize();
+        // o launcher some enquanto o jogo está aberto (some da barra de tarefas também)
+        setTimeout(() => { if (win && !win.isDestroyed() && game.isRunning()) win.hide(); }, 2500);
       },
       onClosed: (code) => {
+        // fechou o jogo: o launcher volta
         if (win && !win.isDestroyed()) {
-          win.restore();
+          if (win.isMinimized()) win.restore();
+          win.show();
           win.focus();
         }
         if (code !== 0 && code !== null) {

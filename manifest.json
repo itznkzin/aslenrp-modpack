@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261211195541",
+  "version": "20261211200151",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -85,7 +85,7 @@
     }
   ],
   "launcher": {
-    "version": "0.5.3",
+    "version": "0.5.4",
     "files": [
       {
         "path": "src/config.js",
@@ -114,8 +114,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.2/src/main.js.zip",
-        "sha1": "b07576494018ac0137da8954fd14984e2647025a"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/main.js.zip",
+        "sha1": "b03885b27462aa34706f00dcf4a6e97f9e5602c8"
       },
       {
         "path": "src/modpack.js",
@@ -139,18 +139,18 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.3/src/renderer/app.js.zip",
-        "sha1": "9362ca0dc9e0791ef784b65bb7e2312927f2be78"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/app.js.zip",
+        "sha1": "63a1e11dc64dabfd008273bac1e673d9d029b389"
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.2/src/renderer/index.html.zip",
-        "sha1": "7bbd3887f804e7cf8601c2b977a2a1940288c8cf"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/index.html.zip",
+        "sha1": "8ecbb6383adde8f29f0b79c287a6f05ce8e8f34f"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.2/src/renderer/style.css.zip",
-        "sha1": "b307f0708f9aa473fc962fb9b718a8d11d16c856"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/style.css.zip",
+        "sha1": "250659cb368f5074461a823b1fa23aa1d2b09a02"
       },
       {
         "path": "assets/icon.png",
@@ -210,6 +210,41 @@
       "data": "06/12",
       "titulo": "Dummy de Treino",
       "texto": "Suporte de armadura + fardo de feno. Bata nele para ver seu dano e DPS."
+    }
+  ],
+  "changelog": [
+    {
+      "versao": "0.67.0",
+      "data": "11/12",
+      "titulo": "Alquimia, lojas e moderação",
+      "itens": [
+        "Nova profissão: Alquimista (5 níveis), na Casa de Alquimia de Karluin (Andar 5)",
+        "Lojas em todos os andares, com tela no estilo SAO",
+        "Artesão nível 2: linha e graveto de ouro (usados no suporte de poção)",
+        "Artesão agora fica no Andar 1 e o Ferreiro no Andar 2",
+        "Miragem: quando a cópia morre, o fantasma sai da areia; nome e nível em cima",
+        "Animais passivos com drops novos",
+        "Goblin segura a adaga direito",
+        "Lobby novo (mercadinho) e vaca com olhos",
+        "Menu M: painel de Moderação para a equipe"
+      ]
+    },
+    {
+      "versao": "0.63.0",
+      "data": "10/12",
+      "titulo": "Animais em HD",
+      "itens": [
+        "Texturas dos animais em resolução dobrada"
+      ]
+    },
+    {
+      "versao": "0.62.0",
+      "data": "10/12",
+      "titulo": "Andares refeitos",
+      "itens": [
+        "Os 5 andares refeitos com biomas novos (Biomes O' Plenty)",
+        "Lobby novo e animais novos nos andares 3 a 5"
+      ]
     }
   ]
 }

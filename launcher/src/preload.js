@@ -4,6 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('launcher', {
   info: () => ipcRenderer.invoke('app:info'),
   modpackInfo: () => ipcRenderer.invoke('modpack:info'),
+  andar: () => ipcRenderer.invoke('andar:get'),
   serverStatus: () => ipcRenderer.invoke('server:status'),
   news: () => ipcRenderer.invoke('news:get'),
   openUrl: (url) => ipcRenderer.invoke('open:url', url),
