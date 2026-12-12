@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261211201640",
+  "version": "20261211215755",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.69.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.69.0.jar",
-      "sha1": "e2f42edd6fec77b0ef4eaf95189c6dbcc22081dc",
-      "size": 4914279,
+      "path": "mods/aslen-core-0.71.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.71.0.jar",
+      "sha1": "c88c51a23cc7b46279be0c3fadd6d60c4a8ea134",
+      "size": 4976449,
       "mode": "always"
     },
     {
@@ -213,6 +213,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.71.0",
+      "data": "11/12",
+      "titulo": "O Subsolo",
+      "itens": [
+        "Andares -1 a -5: cavernas gigantes de mineração, pelo Portão de Teleporte",
+        "Cada andar negativo abre junto com o andar positivo de mesmo número",
+        "Cristalita (armas) e Mithril (armaduras), acima do diamante, no Andar -5",
+        "Andares positivos agora só têm carvão",
+        "Monumento da Vida mostra os caídos gravados na pedra"
+      ]
+    },
     {
       "versao": "0.69.0",
       "data": "11/12",
