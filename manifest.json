@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261211215755",
+  "version": "20261213181129",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.71.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.71.0.jar",
-      "sha1": "c88c51a23cc7b46279be0c3fadd6d60c4a8ea134",
-      "size": 4976449,
+      "path": "mods/aslen-core-0.72.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.72.0.jar",
+      "sha1": "d872acede47631e63cf0b85313ea18bc9f53d3c6",
+      "size": 5186644,
       "mode": "always"
     },
     {
@@ -213,6 +213,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.72.0",
+      "data": "13/12",
+      "titulo": "Link Start, Guia de Mobs e o Andar -6",
+      "itens": [
+        "Nova entrada Link Start toda vez que você entra no servidor",
+        "Ajuda virou duas bolhas: Manual do Iniciante e Guia de Mobs (registra cada criatura que você derrota)",
+        "Andares negativos aparecem no painel da torre: role abaixo do Andar 1",
+        "Novo Andar -6 com mithril; o -5 agora é de cristalita",
+        "Cavernas com saídas para norte, sul, leste e oeste e salão do portão decorado e protegido",
+        "Árvores cortadas e não replantadas renascem como muda depois de 12 horas"
+      ]
+    },
     {
       "versao": "0.71.0",
       "data": "11/12",
