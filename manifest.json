@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213213254",
+  "version": "20261213214419",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.76.3.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.3.jar",
-      "sha1": "98f4b9af67ac3af5c0061f0018e3d8275c804d4c",
-      "size": 7944298,
+      "path": "mods/aslen-core-0.76.4.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.4.jar",
+      "sha1": "fb70596fa13946e7bce3ed4015436914f10ddcd6",
+      "size": 7944114,
       "mode": "always"
     },
     {
@@ -213,6 +213,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.76.4",
+      "data": "13/12",
+      "titulo": "Mapa do Andar 5 e tela de registro",
+      "itens": [
+        "O mapa do andar agora reconhece a Cidadela (Andar 5) e os Campos de Cerejeira (Andar 7)",
+        "Tela de registro mais simples: só o nome do personagem e Aperte Enter para conectar!",
+        "Andar 5 com os biomas do Biomes O' Plenty: Lavender Field, Maple Woods, Mystic Grove e Redwood Forest"
+      ]
+    },
     {
       "versao": "0.76.3",
       "data": "13/12",
