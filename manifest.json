@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213193220",
+  "version": "20261213201458",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.74.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.74.0.jar",
-      "sha1": "86b0616397d11c10aa21e5f1e98fab4f8eae65d9",
-      "size": 7915552,
+      "path": "mods/aslen-core-0.75.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.75.0.jar",
+      "sha1": "3062434c30b8b597fb33b86d3c23567f9d28baba",
+      "size": 7942968,
       "mode": "always"
     },
     {
@@ -213,6 +213,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.75.0",
+      "data": "13/12",
+      "titulo": "Estado de morrendo e salões decorados",
+      "itens": [
+        "Quem perde toda a vida fica caído por 1min30 antes de morrer",
+        "Outro jogador agachado sobre o corpo por 10 segundos revive o caído",
+        "Caído se arrasta devagar, com a tela embaçada e escura nas bordas; segure G para desistir",
+        "Mobs preferem quem está de pé: só batem no caído se não houver ninguém vivo por perto",
+        "Salões dos teleportes dos andares negativos ganharam forja, oficina, depósito, acampamento e outros cantos decorados"
+      ]
+    },
     {
       "versao": "0.74.0",
       "data": "13/12",
