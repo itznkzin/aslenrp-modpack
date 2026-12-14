@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213211036",
+  "version": "20261213213254",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.76.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.0.jar",
-      "sha1": "05e1bd7c3e584d03dc1a2d77c5d36e2adc72f6ec",
-      "size": 7944066,
+      "path": "mods/aslen-core-0.76.3.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.3.jar",
+      "sha1": "98f4b9af67ac3af5c0061f0018e3d8275c804d4c",
+      "size": 7944298,
       "mode": "always"
     },
     {
@@ -213,6 +213,17 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.76.3",
+      "data": "13/12",
+      "titulo": "Cidadela refeita e torre do chefe fora da capital",
+      "itens": [
+        "Torre do chefe do Andar 5 agora fica fora da capital, 600 blocos ao sul",
+        "Andar 5 com quatro paisagens: campos de lavanda, floresta de bordos, bosque místico e sequoias com montanha nevada",
+        "Capital com casas de enxaimel, canal, fosso, catedral, bandeirolas e pracinhas",
+        "Corrigido o servidor fechando quando alguém entrava no Andar 5"
+      ]
+    },
     {
       "versao": "0.76.0",
       "data": "13/12",
