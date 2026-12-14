@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213214419",
+  "version": "20261213220019",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.76.4.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.4.jar",
-      "sha1": "fb70596fa13946e7bce3ed4015436914f10ddcd6",
-      "size": 7944114,
+      "path": "mods/aslen-core-0.77.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.77.0.jar",
+      "sha1": "689f8e98c55a750e525ef65df97abd90aad49072",
+      "size": 8030639,
       "mode": "always"
     },
     {
@@ -213,6 +213,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.77.0",
+      "data": "13/12",
+      "titulo": "A capital do Andar 5 ganhou vida",
+      "itens": [
+        "21 moradores novos na Cidadela de Aslen, cada um com suas falas e aparência própria",
+        "Três lojas: Taverna da Brunhilda, Padaria do Mestre Teodoro e Armazém da Odete",
+        "Quatro missões que levam aos campos de lavanda, ao bosque místico e à montanha nevada",
+        "Casas da capital mobiliadas por dentro: tavernas, padarias, ferrarias, bibliotecas, boticas e sedes de guilda",
+        "As plantações de fora da muralha foram retiradas"
+      ]
+    },
     {
       "versao": "0.76.4",
       "data": "13/12",
