@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213181129",
+  "version": "20261213193220",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.72.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.72.0.jar",
-      "sha1": "d872acede47631e63cf0b85313ea18bc9f53d3c6",
-      "size": 5186644,
+      "path": "mods/aslen-core-0.74.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.74.0.jar",
+      "sha1": "86b0616397d11c10aa21e5f1e98fab4f8eae65d9",
+      "size": 7915552,
       "mode": "always"
     },
     {
@@ -213,6 +213,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.74.0",
+      "data": "13/12",
+      "titulo": "Criaturas novas, minérios diários e menu em cascata",
+      "itens": [
+        "45 criaturas novas: 3 hostis em cada um dos Andares 3, 4 e 5 e, em cada andar negativo, 2 passivas e 4 hostis (no lugar dos zumbis e esqueletos)",
+        "Todo dia às 6h os veios de minério mudam de lugar e voltam cheios",
+        "Cristalita só existe no Andar -5 e mithril só no -6",
+        "Menu M: Habilidades e Ajuda agora abrem em colunas de tópico e subtópico",
+        "Armas e ferramentas de cristalita e armadura de mithril com visual novo",
+        "Som de fundo das cavernas mais calmo e novo som de mergulho no Link Start"
+      ]
+    },
     {
       "versao": "0.72.0",
       "data": "13/12",
