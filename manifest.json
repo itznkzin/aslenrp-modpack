@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213201458",
+  "version": "20261213211036",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.75.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.75.0.jar",
-      "sha1": "3062434c30b8b597fb33b86d3c23567f9d28baba",
-      "size": 7942968,
+      "path": "mods/aslen-core-0.76.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.76.0.jar",
+      "sha1": "05e1bd7c3e584d03dc1a2d77c5d36e2adc72f6ec",
+      "size": 7944066,
       "mode": "always"
     },
     {
@@ -213,6 +213,17 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.76.0",
+      "data": "13/12",
+      "titulo": "Cidadela de Aslen e nova ordem dos andares",
+      "itens": [
+        "Novo Andar 5: a Cidadela de Aslen, uma capital murada com castelo, coliseu, mercado e parque",
+        "Os Campos de Cerejeira (Karluin) agora são o Andar 7",
+        "O Andar 6 aparece como Em breve; quem vence o Andar 5 libera o 7 por enquanto",
+        "Tela de entrada mais limpa: Entrar, conta e senha"
+      ]
+    },
     {
       "versao": "0.75.0",
       "data": "13/12",
