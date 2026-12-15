@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261214211940",
+  "version": "20261214225139",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.79.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.79.0.jar",
-      "sha1": "cb29c8d73c72fde54f6d915dae4cff5865e5e890",
-      "size": 8311501,
+      "path": "mods/aslen-core-0.80.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.80.0.jar",
+      "sha1": "73b36641431c36e3b0451a46cfb78ab1e7ee4ad4",
+      "size": 8458882,
       "mode": "always"
     },
     {
@@ -82,6 +82,55 @@
       "sha1": "2965a82b66b9f6dac5ac3ccdfbe51b3bc9f5b8f9",
       "size": 322417,
       "mode": "always"
+    },
+    {
+      "path": "mods/sodium-fabric-0.5.13+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/OihdIimA/sodium-fabric-0.5.13%2Bmc1.20.1.jar",
+      "sha1": "bcdbf37d9494e405cba210d7a80ed58e756297b5",
+      "size": 971552,
+      "mode": "always"
+    },
+    {
+      "path": "mods/indium-1.0.36+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/Orvt0mRa/versions/nQHYSjxO/indium-1.0.36%2Bmc1.20.1.jar",
+      "sha1": "d824614e7a173d273167969f427702f51846aca7",
+      "size": 105382,
+      "mode": "always"
+    },
+    {
+      "path": "mods/iris-1.7.6+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/s5eFLITc/iris-1.7.6%2Bmc1.20.1.jar",
+      "sha1": "880c0b9ce38bb4997645793407c1801df83f4233",
+      "size": 2726899,
+      "mode": "always"
+    },
+    {
+      "path": "mods/continuity-3.0.0+1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/1IjD5062/versions/qGTDcjHM/continuity-3.0.0%2B1.20.1.jar",
+      "sha1": "b9b3908c93efed3da5ad7caaf733b9d5b678c85f",
+      "size": 1016063,
+      "mode": "always"
+    },
+    {
+      "path": "resourcepacks/Stay_True_1.20.zip",
+      "url": "https://mediafilez.forgecdn.net/files/4624/707/Stay_True_1.20.zip",
+      "sha1": "e62cef3d46234f8e2b04d5d01c870a6f41f9ae79",
+      "size": 2139266,
+      "mode": "always"
+    },
+    {
+      "path": "shaderpacks/BSL_v10.1.9.zip",
+      "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/UOovZBcu/BSL_v10.1.9.zip",
+      "sha1": "ca1e7c1ca62e131dec5fc2955f103066be92e92d",
+      "size": 1137645,
+      "mode": "always"
+    },
+    {
+      "path": "config/iris.properties",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/config/iris.properties",
+      "sha1": "95b43c22b42496d932598affe92d36617706a2ab",
+      "size": 72,
+      "mode": "once"
     }
   ],
   "launcher": {
@@ -213,6 +262,22 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.80.0",
+      "data": "14/12/2026",
+      "titulo": "Profissões novas, hotbar SAO, texturas e shaders",
+      "itens": [
+        "Novas profissões: Armeiro, Coureiro, Cozinheiro e Joalheiro; Ferreiro agora faz armaduras e escudos",
+        "Cada nível de profissão é ensinado por um mestre num andar diferente, com Livro de Receitas",
+        "Escudos de cobre, ferro, ouro, diamante, cristalita e mithril; armadura de cobre",
+        "As 35 criaturas das minas soltam materiais próprios; pratos com efeitos, anéis e amuletos",
+        "Hotbar no estilo SAO e barra da party com vida e nível",
+        "Teleporte pelo menu M, em cima da plataforma do Portão de Teleporte",
+        "Espada de madeira no kit inicial; rolamento novo",
+        "Texture pack Stay True e shader BSL (tecla K liga e desliga)",
+        "Correções: escudo na frente do menu M, mochila no criativo, nome do personagem em cima da cabeça"
+      ]
+    },
     {
       "versao": "0.79.0",
       "data": "14/12",
