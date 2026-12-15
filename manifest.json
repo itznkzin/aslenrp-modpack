@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261213220019",
+  "version": "20261214211940",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.77.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.77.0.jar",
-      "sha1": "689f8e98c55a750e525ef65df97abd90aad49072",
-      "size": 8030639,
+      "path": "mods/aslen-core-0.79.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.79.0.jar",
+      "sha1": "cb29c8d73c72fde54f6d915dae4cff5865e5e890",
+      "size": 8311501,
       "mode": "always"
     },
     {
@@ -213,6 +213,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.79.0",
+      "data": "14/12",
+      "titulo": "Quatro andares novos e as criaturas das minas",
+      "itens": [
+        "Andares 6, 8, 9 e 10 abertos: Brejo das Lanternas, Caldeira Rubra, Necrópole das Cinzas e Arquipélago dos Ventos",
+        "52 moradores novos nas capitais Candeia, Fornax, Vigília e Zéfira, com 9 lojas e 8 missões",
+        "Subsolo com 35 criaturas novas, animadas, no lugar das antigas",
+        "Os monstros das minas agora preparam o golpe: dá para ver o ataque vindo e sair da frente",
+        "Olhos, brasas e cristais das criaturas brilham no escuro"
+      ]
+    },
     {
       "versao": "0.77.0",
       "data": "13/12",
