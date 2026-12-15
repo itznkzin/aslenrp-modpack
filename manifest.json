@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261214225139",
+  "version": "20261214232343",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.80.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.80.0.jar",
-      "sha1": "73b36641431c36e3b0451a46cfb78ab1e7ee4ad4",
-      "size": 8458882,
+      "path": "mods/aslen-core-0.81.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.81.0.jar",
+      "sha1": "6b9c2a08991b38114a89c60dc66f602d03b5122e",
+      "size": 8468003,
       "mode": "always"
     },
     {
@@ -262,6 +262,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.81.0",
+      "data": "14/12/2026",
+      "titulo": "Vila Inicial nova e operador em serviço",
+      "itens": [
+        "Vila Inicial refeita: casas de carvalho, praça com chafariz, Paço de Aslen com o Monumento da Vida, riacho, mercado e muralha nova",
+        "Mural de Missões na praça: clique para ver os pedidos dos moradores",
+        "Teleporte pelo menu M em qualquer lugar da capital do andar",
+        "Hotbar no estilo SAO e espada de madeira no kit inicial",
+        "/operador: o OP só tem poderes quando entra em serviço",
+        "Casas de aluguel novas (quem alugava ganhou uma casa nova)"
+      ]
+    },
     {
       "versao": "0.80.0",
       "data": "14/12/2026",
