@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261214232343",
+  "version": "20261215011232",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.81.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.81.0.jar",
-      "sha1": "6b9c2a08991b38114a89c60dc66f602d03b5122e",
-      "size": 8468003,
+      "path": "mods/aslen-core-0.82.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.0.jar",
+      "sha1": "5aa96e077d0fbf28965810911ba591b9bae95ef7",
+      "size": 8406559,
       "mode": "always"
     },
     {
@@ -262,6 +262,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.82.0",
+      "data": "15/12/2026",
+      "titulo": "Vila Inicial refeita, diálogo e menus no estilo SAO",
+      "itens": [
+        "Vila Inicial reconstruída: casas de carvalho todas diferentes e mobiliadas, Paço de Aslen novo, praça com chafariz, mercado e mais luz",
+        "Taverna com balcão de verdade, palco novo do Lúcio e mural de missões com os cartazes pregados no quadro",
+        "Lis, a Guia: fica no chafariz e explica o básico para quem acabou de chegar",
+        "Skins novas para os moradores da Vila Inicial",
+        "Conversa com NPC no estilo SAO: respostas numeradas, escolha com o mouse, números ou setas",
+        "Janelas do menu M (Status, Carteira, Missões, Amigos, Party, Guilda, Manual, Guia de Mobs) em branco e laranja",
+        "Tela de teleporte: torre de Aincrad nova, girando devagar, com os andares negativos finos",
+        "Chafarizes no lugar dos anéis de teleporte das outras capitais"
+      ]
+    },
     {
       "versao": "0.81.0",
       "data": "14/12/2026",
