@@ -204,12 +204,12 @@
       {
         "path": "assets/icon.png",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/icon.png.zip",
-        "sha1": "dfeebd72185191ea24dc8f5a885e1b3305a0370e"
+        "sha1": "9a8908f7caae0f440fc90964575924e6e885bb68"
       },
       {
         "path": "assets/logo.png",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/logo.png.zip",
-        "sha1": "6f06b630a4487f5461ef79a7d649cbe0d07fbe0d"
+        "sha1": "1a75665d3fee8cb6aee6f58be5904b7a249128f6"
       },
       {
         "path": "src/status.js",
@@ -224,7 +224,7 @@
       {
         "path": "assets/icon.ico",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/icon.ico.zip",
-        "sha1": "7f2a784e05fc9dd6d7a1dc2c76a4d21c29604e5a"
+        "sha1": "e7f94a67981cd4eb65fb6faccc610ae425538d12"
       }
     ]
   },
