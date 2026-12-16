@@ -244,7 +244,7 @@ function setStatus({ phase, text, progress }) {
   $('btn-play').disabled = busy || phase === 'running';
   const txt = document.querySelector('#btn-play .btn-start-txt');
   const sub = document.querySelector('#btn-play small');
-  if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'JOGAR';
+  if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'LINK START';
   if (sub) sub.textContent = phase === 'running' ? 'bom jogo!' : busy ? 'preparando' : 'entrar no Aslen';
   $('btn-logout').disabled = busy;
 

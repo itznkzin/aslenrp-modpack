@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261215215045",
+  "version": "20261215220351",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -134,7 +134,7 @@
     }
   ],
   "launcher": {
-    "version": "0.5.7",
+    "version": "0.6.0",
     "files": [
       {
         "path": "src/config.js",
@@ -188,18 +188,18 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/app.js.zip",
-        "sha1": "63a1e11dc64dabfd008273bac1e673d9d029b389"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.6.0/src/renderer/app.js.zip",
+        "sha1": "8715f1529ddef541d4933b824574112c52f3c405"
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/index.html.zip",
-        "sha1": "8ecbb6383adde8f29f0b79c287a6f05ce8e8f34f"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.6.0/src/renderer/index.html.zip",
+        "sha1": "42b328f7a0925408e72a2e0aabd9f3313deb641a"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/renderer/style.css.zip",
-        "sha1": "250659cb368f5074461a823b1fa23aa1d2b09a02"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.6.0/src/renderer/style.css.zip",
+        "sha1": "2badb93bb52b21ef839daa6bac9e138b81044da2"
       },
       {
         "path": "assets/icon.png",
@@ -225,6 +225,11 @@
         "path": "assets/icon.ico",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.6/assets/icon.ico.zip",
         "sha1": "8fa053eca8e3a81142d67b09beb4b9176b8e1aec"
+      },
+      {
+        "path": "src/renderer/Cinzel.ttf",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.6.0/src/renderer/Cinzel.ttf.zip",
+        "sha1": "060d1bc090cb2b06eaddaf89e4b55759ec99ac3c"
       }
     ]
   },
