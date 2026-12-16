@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261215201855",
+  "version": "20261215202005",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -134,7 +134,7 @@
     }
   ],
   "launcher": {
-    "version": "0.5.6",
+    "version": "0.5.7",
     "files": [
       {
         "path": "src/config.js",
@@ -143,8 +143,8 @@
       },
       {
         "path": "src/download.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/download.js.zip",
-        "sha1": "edca900e2a9fe445a6bd97e7b6da15e08ca2a066"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.7/src/download.js.zip",
+        "sha1": "86b454e7bc66a886ca18cb410185e71a93cbbde9"
       },
       {
         "path": "src/fabric.js",

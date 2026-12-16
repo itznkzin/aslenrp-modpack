@@ -41,7 +41,9 @@ async function downloadOnce(url, dest, expectedSha1, onBytes) {
   // Com compressão (gzip), o content-length é do arquivo comprimido: não dá para comparar.
   const expectedLen = res.headers.get('content-encoding') ? 0 : (Number(res.headers.get('content-length')) || 0);
   const onDisk = fs.statSync(tmp).size;
-  if ((expectedLen && total !== expectedLen) || onDisk !== total) {
+  // Com o sha1 conferido logo abaixo, o tamanho que o servidor informa não importa (há redes e antivírus que
+  // mexem nesse cabeçalho); sem sha1, o tamanho é a única garantia de que o arquivo veio inteiro.
+  if ((!expectedSha1 && expectedLen && total !== expectedLen) || onDisk !== total) {
     fs.rmSync(tmp, { force: true });
     throw new Error(`Download incompleto: ${path.basename(dest)}`);
   }
