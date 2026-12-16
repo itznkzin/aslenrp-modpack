@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261215192420",
+  "version": "20261215201348",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.82.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.1.jar",
-      "sha1": "c375742f5cef736e5117ca3ca242e66a6543600e",
-      "size": 8406892,
+      "path": "mods/aslen-core-0.82.3.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.3.jar",
+      "sha1": "75e43421f96c22c5e8566141cda8a98bca414821",
+      "size": 8507715,
       "mode": "always"
     },
     {
@@ -262,6 +262,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.82.3",
+      "data": "15/12/2026",
+      "titulo": "Logo nova, habilidades e hotbar",
+      "itens": [
+        "Logo nova do Aslen RP no jogo e no launcher",
+        "Tela de habilidades refeita: cartões das equipadas em cima e as disponíveis em grupos embaixo",
+        "Ferraria e Culinária saíram das habilidades: agora são só as profissões dos NPCs",
+        "Hotbar nova no estilo do menu",
+        "Campos de texto do menu sem a sombra que deixava a letra grossa",
+        "NPCs curvados (como o Velho Bartolomeu) com o corpo inteiro, sem a cintura solta das pernas"
+      ]
+    },
     {
       "versao": "0.82.1",
       "data": "15/12/2026",
