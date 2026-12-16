@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261215202005",
+  "version": "20261215215045",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.82.3.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.3.jar",
-      "sha1": "75e43421f96c22c5e8566141cda8a98bca414821",
-      "size": 8507715,
+      "path": "mods/aslen-core-0.83.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.83.0.jar",
+      "sha1": "81115bf70c9dd02cffa362dc17ada33364ac5836",
+      "size": 8560722,
       "mode": "always"
     },
     {
@@ -262,6 +262,23 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.83.0",
+      "data": "15/12/2026",
+      "titulo": "Guilda nova, corte de árvore e casas completas",
+      "itens": [
+        "Espada de Duas Mãos libera com 500 de Espada de Uma Mão; Rapieira com 500 de Adaga",
+        "Arma sem a habilidade equipada erra 50% dos golpes",
+        "XP dividido entre os jogadores pelo dano causado",
+        "Árvores: cada golpe afina o tronco; no último a árvore inteira cai",
+        "Buracos cavados no terreno voltam quando o servidor reinicia",
+        "Guilda: custa 500 Aslen, tela nova com cargos, banco e histórico",
+        "Casas: divida com até 3 pessoas; toda casa ganha o básico (camas, baús, barris, fornalha, defumador, bancada e suporte)",
+        "Teleporte para o Andar 1 grátis; menos monstros; andares negativos com o nível do andar correspondente",
+        "Menu M menor, mural mostra todas as missões, convites completam com o nome do personagem",
+        "Vila: ponte nova, mais roças, portas e escadas desbloqueadas"
+      ]
+    },
     {
       "versao": "0.82.3",
       "data": "15/12/2026",
