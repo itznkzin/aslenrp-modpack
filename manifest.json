@@ -134,7 +134,7 @@
     }
   ],
   "launcher": {
-    "version": "0.5.4",
+    "version": "0.5.5",
     "files": [
       {
         "path": "src/config.js",
@@ -203,13 +203,13 @@
       },
       {
         "path": "assets/icon.png",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/assets/icon.png.zip",
-        "sha1": "78e12a0b34ccc8ff959308e319ef141cb0d0b60e"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/icon.png.zip",
+        "sha1": "dfeebd72185191ea24dc8f5a885e1b3305a0370e"
       },
       {
         "path": "assets/logo.png",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/assets/logo.png.zip",
-        "sha1": "1d91fabc4bc11bd7d260d1d241725406adad9561"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/logo.png.zip",
+        "sha1": "6f06b630a4487f5461ef79a7d649cbe0d07fbe0d"
       },
       {
         "path": "src/status.js",
@@ -223,8 +223,8 @@
       },
       {
         "path": "assets/icon.ico",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.1/assets/icon.ico.zip",
-        "sha1": "8ac5c89a0b85de73c19e942afbc9c2861715c9ee"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.5/assets/icon.ico.zip",
+        "sha1": "7f2a784e05fc9dd6d7a1dc2c76a4d21c29604e5a"
       }
     ]
   },
