@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261215011232",
+  "version": "20261215192420",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.82.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.0.jar",
-      "sha1": "5aa96e077d0fbf28965810911ba591b9bae95ef7",
-      "size": 8406559,
+      "path": "mods/aslen-core-0.82.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.82.1.jar",
+      "sha1": "c375742f5cef736e5117ca3ca242e66a6543600e",
+      "size": 8406892,
       "mode": "always"
     },
     {
@@ -262,6 +262,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.82.1",
+      "data": "15/12/2026",
+      "titulo": "Ajustes da Vila Inicial",
+      "itens": [
+        "Aviso de operador em serviço aparece só por alguns segundos, sem ficar preso na tela",
+        "Paço de Aslen simétrico, com entrada nova no centro",
+        "Borda da área da vila em rampa suave até o terreno de fora, sem paredão"
+      ]
+    },
     {
       "versao": "0.82.0",
       "data": "15/12/2026",
