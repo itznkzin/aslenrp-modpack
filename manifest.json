@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261215201348",
+  "version": "20261215201855",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -127,7 +127,7 @@
     },
     {
       "path": "config/iris.properties",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/config/iris.properties",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/config/iris.properties.zip",
       "sha1": "95b43c22b42496d932598affe92d36617706a2ab",
       "size": 72,
       "mode": "once"
