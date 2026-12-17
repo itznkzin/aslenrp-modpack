@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261216212818",
+  "version": "20261216220851",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.86.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.86.1.jar",
-      "sha1": "48316f2ab0c4f41494d04aff4765adced2bd7b39",
-      "size": 9148497,
+      "path": "mods/aslen-core-0.88.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.0.jar",
+      "sha1": "1799aa8229f72d27bc22a2496cc4d1fcc57c202d",
+      "size": 9260096,
       "mode": "always"
     },
     {
@@ -267,6 +267,27 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.88.0",
+      "data": "16/12/2026",
+      "titulo": "Criação de personagem, raças, Tanque e novas habilidades",
+      "itens": [
+        "Criação do personagem em 4 telas: Nome, Raça, Classes e Habilidades (o /personagem criar saiu)",
+        "Raças: Humano, Elfo e Anão, cada uma com bônus próprios; quem já tinha personagem escolhe uma vez",
+        "Regras de nome: um ou dois nomes, maiúscula no começo, de 3 a 20 letras, com filtro de palavrões",
+        "\"Profissão\" agora se chama \"Classe\" (o comando /classe também funciona)",
+        "Vidas voltaram para 3",
+        "Saldo de Aslen mais simples no canto da tela",
+        "Guardar a arma: rodinha do mouse ou tecla de número; o Q volta a soltar o item",
+        "Rolamento com a animação do Combat Roll",
+        "Defesa virou Tanque: só o Tanque usa escudo, bloqueia 100% até 5 vezes e tem resistência passiva",
+        "5 Shield Skills novas: Golpe de Escudo, Muralha, Investida de Escudo, Guardião e Fortaleza",
+        "Coleta nova: Cultivo, Lenhador, Herbalismo e Caça",
+        "Espaços de habilidade: duelo até 4 (níveis 20, 40 e 60) e coleta até 2 (nível 50)",
+        "Tecla X usa a Sword Skill da arma na mão e a C a Shield Skill do Tanque",
+        "Cura aparece no menu de habilidades"
+      ]
+    },
     {
       "versao": "0.86.1",
       "data": "16/12/2026",
