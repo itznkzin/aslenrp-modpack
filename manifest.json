@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261216195915",
+  "version": "20261216202758",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.85.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.85.0.jar",
-      "sha1": "133684b81b87c7447665e6f3f01b93dc9970ed1b",
-      "size": 9052173,
+      "path": "mods/aslen-core-0.85.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.85.1.jar",
+      "sha1": "d5b0cc1f300569ca753b0e6f17de433630dcacbd",
+      "size": 9051255,
       "mode": "always"
     },
     {
@@ -267,6 +267,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.85.1",
+      "data": "16/12/2026",
+      "titulo": "Ajustes na postura de combate",
+      "itens": [
+        "Tecla Q sai do modo de combate (fora dele, solta o item normalmente); o R não é mais usado e não briga com os shaders",
+        "No modo de combate a barra de XP some e a fome, a armadura, a sede e o ar ficam dos lados da placa da arma",
+        "Menu M no modo de combate abre em primeira pessoa e volta para o ombro ao fechar",
+        "As habilidades só aparecem na postura de combate",
+        "Tomar dano agora quebra o combo de verdade (também quando quem apanha é jogador)",
+        "Marca vermelha do golpe fica em cima do corpo, sem arco no ar",
+        "Aviso ao tentar coletar plantas em área protegida"
+      ]
+    },
     {
       "versao": "0.85.0",
       "data": "16/12/2026",
