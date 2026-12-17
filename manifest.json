@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261215220351",
+  "version": "20261216195915",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.83.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.83.0.jar",
-      "sha1": "81115bf70c9dd02cffa362dc17ada33364ac5836",
-      "size": 8560722,
+      "path": "mods/aslen-core-0.85.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.85.0.jar",
+      "sha1": "133684b81b87c7447665e6f3f01b93dc9970ed1b",
+      "size": 9052173,
       "mode": "always"
     },
     {
@@ -267,6 +267,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.85.0",
+      "data": "16/12/2026",
+      "titulo": "Chefes novos, combo, postura de ataque e alquimia",
+      "itens": [
+        "Chefes novos: Grik, o Guarda-Chaves (Andar 1), Couraça de Ocre (Andar 4), Anciã da Última Florada (Andar 7) e Grifo das Escarpas (Andar 10); Frostwatch agora guarda a torre do Andar 3",
+        "Torres dos Andares 3, 4, 7 e 10 com portão e Boss Fight pelo menu M, como nos Andares 1 e 2",
+        "Modelos novos animados para vaca, porco, ovelha, raposa, lhama, coelho da neve e tatu; Mariposa das Pétalas nos Campos de Cerejeira",
+        "Sistema de combo: contador de golpes, dano que sobe com o combo e finalizador; tomar dano quebra o combo",
+        "Postura de ataque (câmera no ombro, tecla R guarda a arma); o rolamento só funciona na postura",
+        "Marca vermelha em volta do alvo a cada golpe e cursor verde em cima dos jogadores",
+        "Coleta de 14 ervas pelos andares e Caldeirão de Alquimia com 35 receitas (o alambique antigo foi desativado)",
+        "Loading screen Link Start mais detalhada e com som novo; menu da guilda arrumado"
+      ]
+    },
     {
       "versao": "0.83.0",
       "data": "15/12/2026",
