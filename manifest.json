@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261216202758",
+  "version": "20261216212353",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.85.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.85.1.jar",
-      "sha1": "d5b0cc1f300569ca753b0e6f17de433630dcacbd",
-      "size": 9051255,
+      "path": "mods/aslen-core-0.86.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.86.0.jar",
+      "sha1": "502a1c04f862164fe9f3be7688198b0604e4353a",
+      "size": 9141188,
       "mode": "always"
     },
     {
@@ -267,6 +267,23 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.86.0",
+      "data": "16/12/2026",
+      "titulo": "Curandeiros: habilidade Cura, cajados e mana",
+      "itens": [
+        "Habilidade nova: Cura (até 2000). Sobe curando outros jogadores, o dobro em combate",
+        "Cajados de Madeira, Pedra, Cobre, Ferro, Ouro, Diamante, Cristalita e Mithril: quanto melhor o material, mais cura",
+        "7 magias nas teclas X e C com o cajado na mão: Toque Restaurador, Círculo de Ervas, Purificar, Escudo de Pétalas, Bênção do Vento, Elo Vital e Último Suspiro",
+        "Mana: 500 no começo, +1 por ponto de Cura; volta sozinha e com a Poção de Mana do Caldeirão",
+        "Hastes de cajado feitas pelo Ferreiro e Cristal de Cura feito pelo Alquimista",
+        "Espaços de habilidade: 1 no começo, o 2º no nível 20 e mais um a cada 15 níveis",
+        "Armas de madeira, pedra, cobre e ferro não erram mais sem a habilidade",
+        "Marca vermelha do golpe agora fica presa ao corpo do mob",
+        "Armas de cristalita, aço e cobre com a mesma animação das outras",
+        "Admin no criativo não fica mais Caído; comando /levantar"
+      ]
+    },
     {
       "versao": "0.85.1",
       "data": "16/12/2026",
