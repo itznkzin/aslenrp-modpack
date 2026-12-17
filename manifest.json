@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261216212353",
+  "version": "20261216212818",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.86.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.86.0.jar",
-      "sha1": "502a1c04f862164fe9f3be7688198b0604e4353a",
-      "size": 9141188,
+      "path": "mods/aslen-core-0.86.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.86.1.jar",
+      "sha1": "48316f2ab0c4f41494d04aff4765adced2bd7b39",
+      "size": 9148497,
       "mode": "always"
     },
     {
@@ -267,6 +267,15 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.86.1",
+      "data": "16/12/2026",
+      "titulo": "Saldo e itens coletados na tela",
+      "itens": [
+        "Saldo de Aslen aparece no canto inferior esquerdo (com animação quando muda)",
+        "Itens pegos do chão aparecem em cartões no canto inferior direito por 5 segundos (mesmo item soma)"
+      ]
+    },
     {
       "versao": "0.86.0",
       "data": "16/12/2026",
