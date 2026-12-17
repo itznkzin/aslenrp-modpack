@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261216220851",
+  "version": "20261217185250",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.88.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.0.jar",
-      "sha1": "1799aa8229f72d27bc22a2496cc4d1fcc57c202d",
-      "size": 9260096,
+      "path": "mods/aslen-core-0.88.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.1.jar",
+      "sha1": "63a6ebea34ffaa88e8b6b5338e7466141b7cd5d9",
+      "size": 9260347,
       "mode": "always"
     },
     {
@@ -267,6 +267,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.88.1",
+      "data": "17/12/2026",
+      "titulo": "Correções: Link Start, tela do nome e anão",
+      "itens": [
+        "Tela de carregamento sem os quadrados brancos no meio",
+        "Regras do nome não saem mais do quadro",
+        "Anão: câmera na altura certa e cristal verde mais baixo"
+      ]
+    },
     {
       "versao": "0.88.0",
       "data": "16/12/2026",
