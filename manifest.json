@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217190942",
+  "version": "20261217191112",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.88.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.1.jar",
-      "sha1": "63a6ebea34ffaa88e8b6b5338e7466141b7cd5d9",
-      "size": 9260347,
+      "path": "mods/aslen-core-0.88.2.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.2.jar",
+      "sha1": "7cf80da1b4af04140661cd0c7d15b15fcb79c216",
+      "size": 9287088,
       "mode": "always"
     },
     {
@@ -267,6 +267,17 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.88.2",
+      "data": "17/12/2026",
+      "titulo": "Rolamento do Combat Roll e ajustes",
+      "itens": [
+        "Rolamento igual ao Combat Roll: mais rápido, sem pulinho e para a frente quando parado",
+        "Postura de combate sem as barras de fome e sede",
+        "Painel de classes sem texto saindo dos cartões",
+        "NPCs com a parte de baixo das mãos corrigida"
+      ]
+    },
     {
       "versao": "0.88.1",
       "data": "17/12/2026",
