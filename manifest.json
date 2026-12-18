@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217200641",
+  "version": "20261217201225",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.89.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.0.jar",
-      "sha1": "fc9712bd173f9efd627efcb8b94bdce4013c1ee2",
-      "size": 10576366,
+      "path": "mods/aslen-core-0.89.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.1.jar",
+      "sha1": "7d74a5c66906a53de2e793ca6dd75074bce6b349",
+      "size": 10577124,
       "mode": "always"
     },
     {
@@ -267,6 +267,14 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.89.1",
+      "data": "17/12/2026",
+      "titulo": "Botão de Replays",
+      "itens": [
+        "Botão Replays na tela inicial para abrir as gravações do Replay Mod"
+      ]
+    },
     {
       "versao": "0.89.0",
       "data": "17/12/2026",
