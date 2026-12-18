@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261217185250",
+  "version": "20261217190942",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -134,7 +134,7 @@
     }
   ],
   "launcher": {
-    "version": "0.6.0",
+    "version": "0.6.1",
     "files": [
       {
         "path": "src/config.js",
@@ -168,8 +168,8 @@
       },
       {
         "path": "src/modpack.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.5/src/modpack.js.zip",
-        "sha1": "f3d27af6519958114767cb3c0751aa3799813fde"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.6.1/src/modpack.js.zip",
+        "sha1": "0709604d183d4fb09c84e8939c7fc272cd6af9ad"
       },
       {
         "path": "src/preload.js",
@@ -586,5 +586,8 @@
         "Lobby novo e animais novos nos andares 3 a 5"
       ]
     }
+  ],
+  "manter": [
+    "mods/replaymod-*.jar"
   ]
 }

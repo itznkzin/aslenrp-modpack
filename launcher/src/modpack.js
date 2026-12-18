@@ -127,14 +127,17 @@ async function syncModpack(gameRoot, manifestUrl, onStatus) {
     }
   }
 
-  // 4) Nas pastas "estritas" (ex.: mods), só ficam os arquivos oficiais.
+  // 4) Nas pastas "estritas" (ex.: mods), só ficam os arquivos oficiais
+  //    (menos os da lista "manter", ex.: o Replay Mod de quem grava vídeo: só existe no PC dessa pessoa).
+  const manter = (manifest.manter || []).map((g) => new RegExp('^' + String(g).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$', 'i'));
+  const manterArq = (rel) => manter.some((r) => r.test(rel));
   for (const folder of manifest.strictFolders || []) {
     const dir = safeResolve(gameRoot, folder);
     if (!fs.existsSync(dir)) continue;
     for (const name of fs.readdirSync(dir)) {
       const rel = `${String(folder).replace(/\\/g, '/').replace(/\/$/, '')}/${name}`;
       const full = path.join(dir, name);
-      if (!official.has(rel) && fs.statSync(full).isFile()) await apagar(full, rel);
+      if (!official.has(rel) && !manterArq(rel) && fs.statSync(full).isFile()) await apagar(full, rel);
     }
   }
 
