@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217202157",
+  "version": "20261217220434",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.89.2.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.2.jar",
-      "sha1": "6a0729582627abe770eb906fb47aea385a09aede",
-      "size": 10578054,
+      "path": "mods/aslen-core-0.90.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.90.0.jar",
+      "sha1": "99c551bf69dd4df866594e55cf5b94d599ec4505",
+      "size": 10712003,
       "mode": "always"
     },
     {
@@ -116,6 +116,20 @@
       "url": "https://mediafilez.forgecdn.net/files/4624/707/Stay_True_1.20.zip",
       "sha1": "e62cef3d46234f8e2b04d5d01c870a6f41f9ae79",
       "size": 2139266,
+      "mode": "always"
+    },
+    {
+      "path": "resourcepacks/Excalibur_V1.21.10.zip",
+      "url": "https://cdn.modrinth.com/data/hJAzl1Bs/versions/huFceXOe/Excalibur_V1.21.10.zip",
+      "sha1": "64d9a2745ce42928dce791936631b20da36ffa27",
+      "size": 19552296,
+      "mode": "always"
+    },
+    {
+      "path": "resourcepacks/Clarent_12110_1201_v3.zip",
+      "url": "https://cdn.modrinth.com/data/asD9taD4/versions/ee7f56hx/Clarent_12110_1201_v3.zip",
+      "sha1": "adf68e8e794e5410eaf41ac454610da6ee9a0da0",
+      "size": 2581625,
       "mode": "always"
     },
     {
@@ -267,6 +281,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.90.0",
+      "data": "17/12/2026",
+      "titulo": "Raridade, menu M novo e visual Excalibur",
+      "itens": [
+        "Raridade de itens: armas, armaduras, escudos, cajados e joias saem Comum, Incomum, Rara, Épica, Lendária ou Mítica, com bônus e moldura própria no tooltip",
+        "Texturas Excalibur + Clarent ligadas por padrão (Stay True continua por baixo)",
+        "Menu M redesenhado: botões maiores, nomes sempre visíveis, cartão do personagem e categorias Personagem, Social, Mundo, Notificações, Ajuda e Sistema",
+        "Novo: Equipamento, Conquistas e Títulos (título aparece no TAB), Duelo (até metade da vida) e Notificações",
+        "Manual da Classe na Ajuda para Ferreiro, Artesão, Alquimista e as outras classes",
+        "Minérios, fornalha de tijolo, ervas, lápide e caldeirão no estilo do Excalibur",
+        "Peixes nascem no rio da Vila Inicial, não na fonte; Seu Zé mudou de lugar"
+      ]
+    },
     {
       "versao": "0.89.2",
       "data": "17/12/2026",
