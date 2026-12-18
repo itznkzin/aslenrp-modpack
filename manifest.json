@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217191112",
+  "version": "20261217200641",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.88.2.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.88.2.jar",
-      "sha1": "7cf80da1b4af04140661cd0c7d15b15fcb79c216",
-      "size": 9287088,
+      "path": "mods/aslen-core-0.89.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.0.jar",
+      "sha1": "fc9712bd173f9efd627efcb8b94bdce4013c1ee2",
+      "size": 10576366,
       "mode": "always"
     },
     {
@@ -267,6 +267,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.89.0",
+      "data": "17/12/2026",
+      "titulo": "Mobs novos do Andar 3 ao 10",
+      "itens": [
+        "51 criaturas novas nos Andares 3 a 10, com animações de andar, correr, voar, nadar, dano e morte",
+        "Chefes novos: Barqueiro do Brejo (6), Titã da Caldeira (8) e Sepultador de Cinzas (9), nas torres",
+        "Inimigos que atacam de longe: besteiro, alquimista, soprador de enxofre e espantalho",
+        "Zebra com modelo novo",
+        "Peixes na água da Vila Inicial"
+      ]
+    },
     {
       "versao": "0.88.2",
       "data": "17/12/2026",
