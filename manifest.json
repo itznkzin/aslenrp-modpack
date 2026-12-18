@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217201225",
+  "version": "20261217202157",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.89.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.1.jar",
-      "sha1": "7d74a5c66906a53de2e793ca6dd75074bce6b349",
-      "size": 10577124,
+      "path": "mods/aslen-core-0.89.2.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.89.2.jar",
+      "sha1": "6a0729582627abe770eb906fb47aea385a09aede",
+      "size": 10578054,
       "mode": "always"
     },
     {
@@ -267,6 +267,14 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.89.2",
+      "data": "17/12/2026",
+      "titulo": "Replay sem HUD",
+      "itens": [
+        "Assistindo uma gravação do Replay Mod, a HUD do Aslen some (vida, hotbar, barras e avisos)"
+      ]
+    },
     {
       "versao": "0.89.1",
       "data": "17/12/2026",
