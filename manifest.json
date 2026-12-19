@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261218220408",
+  "version": "20261218230852",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.92.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.92.0.jar",
-      "sha1": "956219fc6460ae3d8fe812862706f0dbfa01e2ae",
-      "size": 10627091,
+      "path": "mods/aslen-core-0.93.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.93.0.jar",
+      "sha1": "db41af3f32f3b0111b12fa43779250ac949ce171",
+      "size": 10631513,
       "mode": "always"
     },
     {
@@ -295,6 +295,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.93.0",
+      "data": "18/12/2026",
+      "titulo": "Bordas de raridade, mercadores e ajustes de HUD",
+      "itens": [
+        "Bordas de raridade agora aparecem na dica dos itens no inventário e nos baús",
+        "Barra de vida em cima da cabeça fica do lado do nome",
+        "HUD: ponta da barra de vida acompanha o painel; nível e vida passaram para a esquerda",
+        "HUD de batalha: rolamento e cargas de defesa dentro da placa",
+        "Menu M não é mais afetado pelos shaders; sem a linha amarela; ícones novos de Personagem e Status",
+        "Anão mais encorpado",
+        "Sem PvP nas áreas protegidas (o duelo continua valendo)",
+        "Mercadores vendem os itens das profissões do nível ensinado no andar deles"
+      ]
+    },
     {
       "versao": "0.92.0",
       "data": "18/12/2026",
