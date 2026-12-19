@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261218230852",
+  "version": "20261218234604",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -53,13 +53,6 @@
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/emi-1.1.24%2B1.20.1%2Bfabric.jar",
       "sha1": "fe02a2fa876cf7a651db39af12d3d2c02d0ae397",
       "size": 1124008,
-      "mode": "always"
-    },
-    {
-      "path": "mods/Axiom-6.2.0-for-MC1.20.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/Axiom-6.2.0-for-MC1.20.1.jar",
-      "sha1": "12768112d1b45600222d2fd55ba2ac1a6facc3d2",
-      "size": 46423846,
       "mode": "always"
     },
     {
@@ -295,6 +288,14 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.93.0",
+      "data": "18/12/2026",
+      "titulo": "Axiom desativado",
+      "itens": [
+        "O mod Axiom saiu do modpack e do servidor por enquanto. O launcher apaga ele sozinho na próxima vez que você abrir o jogo."
+      ]
+    },
     {
       "versao": "0.93.0",
       "data": "18/12/2026",
