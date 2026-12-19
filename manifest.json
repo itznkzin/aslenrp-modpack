@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261217220434",
+  "version": "20261218204942",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.90.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.90.0.jar",
-      "sha1": "99c551bf69dd4df866594e55cf5b94d599ec4505",
-      "size": 10712003,
+      "path": "mods/aslen-core-0.91.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.91.0.jar",
+      "sha1": "1bf0019cf1ea3d118eff6dc87d8ce86dac9faa8f",
+      "size": 10808702,
       "mode": "always"
     },
     {
@@ -281,6 +281,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.91.0",
+      "data": "18/12/2026",
+      "titulo": "Subvilas, dungeons e Acampamento Goblin (Andar 1)",
+      "itens": [
+        "Recanto do Moinho: nova subvila a leste da torre, com moinho, plantações e 5 moradores (loja de pão, missão dos lobos, dicas do Grik)",
+        "Vau das Lontras: nova subvila de pescadores na margem do rio, com píer e 5 moradores (loja de peixe, missão dos javalis)",
+        "Dungeons Toca dos Goblins e Mina Afogada: aparecem no mapa ao aceitar a missão do Ivo ou do Amâncio; só party de 3+, uma por vez",
+        "Mini-chefes Brakka, a Goblin Chefona, e Javali de Ferro, com barra de vida; baú com mais chance de Épico e Lendário (um por party por dia)",
+        "Acampamento Goblin a noroeste: goblins o tempo todo e o líder Gruk, o Mandachuva",
+        "Botão Dungeon no menu M na frente do portão; subvilas e acampamento no mapa",
+        "Casas soltas fora da Vila Inicial removidas"
+      ]
+    },
     {
       "versao": "0.90.0",
       "data": "17/12/2026",
