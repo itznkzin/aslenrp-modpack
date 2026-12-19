@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261218234604",
+  "version": "20261218234719",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.93.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.93.0.jar",
-      "sha1": "db41af3f32f3b0111b12fa43779250ac949ce171",
-      "size": 10631513,
+      "path": "mods/aslen-core-0.94.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.94.0.jar",
+      "sha1": "48f29b1434f976ae8e6ab71d699619cbf15904d6",
+      "size": 10653515,
       "mode": "always"
     },
     {
@@ -288,6 +288,24 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.94.0",
+      "data": "18/12/2026",
+      "titulo": "Gravetos reforçados, rastrear missões e teleporte na praça",
+      "itens": [
+        "Teleporte do menu M só funciona na praça da capital, perto da fonte (em todos os andares)",
+        "Mural de missões: botão Rastrear cria um marcador até o NPC da missão",
+        "Máximo de 2 missões ativas por vez",
+        "Vida dos mobs em números vermelhos do lado do nome",
+        "Novo craft: Palha Reforçada, Graveto Reforçado e Graveto Reforçado de Cobre/Ferro/Ouro/Aço",
+        "Ferramentas de pedra voltaram para a bancada (pedra + Graveto Reforçado)",
+        "Ferramentas de metal: cabeça do Ferreiro + Graveto Reforçado do mesmo metal",
+        "Marta (Vila Inicial) vende cajados para curandeiros",
+        "Adaga com mais alcance; corte vermelho grudado no modelo",
+        "Anão com pernas e braços mais curtos, sem ficar achatado",
+        "Tela de escolha de classe menor; texturas novas das ervas; sem lobos no spawn"
+      ]
+    },
     {
       "versao": "0.93.0",
       "data": "18/12/2026",
