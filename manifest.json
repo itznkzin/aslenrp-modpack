@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261218204942",
+  "version": "20261218220408",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.91.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.91.0.jar",
-      "sha1": "1bf0019cf1ea3d118eff6dc87d8ce86dac9faa8f",
-      "size": 10808702,
+      "path": "mods/aslen-core-0.92.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.92.0.jar",
+      "sha1": "956219fc6460ae3d8fe812862706f0dbfa01e2ae",
+      "size": 10627091,
       "mode": "always"
     },
     {
@@ -145,6 +145,20 @@
       "sha1": "95b43c22b42496d932598affe92d36617706a2ab",
       "size": 72,
       "mode": "once"
+    },
+    {
+      "path": "mods/FarmersDelight-1.20.1-2.5.8+refabricated.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/FarmersDelight-1.20.1-2.5.8%2Brefabricated.jar",
+      "sha1": "8538876a5a7628579e350dc06a371bcbf1f2b3fd",
+      "size": 6087360,
+      "mode": "always"
+    },
+    {
+      "path": "mods/overgeared-fabric-1.20.1-1.7.4.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/overgeared-fabric-1.20.1-1.7.4.jar",
+      "sha1": "24987d227fe2bbd136a88862b6fc151eaf4eddae",
+      "size": 2173237,
+      "mode": "always"
     }
   ],
   "launcher": {
@@ -281,6 +295,26 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.92.0",
+      "data": "18/12/2026",
+      "titulo": "Farmer's Delight, Overgeared e Fazendeiro",
+      "itens": [
+        "Novo mod Farmer's Delight: plantações, panela, frigideira, tábua de corte e dezenas de comidas",
+        "Novo mod Overgeared: forja na bigorna com minigame e qualidade, fornalha de ligas e aço",
+        "Nova classe Fazendeiro: só ele planta repolho, tomate, cebola e arroz e coloca o solo rico; colhe mais em qualquer plantação",
+        "Cozinheiro: só ele usa a panela, a frigideira e a tábua de corte; as comidas do Farmer's Delight ficaram divididas nos 4 níveis",
+        "Ferreiro: só ele usa as bancadas do Overgeared (cada bigorna pede um nível); Artesão e Armeiro montam as cabeças e lâminas na bancada",
+        "Minério de aço volta do Andar -3 ao -6 e vira o aço do Overgeared",
+        "Saíram itens repetidos e antigos: ferramentas e armaduras de cobre e aço próprias, forja antiga, moedas antigas, fibra (agora é a Palha) e pratos repetidos",
+        "Dungeons: operador em serviço entra sem party; a área na frente do portão ficou maior",
+        "Iron golem solta a Barra de Ferro Quebrada (na fornalha vira lingote)",
+        "Mestres em ordem de andar: Alquimista nível 1 em Zumfut (Andar 3) e Joalheiro nível 1 na Cidadela (Andar 5)",
+        "Lobby: sem menu M, corações e fome no lugar de sempre, sem dano e sem saturação",
+        "Replay Mod: a gravação começa desligada; ligue pelo menu ESC",
+        "Resetar o personagem agora também apaga o Guia de Mobs"
+      ]
+    },
     {
       "versao": "0.91.0",
       "data": "18/12/2026",
