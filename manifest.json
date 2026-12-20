@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261219224552",
+  "version": "20261219224645",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -194,6 +194,20 @@
       "sha1": "0addfe0b9c2760a6f4e6e8dd58a6448167e57af3",
       "size": 39,
       "mode": "once"
+    },
+    {
+      "path": "mods/lithium-fabric-mc1.20.1-0.11.4.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar",
+      "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
+      "size": 691483,
+      "mode": "always"
+    },
+    {
+      "path": "mods/ferritecore-6.0.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/unerR5MN/ferritecore-6.0.1-fabric.jar",
+      "sha1": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
+      "size": 125197,
+      "mode": "always"
     }
   ],
   "launcher": {
