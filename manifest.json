@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261219235254",
+  "version": "20261220145321",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -207,6 +207,27 @@
       "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/unerR5MN/ferritecore-6.0.1-fabric.jar",
       "sha1": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
       "size": 125197,
+      "mode": "always"
+    },
+    {
+      "path": "mods/voicechat-fabric-1.20.1-2.6.22.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/u5T0ji6n/voicechat-fabric-1.20.1-2.6.22.jar",
+      "sha1": "389d1b23340cb3ef547b021cfd6378b1bb1bd22a",
+      "size": 5279173,
+      "mode": "always"
+    },
+    {
+      "path": "mods/emotecraft-for-MC1.20.1-2.2.7-b.build.50-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/NFPdxMt9/emotecraft-for-MC1.20.1-2.2.7-b.build.50-fabric.jar",
+      "sha1": "222c93e8a63a6b486f223714a5b20b2e0f206954",
+      "size": 873611,
+      "mode": "always"
+    },
+    {
+      "path": "mods/mcw-furniture-3.4.1-mc1.20.1fabric.jar",
+      "url": "https://cdn.modrinth.com/data/dtWC90iB/versions/Pv6Czgi4/mcw-furniture-3.4.1-mc1.20.1fabric.jar",
+      "sha1": "9cbd93106dd90fcb94962783b4f0f571b7902fce",
+      "size": 2102784,
       "mode": "always"
     }
   ],
