@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261218234719",
+  "version": "20261219224552",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -152,6 +152,48 @@
       "sha1": "24987d227fe2bbd136a88862b6fc151eaf4eddae",
       "size": 2173237,
       "mode": "always"
+    },
+    {
+      "path": "mods/entityculling-fabric-1.12.3-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/UwqQdksx/entityculling-fabric-1.12.3-mc1.20.1.jar",
+      "sha1": "1b40f512aceca84f457312460b1d8f5ab54f69fa",
+      "size": 1534591,
+      "mode": "always"
+    },
+    {
+      "path": "mods/dynamic-fps-3.11.4+minecraft-1.20.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/QwPQBhiQ/dynamic-fps-3.11.4%2Bminecraft-1.20.0-fabric.jar",
+      "sha1": "38196ee5bcfb3605f9bb9e52a45916b250216313",
+      "size": 223261,
+      "mode": "always"
+    },
+    {
+      "path": "mods/ImmediatelyFast-Fabric-1.5.6+1.20.4.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/Idc4tXPI/ImmediatelyFast-Fabric-1.5.6%2B1.20.4.jar",
+      "sha1": "5828fb11141fb1a0c1372b49a95c80945f4345de",
+      "size": 348868,
+      "mode": "always"
+    },
+    {
+      "path": "mods/modernfix-fabric-5.25.2+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/rPmgLeZC/modernfix-fabric-5.25.2%2Bmc1.20.1.jar",
+      "sha1": "be03b9eb570c1e9df7593e68623f0fecbd039460",
+      "size": 545175,
+      "mode": "always"
+    },
+    {
+      "path": "mods/DistantHorizons-3.4.1-1.20.1-fabric-forge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/OyenP0BB/DistantHorizons-3.4.1-1.20.1-fabric-forge.jar",
+      "sha1": "b823027f82f214f7abd3de422923cb7cfd6ec2a3",
+      "size": 29585742,
+      "mode": "always"
+    },
+    {
+      "path": "config/DistantHorizons.toml",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/config/DistantHorizons.toml.zip",
+      "sha1": "0addfe0b9c2760a6f4e6e8dd58a6448167e57af3",
+      "size": 39,
+      "mode": "once"
     }
   ],
   "launcher": {
