@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220162201",
+  "version": "20261220164815",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.95.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.95.0.jar",
-      "sha1": "001f396c95b5db8457201db2631ff816bac899ae",
-      "size": 11194760,
+      "path": "mods/aslen-core-0.96.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.96.0.jar",
+      "sha1": "87c5db614d3bbac94b43810a6766ed01b20e48cc",
+      "size": 11218819,
       "mode": "always"
     },
     {
@@ -405,6 +405,28 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.96.0",
+      "data": "20/12/2026",
+      "titulo": "Teleporte das vilas, chat de voz obrigatório, Natal em Zumfut e vários ajustes",
+      "itens": [
+        "Teleporte das vilas: chegar em Tolbana, Recanto do Moinho ou Vau das Lontras libera a vila como destino; do centro dela também dá para teleportar",
+        "Chat de voz obrigatório: sem o Simple Voice Chat funcionando o jogador fica parado (e protegido) até a voz conectar",
+        "Rastreio de missão: plaquinha verde na tela com o nome e a distância, e um anel verde no chão (a coluna de luz saiu)",
+        "Anão com o tamanho do Dwarf do Origins",
+        "Em volta da Vila Inicial só nascem monstros de nível 1 e 2",
+        "Monstros não somem mais ao entrar na capital; eles só não nascem lá",
+        "Zumbis e esqueletos não nascem mais na superfície, embaixo das árvores",
+        "Vida dos monstros aparece na mesma distância do nome e do nível",
+        "Natal em Zumfut (Andar 3): árvore na praça, presentes, bonecos de neve, luzinhas, e agora neva no andar inteiro",
+        "Lis, a Guia, explica certo as três vidas; Pescador Tião agora pesca na beira do lago",
+        "Armeiro nível 1: 3 blocos de cobre bruto no lugar dos 6 lingotes",
+        "Tela das classes com 8 quadros iguais; sentidos do Link Start todos azuis; barra de vida sem contorno amarelo",
+        "Mural de missões sem folhetos sobrepostos; Monumento da Vida mais alto na parede",
+        "Vila Inicial: caminho de terra ligando a ponte do rio ao portão oeste; água nas plantações",
+        "Launcher 0.7.1: som novo no LINK START"
+      ]
+    },
     {
       "versao": "0.95.0",
       "data": "20/12/2026",
