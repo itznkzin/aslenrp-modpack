@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261220145740",
+  "version": "20261220162201",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -232,7 +232,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.0",
+    "version": "0.7.1",
     "files": [
       {
         "path": "src/config.js",
@@ -366,8 +366,8 @@
       },
       {
         "path": "src/renderer/sons/linkstart.ogg",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.0/src/renderer/sons/linkstart.ogg.zip",
-        "sha1": "76bfd29899c02d7ec33572966834c7e35b00650e"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.1/src/renderer/sons/linkstart.ogg.zip",
+        "sha1": "35ddd0acb48e67ef7488aef7115adec4c0c16d64"
       }
     ]
   },
