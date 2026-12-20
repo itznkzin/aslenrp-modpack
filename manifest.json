@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220145321",
+  "version": "20261220145740",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.94.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.94.0.jar",
-      "sha1": "48f29b1434f976ae8e6ab71d699619cbf15904d6",
-      "size": 10653515,
+      "path": "mods/aslen-core-0.95.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.95.0.jar",
+      "sha1": "001f396c95b5db8457201db2631ff816bac899ae",
+      "size": 11194760,
       "mode": "always"
     },
     {
@@ -405,6 +405,26 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.95.0",
+      "data": "20/12/2026",
+      "titulo": "Fada e Brasado, mercado, guildas SAO, dungeons novas e novo Link Start",
+      "itens": [
+        "Duas raças novas: Fada (asas, planar no ar) e Brasado (resiste a fogo, +10% de dano corpo a corpo quando está pegando fogo ou no calor)",
+        "Troca segura entre players: os dois confirmam antes de qualquer item mudar de mão",
+        "Mercado dos players: NPC em cada capital, anúncios ficam 7 dias, máximo 64 itens por anúncio, taxa de 5%; se ninguém comprar, o vendedor recebe metade do valor",
+        "Guildas no estilo SAO: contrato para criar, emblema e cor, nível com bônus e sede (4 chunks grátis, os outros são pagos)",
+        "Monumentos na frente das torres: primeira party que matou o chefe e quem deu o último golpe (o do Frostwatch já aparece)",
+        "Monumentos na frente das dungeons: party mais rápida e quem causou mais dano",
+        "16 dungeons novas (duas por andar do 2 ao 10, menos o 5), party mínima de 3",
+        "Missões de caça dos andares 3 a 10 e mural de missões em cada capital",
+        "Dois NPCs com missões em cada andar negativo",
+        "Matar o chefe do andar 4 libera os andares 5 e 6",
+        "Tela do Link Start refeita, com som novo no estilo SAO",
+        "Mochila com o tamanho certo, camas só onde funcionam, corte vermelho corrigido",
+        "Modpack: Simple Voice Chat, Emotecraft e Macaw's Furniture; otimização com Entity Culling, Dynamic FPS, ImmediatelyFast, ModernFix, Lithium, FerriteCore e Distant Horizons"
+      ]
+    },
     {
       "versao": "0.94.0",
       "data": "18/12/2026",
