@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220164815",
+  "version": "20261220185442",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.96.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.96.0.jar",
-      "sha1": "87c5db614d3bbac94b43810a6766ed01b20e48cc",
-      "size": 11218819,
+      "path": "mods/aslen-core-0.97.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.97.0.jar",
+      "sha1": "eaa6e7f8768448f959fa76edf8e3254aac34ba14",
+      "size": 11247935,
       "mode": "always"
     },
     {
@@ -405,6 +405,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.97.0",
+      "data": "20/12/2026",
+      "titulo": "Sugestões, Reportar Bug, Reportar Player e Estatísticas",
+      "itens": [
+        "Menu de pausa novo: Sugestões, Reportar Bug e Reportar Player, cada um com a sua tela para escrever e enviar à equipe",
+        "Saíram do menu de pausa: Progressos, Estatísticas do Minecraft, Enviar feedback e Informar erros",
+        "Reportar Player aceita o nome de quem já saiu do servidor; quem está online aparece para escolher com um clique",
+        "Estatísticas do personagem no menu M: monstros e chefes derrotados, dano causado, maior golpe, dano sofrido, dano defendido, mortes, missões concluídas e tempo de jogo",
+        "As estatísticas começam a contar a partir desta versão"
+      ]
+    },
     {
       "versao": "0.96.0",
       "data": "20/12/2026",
