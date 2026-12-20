@@ -1,9 +1,32 @@
-// Interface do launcher: login, status do servidor, novidades, botão Jogar e ajustes.
+// Interface do launcher (v0.7): login, andar atual, status do servidor, atualizações, LINK START e ajustes.
 const $ = (id) => document.getElementById(id);
 
 const screens = { login: $('screen-login'), home: $('screen-home') };
 let info = null;
 let busy = false;
+
+// ---------- sons da interface ----------
+const SONS = {};
+for (const n of ['hover', 'clique', 'abrir', 'linkstart']) {
+  const a = new Audio(`sons/${n}.ogg`);
+  a.preload = 'auto';
+  SONS[n] = a;
+}
+let somLigado = localStorage.getItem('aslen-som') !== '0';
+let ultimoHover = 0;
+function som(n, vol = 1) {
+  if (!somLigado || !SONS[n]) return;
+  if (n === 'hover') { const t = performance.now(); if (t - ultimoHover < 70) return; ultimoHover = t; }
+  try { const a = SONS[n].cloneNode(); a.volume = Math.min(1, vol * (n === 'hover' ? 0.35 : 0.6)); a.play().catch(() => {}); } catch { /* sem som */ }
+}
+document.addEventListener('mouseover', (e) => {
+  const b = e.target.closest('button');
+  if (b && !b.disabled && !b.contains(e.relatedTarget)) som('hover');
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b && !b.disabled && b.id !== 'btn-play') som('clique');
+});
 
 function show(name) {
   Object.entries(screens).forEach(([key, el]) => { el.hidden = key !== name; });
@@ -16,7 +39,6 @@ const FALLBACK_AVATAR = 'data:image/svg+xml,' + encodeURIComponent(
 
 let currentSkin = null;
 
-// Desenha o rosto da skin (8x8 + camada de cima) num tamanho maior.
 function drawHead(canvas, img) {
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
@@ -35,6 +57,7 @@ function withSkinImage(cb) {
 
 function setNick(nick) {
   $('player-nick').textContent = nick;
+  $('hud-nick').textContent = nick;
   const avatar = $('avatar');
   withSkinImage((img) => {
     if (img) {
@@ -66,7 +89,7 @@ function refreshSkinUi() {
 function skinHint(text, isError) {
   const h = $('skin-hint');
   h.textContent = text;
-  h.classList.toggle('error', !!isError);
+  h.classList.toggle('erro', !!isError);
 }
 
 async function atualizarVersoes() {
@@ -75,13 +98,13 @@ async function atualizarVersoes() {
   el.textContent = `Launcher v${info.version}`;
   try {
     const { instalada, nova } = await window.launcher.modpackInfo();
-    let t = `Launcher v${info.version}\nAslen Core v${instalada || nova || '?'}`;
-    if (nova && instalada && nova !== instalada) t += `\nNova versão v${nova}: clique em Jogar`;
+    let t = `Launcher v${info.version} · Aslen Core v${instalada || nova || '?'}`;
+    if (nova && instalada && nova !== instalada) t += `\nNova versão v${nova}: entre no jogo para baixar`;
     el.textContent = t;
   } catch { /* mostra só o launcher */ }
 }
 
-// ---------- Status do servidor ----------
+// ---------- status do servidor ----------
 function hora() {
   const d = new Date();
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -89,26 +112,63 @@ function hora() {
 async function atualizarStatus() {
   let st = { online: false };
   try { st = await window.launcher.serverStatus(); } catch { /* offline */ }
-  const sub = $('st-online-sub');
   $('st-online').textContent = st.online ? 'Online' : 'Offline';
-  sub.textContent = st.online ? 'ATIVO' : 'FORA DO AR';
-  sub.className = st.online ? 'ok' : 'off';
-  const luz = $('chip-luz');
-  if (luz) luz.className = 'chip-luz ' + (st.online ? 'ok' : 'off');
-  $('st-players').textContent = st.online ? `${st.players} / ${st.max}` : '-';
+  $('chip-luz').className = 'luz ' + (st.online ? 'ok' : 'off');
+  $('st-players').textContent = st.online ? `${st.players}/${st.max}` : '-';
   $('st-ping').textContent = st.online && typeof st.ping === 'number' ? `${st.ping} ms` : '-';
-  $('st-ping-sub').textContent = `ATUALIZADO ${hora()}`;
 }
 
-// ---------- Novidades e comunidade ----------
+// ---------- andares ----------
+const ANDARES = {
+  1: ['Planícies do Despertar', 'A Vila Inicial. Derrote o Grik no topo da torre para abrir o Andar 2.'],
+  2: ['Deserto de Urbus', 'Areia, tumbas e o Escorpião-Rei esperando no topo da torre.'],
+  3: ['Floresta dos Ventos', 'Pinheiros e neve em volta de Zumfut. Frostwatch, o Lobo-Rei, guarda a torre.'],
+  4: ['Savana Dourada', 'Platôs e savana em volta de Rovia. Vencer a Couraça de Ocre abre o 5 e o 6.'],
+  5: ['Cidadela de Aslen', 'A grande capital murada, no meio do disco.'],
+  6: ['Brejo das Lanternas', 'As palafitas de Candeia. O Barqueiro espera na Torre Afogada.'],
+  7: ['Campos de Cerejeira', 'As cerejeiras de Karluin. A Anciã da Última Florada guarda a torre.'],
+  8: ['Caldeira Rubra', 'Os terraços de Fornax, no vulcão. O Titã da Caldeira mora na cratera.'],
+  9: ['Necrópole das Cinzas', 'Vigília e os mausoléus. O Sepultador de Cinzas guarda o Ossário.'],
+  10: ['Arquipélago dos Ventos', 'As ilhas no céu de Zéfira. O Grifo das Escarpas é o último chefe.']
+};
+let andarAtual = 1, andarMax = 1;
+
+function desenharAndares() {
+  const box = $('andares');
+  box.replaceChildren();
+  for (let n = 1; n <= 10; n++) {
+    const d = el('div', 'andar', String(n));
+    if (n === andarAtual) d.classList.add('atual');
+    else if (n <= andarMax) d.classList.add('aberto');
+    d.title = `Andar ${n}: ${ANDARES[n][0]}`;
+    box.appendChild(d);
+  }
+  $('banner-numero').textContent = String(andarAtual);
+  $('banner-titulo').textContent = 'Andar ' + andarAtual;
+  const a = ANDARES[andarAtual];
+  if (a) { $('banner-sub').textContent = a[0]; $('banner-texto').textContent = a[1]; }
+}
+
+/** Andar em que o jogador estava da última vez que jogou (o jogo grava na pasta do jogo). */
+async function aplicarAndar() {
+  let a = null;
+  try { if (window.launcher.andar) a = await window.launcher.andar(); } catch { /* ainda não jogou */ }
+  if (a && a.atual) {
+    andarAtual = Math.max(1, Math.min(10, Number(a.atual)));
+    andarMax = Math.max(andarAtual, Math.min(10, Number(a.max) || andarAtual));
+  }
+  desenharAndares();
+}
+
+// ---------- novidades, atualizações e comunidade ----------
 const ICONES = {
   discord: 'M20 5.5A17 17 0 0 0 15.8 4l-.5 1a15.6 15.6 0 0 0-6.6 0l-.5-1A17 17 0 0 0 4 5.5C1.4 9.4.7 13.2 1 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 12 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8A17 17 0 0 0 23 17c.4-4.4-.7-8.2-3-11.5zM8.5 14.6c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z',
   whatsapp: 'M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8a11 11 0 0 1-4.4-4c-.6-.8-1.1-1.9-1.1-2.9s.6-1.6.8-1.8c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 3.8 3.3c.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.4.2.5.3 0 .1 0 .7-.2 1.4z',
-  instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.2 3.2 0 0 1 4.9 17.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.7 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z',
+  instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8z',
   youtube: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z',
   tiktok: 'M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z'
 };
-const NOMES = { discord: ['Discord', 'SUPORTE'], whatsapp: ['WhatsApp', 'COMUNIDADE'], instagram: ['Instagram', 'NOVIDADES'], youtube: ['YouTube', 'VÍDEOS'], tiktok: ['TikTok', 'CLIPES'] };
+const NOMES = { discord: 'Discord', whatsapp: 'WhatsApp', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok' };
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -123,60 +183,25 @@ function svgIcon(d) {
   return s;
 }
 
-const ANDARES = {
-  1: ['Planícies do Despertar', 'Derrote o Frostwatch no topo da torre para liberar o próximo andar.'],
-  2: ['Deserto de Urbus', 'Derrote o Escorpião-Rei no topo da torre para liberar o próximo andar.'],
-  3: ['Floresta dos Ventos', 'Explore a floresta e as montanhas de Zumfut. O chefe da torre chega em breve.'],
-  4: ['Savana Dourada', 'Explore os platôs e a savana de Rovia. O chefe da torre chega em breve.'],
-  5: ['Campos de Cerejeira', 'Explore as cerejeiras e os campos de Karluin. O chefe da torre chega em breve.'],
-};
-/** Andar em que o jogador estava da última vez que jogou (o jogo grava isso na pasta do jogo). */
-async function aplicarAndar() {
-  let a = null;
-  try { if (window.launcher.andar) a = await window.launcher.andar(); } catch { /* ainda não jogou */ }
-  if (!a || !a.atual) return;
-  const atual = Number(a.atual), max = Math.max(atual, Number(a.max) || atual);
-  $('banner-titulo').textContent = 'Andar ' + atual;
-  const info = ANDARES[atual];
-  if (info) { $('banner-sub').textContent = info[0]; $('banner-texto').textContent = info[1]; }
-  document.querySelectorAll('.degrau').forEach((d, i) => {
-    if (d.classList.contains('topo-torre')) return;
-    const n = i + 1;
-    d.classList.toggle('atual', n === atual);
-    d.classList.toggle('aberto', n !== atual && n <= max);
-  });
-}
-
 async function carregarNovidades() {
   let dados = { news: [], changelog: [], links: {}, banner: null };
   try { dados = await window.launcher.news(); } catch { /* sem internet */ }
 
   if (dados.banner) {
-    if (dados.banner.tag) document.querySelector('.banner-tag').textContent = dados.banner.tag;
-    const m = /(\d+)/.exec(dados.banner.titulo || '');
-    if (m) document.querySelectorAll('.degrau').forEach((d, i) => {
-      const n = i + 1, atual = Number(m[1]);
-      if (d.classList.contains('topo-torre')) return;
-      d.classList.toggle('atual', n === atual);
-      d.classList.toggle('aberto', n < atual || n === atual + 1);
-    });
-    if (dados.banner.titulo) $('banner-titulo').textContent = dados.banner.titulo;
+    if (dados.banner.tag) document.querySelector('.banner-tag').textContent = String(dados.banner.tag).toUpperCase();
     if (dados.banner.subtitulo) $('banner-sub').textContent = dados.banner.subtitulo;
     if (dados.banner.texto) $('banner-texto').textContent = dados.banner.texto;
   }
 
   const box = $('community-links');
-  const links = Object.entries(dados.links || {}).filter(([k, v]) => ICONES[k] && /^https:\/\//.test(v));
-  if (links.length) {
-    box.replaceChildren();
-    for (const [k, url] of links) {
-      const b = el('button', 'comm-btn');
-      b.appendChild(svgIcon(ICONES[k]));
-      b.appendChild(el('span', null, NOMES[k][0]));
-      b.appendChild(el('small', null, NOMES[k][1]));
-      b.addEventListener('click', () => window.launcher.openUrl(url));
-      box.appendChild(b);
-    }
+  box.replaceChildren();
+  for (const [k, url] of Object.entries(dados.links || {})) {
+    if (!ICONES[k] || !/^https:\/\//.test(url)) continue;
+    const b = el('button', 'social');
+    b.appendChild(svgIcon(ICONES[k]));
+    b.appendChild(el('span', null, NOMES[k]));
+    b.addEventListener('click', () => window.launcher.openUrl(url));
+    box.appendChild(b);
   }
 
   mostrarChangelog(dados.changelog || []);
@@ -184,21 +209,16 @@ async function carregarNovidades() {
   const list = $('news-list');
   list.replaceChildren();
   const news = (dados.news || []).slice(0, 12);
-  if (!news.length) {
-    const c = el('div', 'card news');
-    c.appendChild(el('p', 'muted small', 'Nenhuma novidade por enquanto.'));
-    list.appendChild(c);
-    return;
-  }
+  if (!news.length) { list.appendChild(el('p', 'vazio', 'Nenhuma novidade por enquanto.')); return; }
   for (const n of news) {
-    const c = el('div', 'card news');
-    const top = el('div', 'news-top');
-    const tipo = String(n.tag || 'ATUALIZAÇÃO');
-    const tag = el('span', 'news-tag', tipo.toUpperCase());
+    const c = el('div', 'cartao');
+    const top = el('div', 'cartao-topo');
+    const tipo = String(n.tag || 'Atualização');
+    const tag = el('span', 'etiqueta', tipo.toUpperCase());
     if (/evento/i.test(tipo)) tag.classList.add('evento');
     if (/aviso/i.test(tipo)) tag.classList.add('aviso');
     top.appendChild(tag);
-    top.appendChild(el('span', 'news-date', n.data || ''));
+    top.appendChild(el('span', 'data', n.data || ''));
     c.appendChild(top);
     if (n.titulo) c.appendChild(el('h3', null, n.titulo));
     if (n.texto) c.appendChild(el('p', null, n.texto));
@@ -206,43 +226,39 @@ async function carregarNovidades() {
   }
 }
 
-/** Changelog: um cartão por versão, com um resumo curtinho em tópicos (o mais novo em cima). */
+/** Atualizações: um cartão por versão (a mais nova em cima). */
 function mostrarChangelog(lista) {
   const box = $('changelog-list');
   box.replaceChildren();
   const itens = lista.slice(0, 20);
-  if (!itens.length) {
-    const c = el('div', 'card news');
-    c.appendChild(el('p', 'muted small', 'Nenhuma atualização registrada ainda.'));
-    box.appendChild(c);
-    return;
-  }
+  if (!itens.length) { box.appendChild(el('p', 'vazio', 'Nenhuma atualização registrada ainda.')); return; }
   itens.forEach((v, i) => {
-    const c = el('div', 'card news changelog');
-    const top = el('div', 'news-top');
-    const tag = el('span', 'news-tag', 'VERSÃO ' + String(v.versao || ''));
-    if (i === 0) tag.appendChild(el('b', 'cl-novo', 'NOVO'));
-    top.appendChild(tag);
-    top.appendChild(el('span', 'news-date', v.data || ''));
+    const c = el('div', 'cartao');
+    const top = el('div', 'cartao-topo');
+    top.appendChild(el('span', 'etiqueta', 'VERSÃO ' + String(v.versao || '')));
+    if (i === 0) top.appendChild(el('span', 'novo', 'NOVO'));
+    top.appendChild(el('span', 'data', v.data || ''));
     c.appendChild(top);
     if (v.titulo) c.appendChild(el('h3', null, v.titulo));
-    const ul = el('ul', 'cl-itens');
+    const ul = el('ul');
     for (const it of (Array.isArray(v.itens) ? v.itens : [])) ul.appendChild(el('li', null, String(it)));
     c.appendChild(ul);
     box.appendChild(c);
   });
 }
 
+// ---------- status do jogo ----------
 function setStatus({ phase, text, progress }) {
   if (phase === 'running' || phase === 'idle') atualizarVersoes();
   const status = $('status-text');
   const fill = $('bar-fill');
   status.textContent = text || '';
-  status.classList.toggle('error', phase === 'error');
+  status.classList.toggle('erro', phase === 'error');
 
   busy = !['idle', 'error', 'running'].includes(phase);
   $('btn-play').disabled = busy || phase === 'running';
-  const txt = document.querySelector('#btn-play .btn-start-txt');
+  document.body.classList.toggle('jogando', phase === 'running');
+  const txt = document.querySelector('#btn-play .ls-txt');
   const sub = document.querySelector('#btn-play small');
   if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'LINK START';
   if (sub) sub.textContent = phase === 'running' ? 'bom jogo!' : busy ? 'preparando' : 'entrar no Aslen';
@@ -250,7 +266,7 @@ function setStatus({ phase, text, progress }) {
 
   if (phase === 'idle' || phase === 'error') {
     fill.classList.remove('indeterminate');
-    fill.style.width = '0%';
+    fill.style.width = phase === 'idle' ? '100%' : '0%';
   } else if (phase === 'running') {
     fill.classList.remove('indeterminate');
     fill.style.width = '100%';
@@ -263,14 +279,12 @@ function setStatus({ phase, text, progress }) {
   }
 }
 
-function formatGb(mb) {
-  return `${(mb / 1024).toFixed(1).replace('.0', '')} GB`;
-}
+function formatGb(mb) { return `${(mb / 1024).toFixed(1).replace('.0', '')} GB`; }
 
 async function init() {
   info = await window.launcher.info();
   document.title = info.serverName;
-  $('app-version').textContent = `Launcher v${info.version}`;
+  $('app-version').textContent = `LAUNCHER v${info.version}`;
   atualizarVersoes();
 
   const settings = await window.launcher.getSettings();
@@ -285,24 +299,23 @@ async function init() {
   }
 
   window.launcher.onStatus(setStatus);
+  setStatus({ phase: 'idle', text: 'Pronto para jogar' });
   atualizarStatus();
   setInterval(atualizarStatus, 30000);
+  desenharAndares();
   carregarNovidades().finally(aplicarAndar);
 }
 
-// ---------- Login ----------
+// ---------- login ----------
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const result = await window.launcher.login($('nick-input').value, $('senha-input').value);
   $('senha-input').value = '';
   const err = $('login-error');
-  if (!result.ok) {
-    err.textContent = result.error;
-    err.hidden = false;
-    return;
-  }
+  if (!result.ok) { err.textContent = result.error; err.hidden = false; return; }
   err.hidden = true;
   setNick(result.nick);
+  som('abrir');
   show('home');
 });
 
@@ -314,15 +327,36 @@ $('btn-logout').addEventListener('click', async () => {
   $('nick-input').focus();
 });
 
-// ---------- Jogar ----------
+// ---------- jogar ----------
 $('btn-play').addEventListener('click', async () => {
   if (busy) return;
+  som('linkstart', 1.4);
+  flashLinkStart();
   setStatus({ phase: 'checking', text: 'Preparando...', progress: null });
   const result = await window.launcher.play();
   if (!result.ok) setStatus({ phase: 'error', text: result.error });
 });
 
-// ---------- Configurações ----------
+// ---------- menu e abas ----------
+function ativar(id) { document.querySelectorAll('.anel').forEach((a) => a.classList.toggle('ativo', a.id === id)); }
+function abrirAba(qual) {
+  document.querySelector('.mensagens').hidden = false;
+  ativar(qual === 'changelog' ? 'nav-changelog' : 'nav-novidades');
+  $('aba-changelog').classList.toggle('ativa', qual === 'changelog');
+  $('aba-novidades').classList.toggle('ativa', qual !== 'changelog');
+  $('changelog-list').hidden = qual !== 'changelog';
+  $('news-list').hidden = qual === 'changelog';
+  const lista = $(qual === 'changelog' ? 'changelog-list' : 'news-list');
+  lista.scrollTop = 0;
+  lista.classList.remove('pulso'); void lista.offsetWidth; lista.classList.add('pulso');
+}
+$('nav-inicio').addEventListener('click', () => { ativar('nav-inicio'); document.querySelector('.mensagens').hidden = true; });
+$('nav-novidades').addEventListener('click', () => abrirAba('novidades'));
+$('nav-changelog').addEventListener('click', () => abrirAba('changelog'));
+$('aba-novidades').addEventListener('click', () => abrirAba('novidades'));
+$('aba-changelog').addEventListener('click', () => abrirAba('changelog'));
+
+// ---------- ajustes ----------
 async function openSettings() {
   const settings = await window.launcher.getSettings();
   const slider = $('ram-slider');
@@ -330,18 +364,20 @@ async function openSettings() {
   slider.max = Math.min(16384, maxMb);
   slider.value = settings.ramMb;
   $('ram-value').textContent = formatGb(settings.ramMb);
-  $('ram-hint').textContent = `Seu PC tem ${formatGb(info.totalRamMb)}. Recomendado: 6 a 8 GB.`;
+  $('ram-hint').textContent = `Seu PC tem ${formatGb(info.totalRamMb)}. Recomendado: 6 a 8 GB (deixe pelo menos 2 GB para o Windows).`;
+  $('som-ligado').checked = somLigado;
   refreshSkinUi();
-  skinHint('Arquivo PNG de skin do Minecraft, 64x64. Vale para todos no servidor.');
+  skinHint('Skin do Minecraft em PNG, 64x64. Todos no servidor veem.');
   $('settings-modal').hidden = false;
+  som('abrir');
 }
-
+$('btn-settings').addEventListener('click', openSettings);
 $('btn-skin-choose').addEventListener('click', async () => {
   const res = await window.launcher.chooseSkin();
   if (!res.ok) { if (res.error) skinHint(res.error, true); return; }
   currentSkin = res.skin;
   refreshSkinUi();
-  skinHint('Skin salva! Se o jogo estiver aberto, ela troca em poucos segundos.');
+  skinHint('Skin salva! Com o jogo aberto, ela troca em poucos segundos.');
 });
 $('btn-skin-remove').addEventListener('click', async () => {
   currentSkin = await window.launcher.removeSkin();
@@ -352,73 +388,95 @@ $('skin-slim').addEventListener('change', async (e) => {
   currentSkin = await window.launcher.setSkinSlim(e.target.checked);
   refreshSkinUi();
 });
-
-$('ram-slider').addEventListener('input', (e) => {
-  $('ram-value').textContent = formatGb(Number(e.target.value));
-});
-$('btn-settings').addEventListener('click', openSettings);
-function ativar(id) { document.querySelectorAll('.anel').forEach((a) => a.classList.toggle('ativo', a.id === id)); }
-// a janela de mensagens abre junto com o launcher; a casinha (Início) esconde, o balão (Novidades) mostra de novo
-$('nav-inicio').addEventListener('click', () => { ativar('nav-inicio'); document.body.classList.add('sem-mensagens'); });
-// a janela mostra o Changelog (padrão ao abrir) ou as Novidades
-function abrirAba(qual) {
-  ativar(qual === 'changelog' ? 'nav-changelog' : 'nav-novidades');
-  document.body.classList.remove('sem-mensagens');
-  $('mensagens-titulo').textContent = qual === 'changelog' ? 'CHANGELOG' : 'MENSAGENS DO SISTEMA';
-  $('changelog-list').hidden = qual !== 'changelog';
-  $('news-list').hidden = qual === 'changelog';
-  const lista = $(qual === 'changelog' ? 'changelog-list' : 'news-list');
-  lista.scrollTop = 0;
-  lista.classList.remove('pulse'); void lista.offsetWidth; lista.classList.add('pulse');
-}
-$('nav-novidades').addEventListener('click', () => abrirAba('novidades'));
-$('nav-changelog').addEventListener('click', () => abrirAba('changelog'));
+$('ram-slider').addEventListener('input', (e) => { $('ram-value').textContent = formatGb(Number(e.target.value)); });
+$('som-ligado').addEventListener('change', (e) => { somLigado = e.target.checked; localStorage.setItem('aslen-som', somLigado ? '1' : '0'); });
 $('btn-close-settings').addEventListener('click', async () => {
   await window.launcher.saveSettings({ ramMb: Number($('ram-slider').value) });
   $('settings-modal').hidden = true;
 });
-$('settings-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'settings-modal') $('settings-modal').hidden = true;
-});
+$('settings-modal').addEventListener('click', (e) => { if (e.target.id === 'settings-modal') $('settings-modal').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('settings-modal').hidden = true; });
 $('btn-open-game').addEventListener('click', () => window.launcher.openFolder('game'));
 $('btn-open-logs').addEventListener('click', () => window.launcher.openFolder('logs'));
 
-// ---------- relógio do topo ----------
+// ---------- relógio ----------
 function relogio() { const r = $('relogio'); if (r) r.textContent = hora(); }
 relogio(); setInterval(relogio, 15000);
 
-// ---------- Tema de Natal: liga sozinho de 1 de dezembro a 6 de janeiro ----------
+// ---------- cenário: o céu acompanha o mouse devagar ----------
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!quieto) {
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * -14, y = (e.clientY / window.innerHeight - 0.5) * -10;
+    $('bg').style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.03)`;
+  });
+}
+
+// ---------- luzinhas subindo (como as partículas do menu do jogo) ----------
+const cv = $('particulas'), cx = cv.getContext('2d');
+let W = 0, H = 0;
+const luzes = [];
+function tamanho() {
+  const r = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  const n = $('neve'); n.width = W; n.height = H;
+}
+tamanho(); window.addEventListener('resize', tamanho);
+for (let i = 0; i < 70; i++) luzes.push(novaLuz(true));
+function novaLuz(qualquer) {
+  return { x: Math.random() * W, y: qualquer ? Math.random() * H : H + 10, r: 0.6 + Math.random() * 2.2, v: 0.15 + Math.random() * 0.45,
+    f: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.6, quente: Math.random() < 0.6 };
+}
+let flash = 0;
+function flashLinkStart() { flash = 1; }
+let ultimo = performance.now();
+function quadro(t) {
+  const dt = Math.min(50, t - ultimo) / 16.7; ultimo = t;
+  cx.clearRect(0, 0, W, H);
+  if (!quieto) {
+    for (const p of luzes) {
+      p.y -= p.v * dt; p.f += 0.015 * dt; p.x += Math.sin(p.f) * 0.25 * dt;
+      if (p.y < -10) Object.assign(p, novaLuz(false));
+      const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      const c = p.quente ? '255,200,140' : '170,215,255';
+      g.addColorStop(0, `rgba(${c},${p.a})`); g.addColorStop(1, `rgba(${c},0)`);
+      cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); cx.fill();
+    }
+  }
+  if (flash > 0) {
+    // clarão branco que sai do botão (o "Link Start")
+    const b = $('btn-play').getBoundingClientRect();
+    const ox = b.left + b.width / 2, oy = b.top + b.height / 2;
+    const rr = (1 - flash) * Math.hypot(W, H) * 1.2;
+    const g = cx.createRadialGradient(ox, oy, 0, ox, oy, Math.max(1, rr));
+    g.addColorStop(0, `rgba(255,255,255,${0.75 * flash})`); g.addColorStop(0.6, `rgba(255,220,170,${0.35 * flash})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    flash = Math.max(0, flash - 0.018 * dt);
+  }
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+
+// ---------- Natal: liga sozinho de 1 de dezembro a 6 de janeiro ----------
 (function natal() {
   const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
   if (!((m === 12) || (m === 1 && dia <= 6))) return;
   document.body.classList.add('natal');
-  // luzinhas
-  const pisca = $('pisca');
-  const n = Math.max(18, Math.round(window.innerWidth / 46));
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement('span');
-    b.className = `lampada c${i % 4}`;
-    b.style.animationDelay = `${(i % 4) * 0.4 + Math.random() * 0.3}s`;
-    pisca.appendChild(b);
-  }
-  // neve caindo (flocos em pixel, combinando com o fundo)
-  const cv = $('neve'), ctx = cv.getContext('2d');
-  let W = 0, H = 0;
+  $('evento').hidden = false;
+  if (quieto) return;
+  const nv = $('neve'), ctx = nv.getContext('2d');
   const flocos = [];
-  function tamanho() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-  tamanho(); window.addEventListener('resize', tamanho);
-  for (let i = 0; i < 140; i++) {
-    flocos.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.floor(Math.random() * 3), v: 0.35 + Math.random() * 0.9, f: Math.random() * Math.PI * 2 });
-  }
-  let ultimo = performance.now();
+  for (let i = 0; i < 110; i++) flocos.push({ x: Math.random() * W, y: Math.random() * H, s: 0.8 + Math.random() * 2, v: 0.3 + Math.random() * 0.8, f: Math.random() * 6 });
+  let u = performance.now();
   function passo(t) {
-    const dt = Math.min(50, t - ultimo) / 16.7; ultimo = t;
-    ctx.clearRect(0, 0, W, H);
+    const dt = Math.min(50, t - u) / 16.7; u = t;
+    ctx.clearRect(0, 0, nv.width, nv.height);
     for (const p of flocos) {
-      p.y += p.v * dt; p.f += 0.01 * dt; p.x += Math.sin(p.f) * 0.35 * dt;
-      if (p.y > H + 4) { p.y = -4; p.x = Math.random() * W; }
-      ctx.fillStyle = `rgba(255,255,255,${0.45 + p.s * 0.15})`;
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s * 2, p.s * 2);
+      p.y += p.v * dt; p.f += 0.01 * dt; p.x += Math.sin(p.f) * 0.3 * dt;
+      if (p.y > nv.height + 4) { p.y = -4; p.x = Math.random() * nv.width; }
+      ctx.fillStyle = `rgba(255,255,255,${0.35 + p.s * 0.15})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
     }
     requestAnimationFrame(passo);
   }
