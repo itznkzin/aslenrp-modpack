@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220220902",
+  "version": "20261220233749",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.101.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.101.0.jar",
-      "sha1": "cb14260645c8378bf11e3bb5c70c8dce47becad6",
-      "size": 11276557,
+      "path": "mods/aslen-core-0.102.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.102.0.jar",
+      "sha1": "e59fadff6567ecbfeea0a08c6082ccffc37409e4",
+      "size": 11279885,
       "mode": "always"
     },
     {
@@ -123,6 +123,13 @@
       "url": "https://cdn.modrinth.com/data/asD9taD4/versions/ee7f56hx/Clarent_12110_1201_v3.zip",
       "sha1": "adf68e8e794e5410eaf41ac454610da6ee9a0da0",
       "size": 2581625,
+      "mode": "always"
+    },
+    {
+      "path": "resourcepacks/Aslen_Ajustes_1.zip",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/resourcepacks/Aslen_Ajustes_1.zip",
+      "sha1": "d4b5421113dd32768b1c8afe1dd61373a7bd671c",
+      "size": 4770,
       "mode": "always"
     },
     {
@@ -410,6 +417,22 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.102.0",
+      "data": "20/12/2026",
+      "titulo": "Mapa das minas, asas novas da Fada e ajustes",
+      "itens": [
+        "Os andares negativos agora têm mapa próprio, com os túneis por onde você já passou.",
+        "Asas da Fada redesenhadas.",
+        "A vida dos outros jogadores aparece em números ao lado do nome, igual à dos monstros.",
+        "A saturação voltou a aparecer (contorno dourado nas coxinhas).",
+        "Cada minério tem um desenho só.",
+        "Zumbis e esqueletos somem quando saem para a superfície.",
+        "Lis, a Guia, agora responde o que ela recomenda para quem está começando.",
+        "Tirada a água solta no vazio ao lado do saguão.",
+        "Launcher: botão Modo leve, que abre o jogo sem shaders e com gráficos no mínimo."
+      ]
+    },
     {
       "versao": "0.101.0",
       "data": "20/12/2026",
