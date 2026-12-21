@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261221001520",
+  "version": "20261221004817",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.103.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.103.0.jar",
-      "sha1": "70cc2753221c28c6dd4f305dffd7962919120b19",
-      "size": 11445688,
+      "path": "mods/aslen-core-0.104.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.104.0.jar",
+      "sha1": "8e9306c7750b16dd813475b1741b9a954e93b413",
+      "size": 11512416,
       "mode": "always"
     },
     {
@@ -410,6 +410,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.104.0",
+      "data": "21/12/2026",
+      "titulo": "Martelo Gigante, Foice e marcador no mapa",
+      "itens": [
+        "Duas armas novas de duas mãos: Martelo Gigante (lento, o que mais bate) e Foice (cortes largos e de longe). Cada uma tem habilidade própria e 5 técnicas.",
+        "Mapa (menu M): botão direito põe o seu marcador, que aparece na tela com a distância. Botão direito nele tira.",
+        "Andar 1: de dia só javalis e trembling cows (não atacam primeiro); de noite, lobos e goblins.",
+        "Um pouco mais de monstros na superfície de todos os andares.",
+        "Carvão agora também aparece nos andares negativos.",
+        "Ponte nova no rio a oeste da Vila Inicial, com as margens refeitas.",
+        "A Nina não perde mais as pernas quando pula.",
+        "Painel de moderação: jogadores offline na lista, ícone ao lado dos operadores e controle de Aslen."
+      ]
+    },
     {
       "versao": "0.103.0",
       "data": "21/12/2026",
