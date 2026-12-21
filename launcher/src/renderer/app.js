@@ -17,7 +17,7 @@ let ultimoHover = 0;
 function som(n, vol = 1) {
   if (!somLigado || !SONS[n]) return;
   if (n === 'hover') { const t = performance.now(); if (t - ultimoHover < 70) return; ultimoHover = t; }
-  try { const a = SONS[n].cloneNode(); a.volume = Math.min(1, vol * (n === 'hover' ? 0.35 : 0.6)); a.play().catch(() => {}); } catch { /* sem som */ }
+  try { const a = SONS[n].cloneNode(); a.volume = Math.min(1, vol * (n === 'hover' ? 0.12 : 0.25)); a.play().catch(() => {}); } catch { /* sem som */ }
 }
 document.addEventListener('mouseover', (e) => {
   const b = e.target.closest('button');
@@ -260,8 +260,7 @@ function setStatus({ phase, text, progress }) {
   document.body.classList.toggle('jogando', phase === 'running');
   const txt = document.querySelector('#btn-play .ls-txt');
   const sub = document.querySelector('#btn-play small');
-  if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'LINK START';
-  if (sub) sub.textContent = phase === 'running' ? 'bom jogo!' : busy ? 'preparando' : 'entrar no Aslen';
+  if (txt) txt.textContent = phase === 'running' ? 'EM JOGO' : busy ? 'AGUARDE' : 'JOGAR';
   $('btn-logout').disabled = busy;
 
   if (phase === 'idle' || phase === 'error') {
@@ -330,7 +329,7 @@ $('btn-logout').addEventListener('click', async () => {
 // ---------- jogar ----------
 $('btn-play').addEventListener('click', async () => {
   if (busy) return;
-  som('linkstart', 1.4);
+  som('linkstart', 0.55);
   flashLinkStart();
   setStatus({ phase: 'checking', text: 'Preparando...', progress: null });
   const result = await window.launcher.play();
@@ -342,8 +341,7 @@ function ativar(id) { document.querySelectorAll('.anel').forEach((a) => a.classL
 function abrirAba(qual) {
   document.querySelector('.mensagens').hidden = false;
   ativar(qual === 'changelog' ? 'nav-changelog' : 'nav-novidades');
-  $('aba-changelog').classList.toggle('ativa', qual === 'changelog');
-  $('aba-novidades').classList.toggle('ativa', qual !== 'changelog');
+  $('lista-titulo').textContent = qual === 'changelog' ? 'ATUALIZAÇÕES' : 'NOVIDADES';
   $('changelog-list').hidden = qual !== 'changelog';
   $('news-list').hidden = qual === 'changelog';
   const lista = $(qual === 'changelog' ? 'changelog-list' : 'news-list');
@@ -353,8 +351,6 @@ function abrirAba(qual) {
 $('nav-inicio').addEventListener('click', () => { ativar('nav-inicio'); document.querySelector('.mensagens').hidden = true; });
 $('nav-novidades').addEventListener('click', () => abrirAba('novidades'));
 $('nav-changelog').addEventListener('click', () => abrirAba('changelog'));
-$('aba-novidades').addEventListener('click', () => abrirAba('novidades'));
-$('aba-changelog').addEventListener('click', () => abrirAba('changelog'));
 
 // ---------- ajustes ----------
 async function openSettings() {
@@ -369,7 +365,6 @@ async function openSettings() {
   refreshSkinUi();
   skinHint('Skin do Minecraft em PNG, 64x64. Todos no servidor veem.');
   $('settings-modal').hidden = false;
-  som('abrir');
 }
 $('btn-settings').addEventListener('click', openSettings);
 $('btn-skin-choose').addEventListener('click', async () => {

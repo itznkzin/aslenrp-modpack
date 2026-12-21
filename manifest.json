@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261220185442",
+  "version": "20261220194843",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -232,7 +232,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.1",
+    "version": "0.7.2",
     "files": [
       {
         "path": "src/config.js",
@@ -261,8 +261,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.4/src/main.js.zip",
-        "sha1": "b03885b27462aa34706f00dcf4a6e97f9e5602c8"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/main.js.zip",
+        "sha1": "d30fdf7c184bff8c4c301a66a1a705830dd6e9f3"
       },
       {
         "path": "src/modpack.js",
@@ -286,8 +286,8 @@
       },
       {
         "path": "assets/icon.png",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.6/assets/icon.png.zip",
-        "sha1": "2689ddb4477f1da3dff8849c1ecebc2332a5713a"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/assets/icon.png.zip",
+        "sha1": "759e641983ed48ad826b8d46d6a11ebe84701db7"
       },
       {
         "path": "assets/logo.png",
@@ -316,23 +316,18 @@
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.0/src/renderer/index.html.zip",
-        "sha1": "ad38e6f4f668c38feee4a0da79b8702d4395746a"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/index.html.zip",
+        "sha1": "37f4ff4bece32b0984cc4bc3564dd5698b048e95"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.0/src/renderer/style.css.zip",
-        "sha1": "4b1a62d2657d77447ef906342ab2558d7ca52a30"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/style.css.zip",
+        "sha1": "9e7df46e38f3e3985e4b80a8d9c993cc88a05e9e"
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.0/src/renderer/app.js.zip",
-        "sha1": "d59d7dbb20adbe2523418df908c4aa567bcb1059"
-      },
-      {
-        "path": "src/renderer/aincrad.jpg",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.0/src/renderer/aincrad.jpg.zip",
-        "sha1": "3def2521dce605317695bdfaef0a108e5d276e44"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/app.js.zip",
+        "sha1": "2c23d68f5ecb73f2819648cc48ee0a8bf6818cbf"
       },
       {
         "path": "src/renderer/Inter-Light.woff",
@@ -368,6 +363,16 @@
         "path": "src/renderer/sons/linkstart.ogg",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.1/src/renderer/sons/linkstart.ogg.zip",
         "sha1": "35ddd0acb48e67ef7488aef7115adec4c0c16d64"
+      },
+      {
+        "path": "assets/icon2.ico",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/assets/icon2.ico.zip",
+        "sha1": "956c7cacd47f89c41fbe6cdd1d07a7d49f5c78db"
+      },
+      {
+        "path": "src/renderer/fundo2.jpg",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/fundo2.jpg.zip",
+        "sha1": "96defdc2dc303abd426e2dd5d97e971d44d5fb1f"
       }
     ]
   },

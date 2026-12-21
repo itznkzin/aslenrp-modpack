@@ -40,7 +40,7 @@ try {
   throw e;
 }
 
-const ICO = path.join(__dirname, '..', 'assets', 'icon.ico');
+const ICO = path.join(__dirname, '..', 'assets', 'icon2.ico');
 const PNG = path.join(__dirname, '..', 'assets', 'icon.png');
 
 function iconeDaJanela() {
