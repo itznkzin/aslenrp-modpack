@@ -96,7 +96,7 @@ function aplicarModo(root, leve) {
     const lo = (lerLinhas(opcoes) || []).filter((l) => l.length);
     for (const [k, v] of Object.entries(LEVE_OPCOES)) {
       const antigo = trocarLinha(lo, k, ':', v);
-      if (!guardado) novo.opcoes[k] = antigo;
+      if (!guardado || !(k in novo.opcoes)) novo.opcoes[k] = antigo;   // opção que entrou no modo leve depois: guarda também
     }
     fs.writeFileSync(opcoes, lo.join('\n') + '\n');
     // shaders (Iris)
@@ -114,10 +114,8 @@ function aplicarModo(root, leve) {
         fs.writeFileSync(dh, txt.replace(/(quickEnableRendering\s*=\s*)(true|false)/, '$1false'));
       }
     }
-    if (!guardado) {
-      fs.mkdirSync(path.dirname(marca), { recursive: true });
-      fs.writeFileSync(marca, JSON.stringify(novo, null, 2));
-    }
+    fs.mkdirSync(path.dirname(marca), { recursive: true });
+    fs.writeFileSync(marca, JSON.stringify(novo, null, 2));
     return;
   }
 
