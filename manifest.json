@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220194843",
+  "version": "20261220201702",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.97.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.97.0.jar",
-      "sha1": "eaa6e7f8768448f959fa76edf8e3254aac34ba14",
-      "size": 11247935,
+      "path": "mods/aslen-core-0.98.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.98.0.jar",
+      "sha1": "77ca782da83c0544768ab28d08d80cd7de8fea71",
+      "size": 11258440,
       "mode": "always"
     },
     {
@@ -410,6 +410,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.98.0",
+      "data": "20/12/2026",
+      "titulo": "Imagens nos reports e launcher de cara nova",
+      "itens": [
+        "Reportar Bug e Reportar Player aceitam até 3 imagens: escolher arquivo, usar o último print (F2) ou colar com Ctrl+V",
+        "O contador de caracteres não fica mais em cima do botão Enviar",
+        "Launcher 0.7.2: fundo novo, ícone sem a borda amarela, sons mais baixos e botão JOGAR"
+      ]
+    },
     {
       "versao": "0.97.0",
       "data": "20/12/2026",
