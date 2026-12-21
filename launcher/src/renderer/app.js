@@ -17,7 +17,7 @@ let ultimoHover = 0;
 function som(n, vol = 1) {
   if (!somLigado || !SONS[n]) return;
   if (n === 'hover') { const t = performance.now(); if (t - ultimoHover < 70) return; ultimoHover = t; }
-  try { const a = SONS[n].cloneNode(); a.volume = Math.min(1, vol * (n === 'hover' ? 0.12 : 0.25)); a.play().catch(() => {}); } catch { /* sem som */ }
+  try { const a = SONS[n].cloneNode(); a.volume = Math.min(1, vol * (n === 'hover' ? 0.05 : 0.11)); a.play().catch(() => {}); } catch { /* sem som */ }
 }
 document.addEventListener('mouseover', (e) => {
   const b = e.target.closest('button');
@@ -329,7 +329,7 @@ $('btn-logout').addEventListener('click', async () => {
 // ---------- jogar ----------
 $('btn-play').addEventListener('click', async () => {
   if (busy) return;
-  som('linkstart', 0.55);
+  som('linkstart', 0.5);
   flashLinkStart();
   setStatus({ phase: 'checking', text: 'Preparando...', progress: null });
   const result = await window.launcher.play();

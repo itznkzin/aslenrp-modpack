@@ -232,7 +232,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.2",
+    "version": "0.7.3",
     "files": [
       {
         "path": "src/config.js",
@@ -261,8 +261,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/main.js.zip",
-        "sha1": "d30fdf7c184bff8c4c301a66a1a705830dd6e9f3"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.3/src/main.js.zip",
+        "sha1": "ae18274758c0a98728d06b496d1b2d3c16511402"
       },
       {
         "path": "src/modpack.js",
@@ -326,8 +326,8 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/app.js.zip",
-        "sha1": "2c23d68f5ecb73f2819648cc48ee0a8bf6818cbf"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.3/src/renderer/app.js.zip",
+        "sha1": "11ebae94d1cd485bf45dd81bc2a53ff8e93c8d16"
       },
       {
         "path": "src/renderer/Inter-Light.woff",

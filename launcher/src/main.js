@@ -49,35 +49,52 @@ function iconeDaJanela() {
 }
 
 // O .exe continua o mesmo (para o Windows não bloquear); quem mostra o ícone certo são os atalhos.
-// Antes isso usava shell.readShortcutLink dentro do launcher, mas em alguns PCs certos atalhos
-// derrubavam o processo inteiro sem erro. Agora roda num PowerShell separado: se falhar, o launcher nem percebe.
+// Histórico: shell.readShortcutLink em qualquer .lnk derrubava o processo em alguns PCs; depois passou para um
+// PowerShell separado, mas em PC com o Controle Inteligente de Aplicativos o PowerShell não pode criar o objeto
+// de atalhos e o ícone nunca mudava. Agora é aqui dentro, só nos atalhos com "aslen" no nome, e com uma marca:
+// se o launcher cair no meio da tentativa, na próxima abertura ele não tenta de novo.
 function consertarAtalhos() {
   if (process.platform !== 'win32' || !fs.existsSync(ICO)) return;
+  const dados = app.getPath('userData');
+  const marca = path.join(dados, 'atalho-tentando.txt');
+  const feito = path.join(dados, 'atalho-feito.txt');
+  const chave = path.basename(ICO) + '|' + path.resolve(process.execPath);
+  try { if (fs.existsSync(marca)) { log('ATALHOS pulado (caiu na última tentativa)'); return; } } catch { return; }
+  try { if (fs.readFileSync(feito, 'utf8') === chave) return; } catch { /* ainda não fez */ }
   const appData = app.getPath('appData');
-  const pastas = [
+  const pastas = [...new Set([
     app.getPath('desktop'),
     path.join(app.getPath('home'), 'Desktop'),
+    path.join(app.getPath('home'), 'OneDrive', 'Desktop'),
+    path.join(app.getPath('home'), 'OneDrive', 'Área de Trabalho'),
     path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs'),
     path.join(appData, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar')
-  ];
-  const q = (t) => "'" + String(t).replace(/'/g, "''") + "'";
-  const script = [
-    '$ErrorActionPreference = "SilentlyContinue"',
-    '$exe = ' + q(path.resolve(process.execPath)),
-    '$ico = ' + q(ICO),
-    '$sh = New-Object -ComObject WScript.Shell',
-    'foreach ($p in @(' + [...new Set(pastas)].map(q).join(',') + ')) {',
-    '  Get-ChildItem -LiteralPath $p -Filter *.lnk | ForEach-Object {',
-    '    try { $l = $sh.CreateShortcut($_.FullName)',
-    '      if ($l.TargetPath -ieq $exe -and $l.IconLocation -notlike ($ico + "*")) { $l.IconLocation = $ico + ",0"; $l.Save() } } catch {}',
-    '  }',
-    '}'
-  ].join('\n');
-  const { spawn } = require('node:child_process');
-  const ps = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand',
-    Buffer.from(script, 'utf16le').toString('base64')], { windowsHide: true, detached: true, stdio: 'ignore' });
-  ps.on('error', (e) => log('ATALHOS', e && e.message));
-  ps.unref();
+  ])];
+  const exe = path.resolve(process.execPath).toLowerCase();
+  let trocados = 0, vistos = 0;
+  try {
+    fs.mkdirSync(dados, { recursive: true });
+    fs.writeFileSync(marca, new Date().toISOString());
+    for (const pasta of pastas) {
+      let nomes = [];
+      try { nomes = fs.readdirSync(pasta); } catch { continue; }
+      for (const nome of nomes) {
+        if (!/\.lnk$/i.test(nome) || !/aslen/i.test(nome)) continue;
+        const lnk = path.join(pasta, nome);
+        try {
+          const l = shell.readShortcutLink(lnk);
+          vistos++;
+          if (path.resolve(l.target || '').toLowerCase() !== exe) continue;
+          if (path.resolve(l.icon || '').toLowerCase() === ICO.toLowerCase()) continue;
+          if (shell.writeShortcutLink(lnk, 'update', { target: l.target, icon: ICO, iconIndex: 0 })) { trocados++; log('ATALHO', lnk); }
+        } catch (e) { log('ATALHO ERRO', lnk, e && e.message); }
+      }
+    }
+    fs.writeFileSync(feito, chave);
+  } finally {
+    try { fs.unlinkSync(marca); } catch { /* ignora */ }
+  }
+  log('ATALHOS', 'vistos=' + vistos, 'trocados=' + trocados);
 }
 
 function createWindow() {
