@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220201702",
+  "version": "20261220204825",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.98.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.98.0.jar",
-      "sha1": "77ca782da83c0544768ab28d08d80cd7de8fea71",
-      "size": 11258440,
+      "path": "mods/aslen-core-0.99.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.99.0.jar",
+      "sha1": "7a174cf4e2f7d57ada1218ca053fb852e00304cb",
+      "size": 11263595,
       "mode": "always"
     },
     {
@@ -410,6 +410,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.99.0",
+      "data": "20/12/2026",
+      "titulo": "Zumfut refeita: a vila nórdica do Andar 3",
+      "itens": [
+        "A capital do Andar 3 foi refeita do zero: vila nórdica de montanha com praça, Salão do Jarl, forja, serraria, moinho, celeiro, torre de vigia e círculo de runas",
+        "24 casas de aluguel novas em Zumfut, todas mobiliadas (quem tinha casa alugada lá precisa alugar de novo)",
+        "Sugestões agora aceita imagens; Reportar Bug e Reportar Player aceitam um vídeo de até 8 MB",
+        "Estatísticas agora fica dentro de Personagem, no menu M",
+        "Ferreiro nível 1 voltou para o Andar 1 (forja do lado leste da Vila Inicial)",
+        "Armeiro nível 1 agora é ensinado no Andar 2, pelo Guarda Rashid, em Urbus"
+      ]
+    },
     {
       "versao": "0.98.0",
       "data": "20/12/2026",
