@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220233749",
+  "version": "20261221001520",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.102.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.102.0.jar",
-      "sha1": "e59fadff6567ecbfeea0a08c6082ccffc37409e4",
-      "size": 11279885,
+      "path": "mods/aslen-core-0.103.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.103.0.jar",
+      "sha1": "70cc2753221c28c6dd4f305dffd7962919120b19",
+      "size": 11445688,
       "mode": "always"
     },
     {
@@ -151,13 +151,6 @@
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/FarmersDelight-1.20.1-2.5.8%2Brefabricated.jar",
       "sha1": "8538876a5a7628579e350dc06a371bcbf1f2b3fd",
       "size": 6087360,
-      "mode": "always"
-    },
-    {
-      "path": "mods/overgeared-fabric-1.20.1-1.7.4.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/overgeared-fabric-1.20.1-1.7.4.jar",
-      "sha1": "24987d227fe2bbd136a88862b6fc151eaf4eddae",
-      "size": 2173237,
       "mode": "always"
     },
     {
@@ -417,6 +410,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.103.0",
+      "data": "21/12/2026",
+      "titulo": "A ferraria do Aslen voltou",
+      "itens": [
+        "O mod Overgeared saiu: a ferraria voltou a ser a nossa.",
+        "Alto-Forno com moldes: bloco de metal bruto + molde vira barra. Sem molde o metal derrete e precisa de um molde depois.",
+        "Moldes de madeira (cobre), de cobre (cobre e ferro) e de ferro (cobre, ferro e ouro). Eles gastam e quebram.",
+        "Fornalha de Tijolo: Aço Bruto com carvão vira Aço Esquentado.",
+        "Bigorna: coloque o Aço Esquentado, bata com o martelo e acerte os 5 golpes. A barra sai Perfeita, Boa ou quebrada.",
+        "Peças de aço levam a qualidade da pior barra usada e o nome do ferreiro.",
+        "Voltaram as ferramentas e a armadura de cobre, os martelos e as receitas antigas.",
+        "Itens do Overgeared no seu inventário viram os nossos equivalentes sozinhos."
+      ]
+    },
     {
       "versao": "0.102.0",
       "data": "20/12/2026",
