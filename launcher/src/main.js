@@ -283,6 +283,7 @@ ipcMain.handle('game:play', async () => {
       nick: s.nick,
       ramMb: s.ramMb,
       leve: !!s.leve,
+      tela: (() => { try { return require('electron').screen.getPrimaryDisplay().size; } catch { return null; } })(),
       onStatus: (status) => send('game:status', status),
       onStarted: () => {
         send('game:status', { phase: 'running', text: 'Minecraft aberto. Bom jogo!' });

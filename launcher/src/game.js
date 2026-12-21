@@ -62,9 +62,13 @@ function writeServersDat(root, name, address) {
 // Abre o jogo sem shaders, sem a paisagem distante (Distant Horizons) e com os gráficos no mínimo, para PCs fracos.
 // Os valores que o jogador tinha ficam guardados em .launcher/modo-leve.json e voltam quando ele abre no modo normal.
 const LEVE_OPCOES = {
-  renderDistance: '6', simulationDistance: '5', graphicsMode: '0', renderClouds: '"false"', particles: '2',
-  entityShadows: 'false', biomeBlendRadius: '0', ao: 'false', mipmapLevels: '0', entityDistanceScaling: '0.75'
+  renderDistance: '5', simulationDistance: '5', graphicsMode: '0', renderClouds: '"false"', particles: '2',
+  entityShadows: 'false', biomeBlendRadius: '0', ao: 'false', mipmapLevels: '0', entityDistanceScaling: '0.5',
+  fullscreen: 'false', bobView: 'false'
 };
+// Em placa de vídeo integrada o que mais pesa é o tamanho da imagem: no modo leve o jogo abre numa janela de
+// 1280x720 quando o monitor é maior que isso (o jogador ainda pode maximizar se quiser).
+const LEVE_JANELA = { width: 1280, height: 720 };
 
 function lerLinhas(arq) { try { return fs.readFileSync(arq, 'utf8').split(/\r?\n/); } catch { return null; } }
 
@@ -139,7 +143,7 @@ function aplicarModo(root, leve) {
   try { fs.unlinkSync(marca); } catch { /* ignora */ }
 }
 
-async function play({ nick, ramMb, leve, onStatus, onStarted, onClosed }) {
+async function play({ nick, ramMb, leve, tela, onStatus, onStarted, onClosed }) {
   const root = gameDir();
   fs.mkdirSync(root, { recursive: true });
   fs.mkdirSync(logsDir(), { recursive: true });
@@ -208,6 +212,7 @@ async function play({ nick, ramMb, leve, onStatus, onStarted, onClosed }) {
     version: { number: config.minecraftVersion, type: 'release', custom: customVersion },
     memory: { max: `${ram}M`, min: '1024M' },
     quickPlay: { type: 'multiplayer', identifier: serverAddress },
+    ...(leve && tela && tela.height > 800 ? { window: LEVE_JANELA } : {}),
     overrides: { maxSockets: 8 }
   });
 
