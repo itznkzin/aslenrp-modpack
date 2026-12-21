@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220214416",
+  "version": "20261220220902",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.100.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.100.0.jar",
-      "sha1": "9b1386aeb2617b239afe00d7e4b6cfb5b779644a",
-      "size": 11276363,
+      "path": "mods/aslen-core-0.101.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.101.0.jar",
+      "sha1": "cb14260645c8378bf11e3bb5c70c8dce47becad6",
+      "size": 11276557,
       "mode": "always"
     },
     {
@@ -410,6 +410,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.101.0",
+      "data": "20/12/2026",
+      "titulo": "Técnicas liberadas mais cedo e ajustes",
+      "itens": [
+        "As primeiras técnicas de cada arma agora liberam com 30, 60, 120 e 240 de proficiência (a primeira continua liberada de início).",
+        "As magias de Cura seguem a mesma escala: 30, 60, 120 e 240.",
+        "Ferreiro nível 1 agora pede 4 blocos de cobre bruto e 16 pedras.",
+        "Armeiro nível 1 agora pede 4 lingotes de cobre e 1 espada de pedra.",
+        "O risco vermelho do dano não fica mais azul com shader.",
+        "Sair do servidor volta para a tela do Aslen (antes aparecia a tela do Minecraft).",
+        "Botão Jogar do mesmo tamanho dos outros.",
+        "Link Start sem o letreiro NERVEGEAR no canto."
+      ]
+    },
     {
       "versao": "0.100.0",
       "data": "20/12/2026",
