@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261221004817",
+  "version": "20261221184818",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.104.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.104.0.jar",
-      "sha1": "8e9306c7750b16dd813475b1741b9a954e93b413",
-      "size": 11512416,
+      "path": "mods/aslen-core-0.107.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.107.0.jar",
+      "sha1": "7a8edffd1a07d7ae219a9dbd9095e1f444a48020",
+      "size": 11687720,
       "mode": "always"
     },
     {
@@ -410,6 +410,26 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.107.0",
+      "data": "21/12/2026",
+      "titulo": "Grutas de Ametista, aço novo, melhorias e manuais",
+      "itens": [
+        "Novo Andar -3: Grutas de Ametista, entre o ferro e o ouro. Os andares de ouro, diamante, cristalita e mithril desceram um número (-4 a -7).",
+        "Grutas de Ametista com moradora (Íris, a Lapidadora), 2 criaturas passivas e 4 monstros novos.",
+        "Minérios graduais: cada andar do subsolo mistura os minérios dos andares vizinhos.",
+        "Minério de Ametista: solta fragmentos, usados nos cajados fortes e nas melhorias.",
+        "Melhoria com ametista: um Ferreiro sobe armas e armaduras de +1 a +5 na bigorna (peça numa mão, fragmentos na outra).",
+        "Aço novo: carvão cozinha 3 minutos na Fornalha de Tijolo e vira Carvão Processado; no Alto-Forno, ferro + Carvão Processado vira Aço Derretido, que vai no molde. O minério de aço não nasce mais.",
+        "Peça de qualidade Perfeita agora dá +10% de dano ou armadura e dura mais.",
+        "A linha vermelha do golpe acompanha a direção da espadada e aparece do lado de quem bateu.",
+        "Manual do Iniciante no kit inicial, com o desenho de cada receita (madeira, pedra e água).",
+        "Manuais de profissão: um livro por nível, entregue pelo mestre. A Lia, na biblioteca da Vila Inicial, vende de novo para quem perder.",
+        "Receitas da ferraria no EMI (Alto-Forno, Fornalha de Tijolo e Forja na Bigorna).",
+        "Ferraria revisada: avisos nas telas, bigorna não desperdiça aço de quem não tem nível, e mais.",
+        "Menu inicial sem a frase amarela."
+      ]
+    },
     {
       "versao": "0.104.0",
       "data": "21/12/2026",
