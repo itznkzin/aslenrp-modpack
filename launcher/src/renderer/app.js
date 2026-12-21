@@ -25,7 +25,7 @@ document.addEventListener('mouseover', (e) => {
 });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
-  if (b && !b.disabled && b.id !== 'btn-play') som('clique');
+  if (b && !b.disabled && b.id !== 'btn-play' && b.id !== 'btn-play-leve') som('clique');
 });
 
 function show(name) {
@@ -257,6 +257,7 @@ function setStatus({ phase, text, progress }) {
 
   busy = !['idle', 'error', 'running'].includes(phase);
   $('btn-play').disabled = busy || phase === 'running';
+  $('btn-play-leve').disabled = busy || phase === 'running';
   document.body.classList.toggle('jogando', phase === 'running');
   const txt = document.querySelector('#btn-play .ls-txt');
   const sub = document.querySelector('#btn-play small');
@@ -327,14 +328,18 @@ $('btn-logout').addEventListener('click', async () => {
 });
 
 // ---------- jogar ----------
-$('btn-play').addEventListener('click', async () => {
+async function jogar(leve) {
   if (busy) return;
   som('linkstart', 0.5);
-  flashLinkStart();
-  setStatus({ phase: 'checking', text: 'Preparando...', progress: null });
+  if (!leve) flashLinkStart();
+  setStatus({ phase: 'checking', text: leve ? 'Preparando o modo leve...' : 'Preparando...', progress: null });
+  // o modo vai junto com as preferências: o processo principal lê na hora de abrir o jogo
+  try { await window.launcher.saveSettings({ leve: !!leve }); } catch { /* abre no modo que estava */ }
   const result = await window.launcher.play();
   if (!result.ok) setStatus({ phase: 'error', text: result.error });
-});
+}
+$('btn-play').addEventListener('click', () => jogar(false));
+$('btn-play-leve').addEventListener('click', () => jogar(true));
 
 // ---------- menu e abas ----------
 function ativar(id) { document.querySelectorAll('.anel').forEach((a) => a.classList.toggle('ativo', a.id === id)); }

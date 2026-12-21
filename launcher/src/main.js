@@ -282,6 +282,7 @@ ipcMain.handle('game:play', async () => {
     await game.play({
       nick: s.nick,
       ramMb: s.ramMb,
+      leve: !!s.leve,
       onStatus: (status) => send('game:status', status),
       onStarted: () => {
         send('game:status', { phase: 'running', text: 'Minecraft aberto. Bom jogo!' });

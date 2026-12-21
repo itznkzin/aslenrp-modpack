@@ -206,3 +206,11 @@ body.jogando .link-start { background: linear-gradient(180deg, #7ad66a, #3aa12d)
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* botão secundário: abre o jogo no modo leve */
+.modo-leve { flex: none; height: 54px; padding: 0 20px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: #fff; background: rgba(20, 30, 52, .55); border: 1px solid rgba(255, 255, 255, .45); backdrop-filter: blur(6px); transition: transform .15s, background .2s, border-color .2s; }
+.modo-leve b { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .2em; padding-left: .2em; }
+.modo-leve small { font-size: 10px; letter-spacing: .08em; opacity: .8; }
+.modo-leve:hover:not(:disabled) { background: rgba(20, 30, 52, .78); border-color: #fff; transform: translateY(-1px); }
+.modo-leve:disabled { opacity: .45; }

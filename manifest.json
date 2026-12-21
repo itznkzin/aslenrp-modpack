@@ -232,7 +232,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.3",
+    "version": "0.7.4",
     "files": [
       {
         "path": "src/config.js",
@@ -251,8 +251,8 @@
       },
       {
         "path": "src/game.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.4.0/src/game.js.zip",
-        "sha1": "39fd4eac8a7d43892abe6528e3d59f621b0c9582"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/game.js.zip",
+        "sha1": "1eed323d893e43b6f5f8f7178ea86b4a927d2d53"
       },
       {
         "path": "src/java.js",
@@ -261,8 +261,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.3/src/main.js.zip",
-        "sha1": "ae18274758c0a98728d06b496d1b2d3c16511402"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/main.js.zip",
+        "sha1": "5ea73431e85b9864ac1eb70ba7ef08439e478524"
       },
       {
         "path": "src/modpack.js",
@@ -316,18 +316,18 @@
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/index.html.zip",
-        "sha1": "37f4ff4bece32b0984cc4bc3564dd5698b048e95"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/index.html.zip",
+        "sha1": "0c3eaf13e631ab00367a2baa4111aeca42fabd5d"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/style.css.zip",
-        "sha1": "9e7df46e38f3e3985e4b80a8d9c993cc88a05e9e"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/style.css.zip",
+        "sha1": "3471035c4c197dd1bbbd7dfea3617b2e1025fccd"
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.3/src/renderer/app.js.zip",
-        "sha1": "11ebae94d1cd485bf45dd81bc2a53ff8e93c8d16"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/app.js.zip",
+        "sha1": "2e51adfad7e8c0f0c4f544967bed625b42b81a33"
       },
       {
         "path": "src/renderer/Inter-Light.woff",

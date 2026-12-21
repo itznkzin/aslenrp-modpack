@@ -58,7 +58,88 @@ function writeServersDat(root, name, address) {
   fs.writeFileSync(path.join(root, 'servers.dat'), Buffer.concat(parts));
 }
 
-async function play({ nick, ramMb, onStatus, onStarted, onClosed }) {
+// ---------- Modo leve ----------
+// Abre o jogo sem shaders, sem a paisagem distante (Distant Horizons) e com os gráficos no mínimo, para PCs fracos.
+// Os valores que o jogador tinha ficam guardados em .launcher/modo-leve.json e voltam quando ele abre no modo normal.
+const LEVE_OPCOES = {
+  renderDistance: '6', simulationDistance: '5', graphicsMode: '0', renderClouds: '"false"', particles: '2',
+  entityShadows: 'false', biomeBlendRadius: '0', ao: 'false', mipmapLevels: '0', entityDistanceScaling: '0.75'
+};
+
+function lerLinhas(arq) { try { return fs.readFileSync(arq, 'utf8').split(/\r?\n/); } catch { return null; } }
+
+// Troca "chave<sep>valor" num arquivo de texto; devolve o valor antigo (null se a linha não existia).
+function trocarLinha(linhas, chave, sep, valor) {
+  const i = linhas.findIndex((l) => l.startsWith(chave + sep));
+  const antigo = i >= 0 ? linhas[i].slice(chave.length + sep.length) : null;
+  if (valor === null) { if (i >= 0) linhas.splice(i, 1); }
+  else if (i >= 0) linhas[i] = chave + sep + valor;
+  else linhas.push(chave + sep + valor);
+  return antigo;
+}
+
+function aplicarModo(root, leve) {
+  const marca = path.join(root, '.launcher', 'modo-leve.json');
+  const opcoes = path.join(root, 'options.txt');
+  const iris = path.join(root, 'config', 'iris.properties');
+  const dh = path.join(root, 'config', 'DistantHorizons.toml');
+  let guardado = null;
+  try { guardado = JSON.parse(fs.readFileSync(marca, 'utf8')); } catch { /* não está no modo leve */ }
+
+  if (leve) {
+    const novo = guardado || { opcoes: {}, iris: null, dh: null };
+    // options.txt
+    const lo = (lerLinhas(opcoes) || []).filter((l) => l.length);
+    for (const [k, v] of Object.entries(LEVE_OPCOES)) {
+      const antigo = trocarLinha(lo, k, ':', v);
+      if (!guardado) novo.opcoes[k] = antigo;
+    }
+    fs.writeFileSync(opcoes, lo.join('\n') + '\n');
+    // shaders (Iris)
+    fs.mkdirSync(path.join(root, 'config'), { recursive: true });
+    const li = (lerLinhas(iris) || []).filter((l) => l.length);
+    const antigoIris = trocarLinha(li, 'enableShaders', '=', 'false');
+    if (!guardado) novo.iris = antigoIris;
+    fs.writeFileSync(iris, li.join('\n') + '\n');
+    // paisagem distante (Distant Horizons): só mexe se o arquivo já existir
+    const txt = (() => { try { return fs.readFileSync(dh, 'utf8'); } catch { return null; } })();
+    if (txt !== null) {
+      const m = txt.match(/(quickEnableRendering\s*=\s*)(true|false)/);
+      if (m) {
+        if (!guardado) novo.dh = m[2];
+        fs.writeFileSync(dh, txt.replace(/(quickEnableRendering\s*=\s*)(true|false)/, '$1false'));
+      }
+    }
+    if (!guardado) {
+      fs.mkdirSync(path.dirname(marca), { recursive: true });
+      fs.writeFileSync(marca, JSON.stringify(novo, null, 2));
+    }
+    return;
+  }
+
+  if (!guardado) return;   // modo normal e nada para devolver
+  const lo = lerLinhas(opcoes);
+  if (lo) {
+    const limpo = lo.filter((l) => l.length);
+    for (const [k, v] of Object.entries(guardado.opcoes || {})) trocarLinha(limpo, k, ':', v);
+    fs.writeFileSync(opcoes, limpo.join('\n') + '\n');
+  }
+  const li = lerLinhas(iris);
+  if (li) {
+    const limpo = li.filter((l) => l.length);
+    trocarLinha(limpo, 'enableShaders', '=', guardado.iris === null || guardado.iris === undefined ? 'true' : guardado.iris);
+    fs.writeFileSync(iris, limpo.join('\n') + '\n');
+  }
+  if (guardado.dh) {
+    try {
+      const txt = fs.readFileSync(dh, 'utf8');
+      fs.writeFileSync(dh, txt.replace(/(quickEnableRendering\s*=\s*)(true|false)/, '$1' + guardado.dh));
+    } catch { /* sem o arquivo */ }
+  }
+  try { fs.unlinkSync(marca); } catch { /* ignora */ }
+}
+
+async function play({ nick, ramMb, leve, onStatus, onStarted, onClosed }) {
   const root = gameDir();
   fs.mkdirSync(root, { recursive: true });
   fs.mkdirSync(logsDir(), { recursive: true });
@@ -83,6 +164,9 @@ async function play({ nick, ramMb, onStatus, onStarted, onClosed }) {
   }
 
   try { writeServersDat(root, config.serverName || 'Aslen RP', serverAddress.replace(/:25565$/, '')); } catch { /* ignora */ }
+
+  // Modo leve ou normal: ajusta as opções do jogo antes de abrir (um erro aqui não impede de jogar)
+  try { aplicarModo(root, !!leve); } catch (e) { onStatus({ phase: 'minecraft', text: 'Não consegui ajustar os gráficos; abrindo mesmo assim...', progress: null }); }
 
   // 4) Minecraft
   onStatus({ phase: 'minecraft', text: 'Baixando arquivos do Minecraft (a primeira vez demora)...', progress: null });
@@ -137,4 +221,4 @@ async function play({ nick, ramMb, onStatus, onStarted, onClosed }) {
   }
 }
 
-module.exports = { play, isRunning, gameDir, logsDir };
+module.exports = { play, isRunning, gameDir, logsDir, aplicarModo };

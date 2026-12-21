@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: https://mc-heads.net; style-src 'self'; script-src 'self'; media-src 'self'; font-src 'self'">
+  <title>Aslen RP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- cenário: céu, a torre flutuante e as luzinhas subindo -->
+  <div class="cena" aria-hidden="true">
+    <div id="bg" class="bg"></div>
+    <canvas id="particulas" class="particulas"></canvas>
+    <canvas id="neve" class="neve"></canvas>
+    <div class="vinheta"></div>
+  </div>
+
+  <!-- ============================ LOGIN ============================ -->
+  <section id="screen-login" class="screen login">
+    <div class="login-coluna">
+      <img class="login-logo" src="../../assets/logo.png" alt="Aslen RP">
+      <div class="janela login-janela">
+        <div class="janela-topo"><span class="pino"></span>ENTRAR NO SISTEMA<span class="janela-id">NERVEGEAR · ASLEN</span></div>
+        <form id="login-form" class="janela-corpo" autocomplete="off">
+          <label class="campo">
+            <span>Nick</span>
+            <input id="nick-input" type="text" maxlength="16" placeholder="seu nick no Minecraft" spellcheck="false">
+          </label>
+          <label class="campo">
+            <span>Senha</span>
+            <input id="senha-input" type="password" maxlength="32" placeholder="••••••••">
+          </label>
+          <p id="login-error" class="erro" hidden></p>
+          <button type="submit" class="btn-principal"><span>ENTRAR</span></button>
+          <p class="dica">Primeira vez? Escolha um nick e uma senha: a conta é criada quando você entra no servidor.</p>
+        </form>
+      </div>
+      <p class="rodape-login">A equipe do Aslen nunca pede a sua senha.</p>
+    </div>
+  </section>
+
+  <!-- ============================ INÍCIO ============================ -->
+  <section id="screen-home" class="screen home" hidden>
+    <header class="topo">
+      <img class="topo-logo" src="../../assets/logo.png" alt="Aslen RP">
+      <div class="topo-dir">
+        <div class="pilula status-servidor" title="Servidor do Aslen">
+          <span id="chip-luz" class="luz"></span>
+          <b id="st-online">Verificando</b>
+          <span class="sep"></span>
+          <span class="rot">Jogadores</span><b id="st-players">-</b>
+          <span class="sep"></span>
+          <span class="rot">Ping</span><b id="st-ping">-</b>
+        </div>
+        <div class="pilula relogio"><b id="relogio">--:--</b></div>
+      </div>
+    </header>
+
+    <!-- menu redondo, como o menu do jogo -->
+    <nav class="menu" aria-label="Menu">
+      <button class="anel" id="nav-inicio" data-rotulo="Início">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>
+      </button>
+      <button class="anel ativo" id="nav-changelog" data-rotulo="Atualizações">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8.5 11h9v1.8h-9zm0 3.6h9v1.8h-9zm0 3.6h6v1.8h-6z"/></svg>
+      </button>
+      <button class="anel" id="nav-novidades" data-rotulo="Novidades">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v13H7l-3 3zM7 8h10v2H7zm0 4h7v2H7z"/></svg>
+      </button>
+      <button class="anel" id="btn-settings" data-rotulo="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </nav>
+
+    <!-- o andar em destaque -->
+    <main class="heroi">
+      <div class="heroi-tag"><span class="banner-tag">ANDAR ATUAL</span><span id="evento" class="evento" hidden>❄ Evento de Natal</span></div>
+      <h1><span class="h1-andar">Andar</span> <span id="banner-numero" class="h1-num">1</span></h1>
+      <h2 id="banner-sub">Planícies do Despertar</h2>
+      <p id="banner-texto">Derrote o chefe no topo da torre para liberar o próximo andar.</p>
+      <div class="andares" id="andares" aria-label="Andares liberados"></div>
+      <div class="andares-legenda"><span><i class="q atual"></i>você está aqui</span><span><i class="q aberto"></i>liberado</span><span><i class="q"></i>trancado</span></div>
+      <span id="banner-titulo" hidden></span>
+    </main>
+
+    <!-- coluna da direita -->
+    <aside class="lado">
+      <section class="janela jogador">
+        <div class="janela-topo"><span class="pino"></span>JOGADOR<button id="btn-logout" class="link">sair</button></div>
+        <div class="janela-corpo jogador-corpo">
+          <div class="avatar"><img id="avatar" alt="" src=""></div>
+          <div class="jogador-info">
+            <span id="player-nick" class="nick"></span>
+            <span id="versoes" class="versoes"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="janela mensagens">
+        <div class="janela-topo"><span class="pino"></span><span id="lista-titulo">ATUALIZAÇÕES</span></div>
+        <div id="changelog-list" class="lista"><p class="vazio">Carregando...</p></div>
+        <div id="news-list" class="lista" hidden><p class="vazio">Carregando...</p></div>
+        <div class="comunidade" id="community-links"></div>
+      </section>
+    </aside>
+
+    <!-- barra de baixo: andamento e o LINK START -->
+    <footer class="hud">
+      <div class="hud-esq">
+        <div class="hp">
+          <div class="hp-nome"><span id="hud-nick">-</span><small id="status-text">Pronto para jogar</small></div>
+          <div class="hp-trilho"><div id="bar-fill" class="hp-fill"></div></div>
+        </div>
+      </div>
+      <button id="btn-play-leve" class="modo-leve" title="Abre o jogo sem shaders e com os gráficos no mínimo, para ganhar FPS">
+        <b>MODO LEVE</b><small>sem shaders · mais FPS</small>
+      </button>
+      <button id="btn-play" class="link-start">
+        <span class="ls-anel"></span>
+        <span class="ls-txt">JOGAR</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ============================ AJUSTES ============================ -->
+  <div id="settings-modal" class="modal" hidden>
+    <div class="janela modal-janela">
+      <div class="janela-topo"><span class="pino"></span>AJUSTES<span id="app-version" class="janela-id"></span></div>
+      <div class="janela-corpo">
+        <label class="campo">
+          <span>Memória para o jogo · <b id="ram-value"></b></span>
+          <input id="ram-slider" type="range" min="2048" max="16384" step="512">
+          <small id="ram-hint" class="nota"></small>
+        </label>
+        <div class="campo">
+          <span>Skin</span>
+          <div class="skin">
+            <canvas id="skin-preview" width="64" height="64"></canvas>
+            <div class="skin-acoes">
+              <div class="linha">
+                <button id="btn-skin-choose" class="btn">Escolher .png</button>
+                <button id="btn-skin-remove" class="btn">Remover</button>
+              </div>
+              <label class="check"><input id="skin-slim" type="checkbox"> Braços finos (modelo Alex)</label>
+              <small id="skin-hint" class="nota">Skin do Minecraft em PNG, 64x64. Todos no servidor veem.</small>
+            </div>
+          </div>
+        </div>
+        <label class="check"><input id="som-ligado" type="checkbox" checked> Sons do launcher</label>
+        <div class="linha">
+          <button id="btn-open-game" class="btn">Abrir pasta do jogo</button>
+          <button id="btn-open-logs" class="btn">Abrir logs</button>
+        </div>
+        <div class="linha fim">
+          <button id="btn-close-settings" class="btn-principal pequeno"><span>SALVAR</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
