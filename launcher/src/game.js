@@ -62,13 +62,42 @@ function writeServersDat(root, name, address) {
 // Abre o jogo sem shaders, sem a paisagem distante (Distant Horizons) e com os gráficos no mínimo, para PCs fracos.
 // Os valores que o jogador tinha ficam guardados em .launcher/modo-leve.json e voltam quando ele abre no modo normal.
 const LEVE_OPCOES = {
-  renderDistance: '5', simulationDistance: '5', graphicsMode: '0', renderClouds: '"false"', particles: '2',
+  renderDistance: '4', simulationDistance: '5', graphicsMode: '0', renderClouds: '"false"', particles: '2',
   entityShadows: 'false', biomeBlendRadius: '0', ao: 'false', mipmapLevels: '0', entityDistanceScaling: '0.5',
   fullscreen: 'false', bobView: 'false'
 };
 // Em placa de vídeo integrada o que mais pesa é o tamanho da imagem: no modo leve o jogo abre numa janela de
-// 1280x720 quando o monitor é maior que isso (o jogador ainda pode maximizar se quiser).
-const LEVE_JANELA = { width: 1280, height: 720 };
+// 1024x576 quando o monitor é maior que isso (o jogador ainda pode maximizar se quiser).
+const LEVE_JANELA = { width: 1024, height: 576 };
+
+// Mods só de aparência que pesam em PC fraco mesmo "desligados": no modo leve eles saem da pasta mods e ficam
+// guardados em .launcher/desligados; no modo normal voltam antes de o modpack ser conferido (sem baixar de novo).
+const LEVE_SEM_MODS = [/^DistantHorizons-.*\.jar$/i, /^iris-.*\.jar$/i, /^continuity-.*\.jar$/i];
+
+function devolverMods(root) {
+  const guarda = path.join(root, '.launcher', 'desligados');
+  let nomes = [];
+  try { nomes = fs.readdirSync(guarda); } catch { return; }
+  for (const n of nomes) {
+    const destino = path.join(root, 'mods', n);
+    try {
+      if (fs.existsSync(destino)) fs.unlinkSync(path.join(guarda, n));
+      else { fs.mkdirSync(path.dirname(destino), { recursive: true }); fs.renameSync(path.join(guarda, n), destino); }
+    } catch { /* fica para a próxima; o modpack baixa de novo se precisar */ }
+  }
+}
+
+function guardarMods(root) {
+  const mods = path.join(root, 'mods');
+  const guarda = path.join(root, '.launcher', 'desligados');
+  let nomes = [];
+  try { nomes = fs.readdirSync(mods); } catch { return; }
+  fs.mkdirSync(guarda, { recursive: true });
+  for (const n of nomes) {
+    if (!LEVE_SEM_MODS.some((r) => r.test(n))) continue;
+    try { fs.rmSync(path.join(guarda, n), { force: true }); fs.renameSync(path.join(mods, n), path.join(guarda, n)); } catch { /* arquivo em uso: fica */ }
+  }
+}
 
 function lerLinhas(arq) { try { return fs.readFileSync(arq, 'utf8').split(/\r?\n/); } catch { return null; } }
 
@@ -146,6 +175,9 @@ async function play({ nick, ramMb, leve, tela, onStatus, onStarted, onClosed }) 
   fs.mkdirSync(root, { recursive: true });
   fs.mkdirSync(logsDir(), { recursive: true });
 
+  // mods guardados pelo modo leve voltam para a pasta antes da conferência (nos dois modos, para não baixar de novo)
+  try { devolverMods(root); } catch { /* ignora */ }
+
   // 1) Java
   onStatus({ phase: 'java', text: 'Verificando Java...', progress: null });
   const javaPath = await ensureJava(path.join(root, 'runtime'), config.javaMajorVersion, onStatus);
@@ -168,6 +200,7 @@ async function play({ nick, ramMb, leve, tela, onStatus, onStarted, onClosed }) 
   try { writeServersDat(root, config.serverName || 'Aslen RP', serverAddress.replace(/:25565$/, '')); } catch { /* ignora */ }
 
   // Modo leve ou normal: ajusta as opções do jogo antes de abrir (um erro aqui não impede de jogar)
+  if (leve) { try { guardarMods(root); } catch { /* ignora */ } }
   try { aplicarModo(root, !!leve); } catch (e) { onStatus({ phase: 'minecraft', text: 'Não consegui ajustar os gráficos; abrindo mesmo assim...', progress: null }); }
 
   // 4) Minecraft

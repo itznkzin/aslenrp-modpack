@@ -239,7 +239,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.6",
+    "version": "0.7.7",
     "files": [
       {
         "path": "src/config.js",
@@ -258,8 +258,8 @@
       },
       {
         "path": "src/game.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.6/src/game.js.zip",
-        "sha1": "86df51a4b09ffaf428c054ec47c81a04a26fb276"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.7/src/game.js.zip",
+        "sha1": "f0c4c90df506097f2d81e8892b4bc17cae3c8702"
       },
       {
         "path": "src/java.js",
