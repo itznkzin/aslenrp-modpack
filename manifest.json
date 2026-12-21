@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261220204825",
+  "version": "20261220214416",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.99.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.99.0.jar",
-      "sha1": "7a174cf4e2f7d57ada1218ca053fb852e00304cb",
-      "size": 11263595,
+      "path": "mods/aslen-core-0.100.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.100.0.jar",
+      "sha1": "9b1386aeb2617b239afe00d7e4b6cfb5b779644a",
+      "size": 11276363,
       "mode": "always"
     },
     {
@@ -410,6 +410,24 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.100.0",
+      "data": "20/12/2026",
+      "titulo": "Murais nas vilas, tela de carregamento do Aslen e ofícios espalhados pelo Andar 1",
+      "itens": [
+        "A tela de carregamento vermelha da Mojang agora é azul-marinho com o logo do Aslen.",
+        "Tela inicial com um botão só: Jogar entra direto no servidor.",
+        "Sons do Link Start bem mais baixos.",
+        "O mural da Vila Inicial mostra só os pedidos da própria capital.",
+        "Recanto do Moinho e Vau das Lontras ganharam mural próprio, com os pedidos dos moradores de lá.",
+        "Cartazes de Procuram-se nos murais: cada um mostra o ofício que se aprende naquele lugar e quem ensina.",
+        "Missão concluída some do mural (do quadro da praça e da tela) para quem concluiu.",
+        "Coureiro nível 1 agora se aprende com o Joca, o Vaqueiro, no Recanto do Moinho.",
+        "Artesão nível 1 agora fica no Vau das Lontras, ao lado do mural.",
+        "Zumfut: o mural saiu da frente do Salão do Jarl e foi para a borda sul da praça.",
+        "Zumfut: tiradas as cercas soltas de cima dos telhados."
+      ]
+    },
     {
       "versao": "0.99.0",
       "data": "20/12/2026",
