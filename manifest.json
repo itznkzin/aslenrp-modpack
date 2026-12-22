@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261221201230",
+  "version": "20261221210857",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.108.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.108.0.jar",
-      "sha1": "7d87dff547dfbf594c0cb5af9f323cc0b419c8f3",
-      "size": 11693751,
+      "path": "mods/aslen-core-0.109.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.109.0.jar",
+      "sha1": "dd098dcfcfbadfae4740e8f1648360c0502e0ce4",
+      "size": 11695617,
       "mode": "always"
     },
     {
@@ -410,6 +410,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.109.0",
+      "data": "21/12/2026",
+      "titulo": "Local da morte no mapa e poções que empilham",
+      "itens": [
+        "Morreu? O lugar fica marcado em vermelho no mapa e na tela até você voltar lá.",
+        "Poções de beber empilham até 16.",
+        "Ícones novos para o Manual do Iniciante e os manuais de profissão."
+      ]
+    },
     {
       "versao": "0.108.0",
       "data": "21/12/2026",
