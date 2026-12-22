@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261221210857",
+  "version": "20261222185333",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -9,8 +9,8 @@
     {
       "path": "mods/aslen-core-0.109.0.jar",
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.109.0.jar",
-      "sha1": "dd098dcfcfbadfae4740e8f1648360c0502e0ce4",
-      "size": 11695617,
+      "sha1": "194ccc9ebddd56b94f75c180f669c81d36c978ee",
+      "size": 11695620,
       "mode": "always"
     },
     {
@@ -410,6 +410,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.109.0",
+      "data": "22/12/2026",
+      "titulo": "Vila Inicial de cara nova",
+      "itens": [
+        "Todas as casas e lojas da Vila Inicial foram refeitas, por fora e por dentro.",
+        "O castelo ganhou vitrais novos e salas decoradas.",
+        "Mais luz nas ruas e escadas que dá para subir em todas as casas."
+      ]
+    },
     {
       "versao": "0.109.0",
       "data": "21/12/2026",
