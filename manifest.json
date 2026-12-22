@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261221184818",
+  "version": "20261221201230",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.107.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.107.0.jar",
-      "sha1": "7a8edffd1a07d7ae219a9dbd9095e1f444a48020",
-      "size": 11687720,
+      "path": "mods/aslen-core-0.108.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.108.0.jar",
+      "sha1": "7d87dff547dfbf594c0cb5af9f323cc0b419c8f3",
+      "size": 11693751,
       "mode": "always"
     },
     {
@@ -410,6 +410,18 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.108.0",
+      "data": "21/12/2026",
+      "titulo": "Aparar, hotbar redonda e poções de cura",
+      "itens": [
+        "Aparar: levante a guarda (espada ou escudo) bem na hora do golpe para anular o dano e atordoar quem bateu.",
+        "Hotbar redonda no estilo SAO: a casa escolhida fica laranja.",
+        "Kit inicial com 3 Poções de Cura, e a Marta (Vila Inicial) vende mais.",
+        "O livro antigo de profissão saiu: ao usar, ele vira os manuais novos, um por nível.",
+        "Manuais com setas novas para virar a página (também vira clicando na página, com a roda do mouse e com o teclado)."
+      ]
+    },
     {
       "versao": "0.107.0",
       "data": "21/12/2026",
