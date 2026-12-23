@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261223075432",
+  "version": "20261223183129",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.11.10.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.10.jar",
-      "sha1": "6bf8985f6084ebf9eb83b3a803a712fe969c406d",
-      "size": 13538842,
+      "path": "mods/aslen-core-1.11.11.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.11.jar",
+      "sha1": "fc0448469832f92ad610ae712f9616da4f3746c3",
+      "size": 16256923,
       "mode": "always"
     },
     {
@@ -410,6 +410,23 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.11.11",
+      "data": "23/12/2026",
+      "titulo": "Andares 11 a 20",
+      "itens": [
+        "Andares 11 a 20 abertos: agora são 20 andares, cada um com capital, duas vilas, duas dungeons, vila de monstros e torre com chefe",
+        "Cada andar novo tem uma regra própria: esporos, frio, labirinto que muda, cidade no fundo do mar, Hora Dourada, cânion que ouve você, noite eterna, ataque da Legião, enigma do dia e a elite do Trono do Céu",
+        "10 chefes novos, incluindo O Primeiro Jogador no Andar 20",
+        "60 criaturas novas, 120 moradores novos, 30 missões e 20 lojas",
+        "Flores de alquimia em todos os andares e 18 poções novas",
+        "Enjoo de comida: comer sempre a mesma coisa passa a alimentar menos",
+        "Aluguel sobe com o andar",
+        "Quem cair do andar volta para o último chão firme, sem perder os itens",
+        "813 casas refeitas nos andares 6 a 10, interiores mais claros, saídas da água nas capitais e móveis nas torres",
+        "Correções: buracos na torre do Andar 1, porta da torre do Andar 5, texto dos monumentos, borda dos andares"
+      ]
+    },
     {
       "versao": "1.11.10",
       "data": "23/12/2026",
