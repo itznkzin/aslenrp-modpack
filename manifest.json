@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261222185333",
+  "version": "20261222195143",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.109.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.109.0.jar",
-      "sha1": "194ccc9ebddd56b94f75c180f669c81d36c978ee",
-      "size": 11695620,
+      "path": "mods/aslen-core-0.111.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.111.0.jar",
+      "sha1": "d59307e3f9a954390cc7e38d51af6ca0738721b9",
+      "size": 13157832,
       "mode": "always"
     },
     {
@@ -410,6 +410,19 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "0.111.0",
+      "data": "22/12/2026",
+      "titulo": "Urbus e Zumfut novas, e 40 criaturas com visual de Aslen",
+      "itens": [
+        "Urbus (Andar 2) foi refeita do zero, com 48 casas para alugar.",
+        "Zumfut (Andar 3) foi refeita: Árvore do Mundo na praça, Salão do Jarl, lagos congelados e 40 casas para alugar.",
+        "40 criaturas ganharam visual e animações próprias e agora vivem nos 10 andares.",
+        "Novos bichos neutros com nível e XP, como o Lobo da Serra e o Urso da Aurora: só atacam se você mexer com eles.",
+        "Bestiário com 30 criaturas novas.",
+        "Estrada nova e rio arrumado ao lado da Vila Inicial."
+      ]
+    },
     {
       "versao": "0.109.0",
       "data": "22/12/2026",
