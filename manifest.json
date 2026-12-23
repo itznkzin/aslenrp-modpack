@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261222231232",
+  "version": "20261223075432",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.11.8.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.8.jar",
-      "sha1": "65c61973a7dd80c0042950bf74f3cb6ceb637326",
-      "size": 13180306,
+      "path": "mods/aslen-core-1.11.10.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.10.jar",
+      "sha1": "6bf8985f6084ebf9eb83b3a803a712fe969c406d",
+      "size": 13538842,
       "mode": "always"
     },
     {
@@ -410,6 +410,22 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.11.10",
+      "data": "23/12/2026",
+      "titulo": "A grande revisão dos 10 andares",
+      "itens": [
+        "Cada andar tem agora uma torre diferente, com a cara do lugar.",
+        "As capitais dos andares 6 a 10 foram refeitas, e as dos andares 2 a 5 ganharam reparos e mais detalhes.",
+        "Todos os andares têm duas ou mais vilas: 11 novas do 1 ao 5 e 10 novas do 6 ao 10, com casas para alugar.",
+        "36 moradores novos nas vilas, cada um com sua história e dicas do andar.",
+        "Vila de monstro em todos os andares: 12 monstros, 2 tenentes e um líder com barra de vida. Leve a party!",
+        "As dungeons têm salas novas, e o Andar 5 ganhou duas: Masmorra dos Desertores e Catacumbas da Peste.",
+        "Natal em Zumfut: bonecos de neve, presentes embaixo da árvore, guirlandas, pisca-pisca e estrela.",
+        "No Andar 10 dá para chegar a pé em todas as ilhas com vila ou dungeon, e a tumba do Andar 2 ganhou uma trilha.",
+        "Monstros não nascem mais dentro das vilas."
+      ]
+    },
     {
       "versao": "1.11.8",
       "data": "22/12/2026",
