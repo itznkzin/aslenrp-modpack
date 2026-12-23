@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261222212410",
+  "version": "20261222231232",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.11.6.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.6.jar",
-      "sha1": "727aaa9f46415c253fd89dcca9ec5f6b42bcd06f",
-      "size": 13271778,
+      "path": "mods/aslen-core-1.11.8.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.8.jar",
+      "sha1": "65c61973a7dd80c0042950bf74f3cb6ceb637326",
+      "size": 13180306,
       "mode": "always"
     },
     {
@@ -410,6 +410,21 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.11.8",
+      "data": "22/12/2026",
+      "titulo": "Rovia e Aslen: as capitais dos andares 4 e 5 refeitas",
+      "itens": [
+        "Aslen, a capital do Andar 5, foi refeita: muralha com torres, canal, 260 casas para alugar e 9 lojas.",
+        "O Capitólio tem salão do trono, biblioteca, sala do conselho, galerias e um observatório no alto.",
+        "Lugares novos em Aslen: catedral, arena com arquibancada e camarote, feira e parque com labirinto.",
+        "A torre do Andar 5 ficou maior e ganhou um portal de entrada e jardins em volta.",
+        "Rovia, a capital do Andar 4, foi refeita em barro e terracota, com muralha e 40 casas para alugar.",
+        "Os moradores e o mural de missões das duas cidades estão em lugares novos.",
+        "Parte das casas dos andares 1 e 3 agora tem a fogueira apagada.",
+        "Menos peixes nos lagos, ícones antigos das armas de volta e combo só com espada na mão."
+      ]
+    },
     {
       "versao": "1.11.6",
       "data": "22/12/2026",
