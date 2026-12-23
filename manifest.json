@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261222195143",
+  "version": "20261222212410",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-0.111.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-0.111.0.jar",
-      "sha1": "d59307e3f9a954390cc7e38d51af6ca0738721b9",
-      "size": 13157832,
+      "path": "mods/aslen-core-1.11.6.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.6.jar",
+      "sha1": "727aaa9f46415c253fd89dcca9ec5f6b42bcd06f",
+      "size": 13271778,
       "mode": "always"
     },
     {
@@ -410,6 +410,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.11.6",
+      "data": "22/12/2026",
+      "titulo": "Pontes novas, peixes nos lagos e ícones de armas",
+      "itens": [
+        "As pontes de todos os andares foram refeitas, e o rio ao lado da Vila Inicial ganhou margens, ponte e caminho novos.",
+        "Lagos e rios agora têm cardumes em todos os andares com água.",
+        "Mais animais nas áreas, e todos mostram o nome quando você chega perto.",
+        "Espadas e ferramentas de todos os minérios ganharam ícones próprios.",
+        "O corte vermelho aparece só com armas de lâmina.",
+        "Árvores com a copa arrumada e telhados da Vila Inicial sem buracos.",
+        "As páginas do manual viram com a seta do Minecraft."
+      ]
+    },
     {
       "versao": "0.111.0",
       "data": "22/12/2026",
