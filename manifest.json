@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261223183129",
+  "version": "20261225201009",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.11.11.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.11.11.jar",
-      "sha1": "fc0448469832f92ad610ae712f9616da4f3746c3",
-      "size": 16256923,
+      "path": "mods/aslen-core-1.13.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.13.0.jar",
+      "sha1": "9cf3806cbf89452068127fdb93b4920e795f2ca7",
+      "size": 25890526,
       "mode": "always"
     },
     {
@@ -410,6 +410,24 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.13.0",
+      "data": "25/12/2026",
+      "titulo": "Níveis, economia, criaturas e chefes novos",
+      "itens": [
+        "Subir de nível ficou mais rápido no começo, e o nível máximo agora vai até 110 (Andar 20)",
+        "Monstros e chefes reequilibrados em todos os andares",
+        "Classes espalhadas pelos andares: o Armeiro começa no Andar 3, e os mestres vão até o Andar 14",
+        "Economia nova: limite de compra por dia, e os NPCs compram os seus materiais na aba Vender",
+        "Mercado entre jogadores: você vende o que a sua classe fabrica, com preço mínimo e máximo",
+        "112 criaturas e chefes com modelo próprio: 4 passivos e 4 hostis em cada andar",
+        "Som próprio para todas as criaturas",
+        "370 moradores novos nas vilas, estradas e capitais. Procure O Andarilho em cada andar",
+        "Cristalita, katana, espada longa e armas especiais redesenhadas",
+        "Dia e noite voltaram a passar",
+        "Correções nas lutas de chefe, no labirinto e nos andares 11 a 20"
+      ]
+    },
     {
       "versao": "1.11.11",
       "data": "23/12/2026",
