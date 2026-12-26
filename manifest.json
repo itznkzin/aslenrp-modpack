@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261225201009",
+  "version": "20261226000442",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.13.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.13.0.jar",
-      "sha1": "9cf3806cbf89452068127fdb93b4920e795f2ca7",
-      "size": 25890526,
+      "path": "mods/aslen-core-1.14.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.14.0.jar",
+      "sha1": "42dee7af3e5cbb6345b3520c38406f315b9a43b3",
+      "size": 25981775,
       "mode": "always"
     },
     {
@@ -410,6 +410,17 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.14.0",
+      "data": "26/12/2026",
+      "titulo": "Criação de personagem nova",
+      "itens": [
+        "Tela de criação refeita, com prévia do personagem ao vivo",
+        "Escolha o corpo, o tom de pele, a altura, os olhos e o cabelo: são 37 penteados, com cor própria e cor das mechas",
+        "Cabelos em 3D, com menos detalhe à distância para não pesar no jogo",
+        "Roupa inicial nova: colete e calça na cor que você escolher"
+      ]
+    },
     {
       "versao": "1.13.0",
       "data": "25/12/2026",
