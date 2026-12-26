@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226114619",
+  "version": "20261226143259",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.15.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.15.0.jar",
-      "sha1": "f94d5af39381a7a321ea944872bdb93f04dd1a47",
-      "size": 25995895,
+      "path": "mods/aslen-core-1.16.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.16.0.jar",
+      "sha1": "fa9f2b8547803a731725af50198382b72e46ef8a",
+      "size": 29610875,
       "mode": "always"
     },
     {
@@ -410,6 +410,16 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.16.0",
+      "data": "26/12/2026",
+      "titulo": "NPCs de cara nova",
+      "itens": [
+        "Os 695 NPCs ganharam modelo próprio, com roupa, cabelo, chapéu e acessórios em 3D",
+        "Cada um continua fazendo o seu ofício, agora com a ferramenta dele na mão",
+        "O jogo sempre avisa quando uma armadura não pode ser vestida e por quê"
+      ]
+    },
     {
       "versao": "1.15.0",
       "data": "26/12/2026",
