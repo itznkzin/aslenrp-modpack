@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226000442",
+  "version": "20261226114619",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.14.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.14.0.jar",
-      "sha1": "42dee7af3e5cbb6345b3520c38406f315b9a43b3",
-      "size": 25981775,
+      "path": "mods/aslen-core-1.15.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.15.0.jar",
+      "sha1": "f94d5af39381a7a321ea944872bdb93f04dd1a47",
+      "size": 25995895,
       "mode": "always"
     },
     {
@@ -232,7 +232,7 @@
     }
   ],
   "launcher": {
-    "version": "0.7.7",
+    "version": "0.7.8",
     "files": [
       {
         "path": "src/config.js",
@@ -261,8 +261,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.5/src/main.js.zip",
-        "sha1": "89725539f3fe935ab7eae576f2b923fa7159f974"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/main.js.zip",
+        "sha1": "e5f96dd3da6f0793219636f4192ccf1ad9b19308"
       },
       {
         "path": "src/modpack.js",
@@ -271,8 +271,8 @@
       },
       {
         "path": "src/preload.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.5.2/src/preload.js.zip",
-        "sha1": "4b75916a811002222e9baa15569529d9dab65e09"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/preload.js.zip",
+        "sha1": "c1f19eb5daa16eda185996b39c0e170224b70b9a"
       },
       {
         "path": "src/selfupdate.js",
@@ -316,18 +316,18 @@
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/index.html.zip",
-        "sha1": "0c3eaf13e631ab00367a2baa4111aeca42fabd5d"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/index.html.zip",
+        "sha1": "bc80a3343a9f4e9348522c9da64d4d1964f44e76"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/style.css.zip",
-        "sha1": "3471035c4c197dd1bbbd7dfea3617b2e1025fccd"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/style.css.zip",
+        "sha1": "f3ec3f93cc4fccdad63258aae899e930069ff713"
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.4/src/renderer/app.js.zip",
-        "sha1": "2e51adfad7e8c0f0c4f544967bed625b42b81a33"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/app.js.zip",
+        "sha1": "c330c92b8553334d4a7567c51f37918d88a686e4"
       },
       {
         "path": "src/renderer/Inter-Light.woff",
@@ -410,6 +410,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.15.0",
+      "data": "26/12/2026",
+      "titulo": "Armaduras e recomeço",
+      "itens": [
+        "Todos começam do zero: nível, dinheiro, itens, missões, casas e guildas foram reiniciados",
+        "Peitoral, calça e bota só vestem juntos; o capacete é livre e dá para misturar materiais",
+        "Armadura que quebra não some mais: fica quebrada até um ferreiro consertar",
+        "Conserto com ferreiros NPC, por Aslen, ou com jogador Ferreiro, na bigorna",
+        "Roupa inicial agora vem com bota",
+        "O risco vermelho da espada aparece também em jogadores",
+        "Sem capas e sem skins do Minecraft: vale o personagem que você criou"
+      ]
+    },
     {
       "versao": "1.14.0",
       "data": "26/12/2026",

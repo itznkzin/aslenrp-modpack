@@ -14,10 +14,6 @@ contextBridge.exposeInMainWorld('launcher', {
   logout: () => ipcRenderer.invoke('auth:logout'),
   play: () => ipcRenderer.invoke('game:play'),
   openFolder: (which) => ipcRenderer.invoke('folders:open', which),
-  getSkin: () => ipcRenderer.invoke('skin:get'),
-  chooseSkin: () => ipcRenderer.invoke('skin:choose'),
-  setSkinSlim: (slim) => ipcRenderer.invoke('skin:slim', slim),
-  removeSkin: () => ipcRenderer.invoke('skin:remove'),
   onStatus: (cb) => {
     const listener = (_e, status) => cb(status);
     ipcRenderer.on('game:status', listener);

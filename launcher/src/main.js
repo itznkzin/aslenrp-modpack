@@ -315,61 +315,6 @@ ipcMain.handle('game:play', async () => {
   }
 });
 
-// ---------- Skin (arquivo PNG 64x64) ----------
-function skinPaths() {
-  const dir = game.gameDir();
-  return { png: path.join(dir, 'aslen-skin.png'), meta: path.join(dir, 'aslen-skin.json') };
-}
-
-function readSkin() {
-  const { png, meta } = skinPaths();
-  if (!fs.existsSync(png)) return null;
-  let slim = false;
-  try { slim = !!JSON.parse(fs.readFileSync(meta, 'utf8')).slim; } catch { /* clássico */ }
-  return { dataUrl: 'data:image/png;base64,' + fs.readFileSync(png).toString('base64'), slim };
-}
-
-function pngSize(buf) {
-  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  if (buf.length < 33 || !sig.every((b, i) => buf[i] === b) || buf.toString('ascii', 12, 16) !== 'IHDR') return null;
-  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
-}
-
-ipcMain.handle('skin:get', () => readSkin());
-
-ipcMain.handle('skin:choose', async () => {
-  const res = await dialog.showOpenDialog(win, {
-    title: 'Escolha sua skin (PNG 64x64)',
-    filters: [{ name: 'Skin do Minecraft', extensions: ['png'] }],
-    properties: ['openFile']
-  });
-  if (res.canceled || !res.filePaths.length) return { ok: false };
-  const buf = fs.readFileSync(res.filePaths[0]);
-  const size = pngSize(buf);
-  if (!size) return { ok: false, error: 'Esse arquivo não é um PNG válido.' };
-  if (size.w !== 64 || size.h !== 64) return { ok: false, error: `A skin precisa ter 64x64 pixels (essa tem ${size.w}x${size.h}).` };
-  if (buf.length > 30000) return { ok: false, error: 'Arquivo grande demais (máximo 30 KB).' };
-  const { png, meta } = skinPaths();
-  fs.mkdirSync(path.dirname(png), { recursive: true });
-  fs.writeFileSync(png, buf);
-  if (!fs.existsSync(meta)) fs.writeFileSync(meta, JSON.stringify({ slim: false }));
-  return { ok: true, skin: readSkin() };
-});
-
-ipcMain.handle('skin:slim', (_e, slim) => {
-  const { meta } = skinPaths();
-  fs.mkdirSync(path.dirname(meta), { recursive: true });
-  fs.writeFileSync(meta, JSON.stringify({ slim: !!slim }));
-  return readSkin();
-});
-
-ipcMain.handle('skin:remove', () => {
-  const { png, meta } = skinPaths();
-  fs.rmSync(png, { force: true });
-  fs.rmSync(meta, { force: true });
-  return null;
-});
-
 ipcMain.handle('folders:open', (_e, which) => {
   const target = which === 'logs' ? game.logsDir() : game.gameDir();
   fs.mkdirSync(target, { recursive: true });

@@ -188,10 +188,6 @@ body.jogando .link-start { background: linear-gradient(180deg, #7ad66a, #3aa12d)
 .modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(4, 7, 18, .55); backdrop-filter: blur(4px); animation: aparece .2s ease; }
 @keyframes aparece { from { opacity: 0; } }
 .modal-janela { width: 480px; animation: sobe .3s cubic-bezier(.2, .7, .2, 1); }
-.skin { display: flex; gap: 14px; align-items: flex-start; }
-#skin-preview { width: 64px; height: 64px; border-radius: 10px; background: #dfe4ec; image-rendering: pixelated; flex: none; }
-.skin-acoes { flex: 1; }
-.skin-acoes .linha { margin-top: 0; }
 
 /* ---------------- tela pequena ---------------- */
 @media (max-width: 1180px) {

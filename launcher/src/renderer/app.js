@@ -37,59 +37,12 @@ const FALLBACK_AVATAR = 'data:image/svg+xml,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#6b4a2b"/><rect y="0" width="8" height="2" fill="#3b2614"/><rect x="1" y="3" width="2" height="1" fill="#fff"/><rect x="5" y="3" width="2" height="1" fill="#fff"/><rect x="2" y="3" width="1" height="1" fill="#2a3f8f"/><rect x="5" y="3" width="1" height="1" fill="#2a3f8f"/><rect x="3" y="5" width="2" height="1" fill="#4a2e1a"/></svg>'
 );
 
-let currentSkin = null;
-
-function drawHead(canvas, img) {
-  const ctx = canvas.getContext('2d');
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, 8, 8, 8, 8, 0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, 40, 8, 8, 8, 0, 0, canvas.width, canvas.height);
-}
-
-function withSkinImage(cb) {
-  if (!currentSkin) return cb(null);
-  const img = new Image();
-  img.onload = () => cb(img);
-  img.onerror = () => cb(null);
-  img.src = currentSkin.dataUrl;
-}
-
 function setNick(nick) {
   $('player-nick').textContent = nick;
   $('hud-nick').textContent = nick;
   const avatar = $('avatar');
-  withSkinImage((img) => {
-    if (img) {
-      const c = document.createElement('canvas');
-      c.width = c.height = 64;
-      drawHead(c, img);
-      avatar.onerror = null;
-      avatar.src = c.toDataURL();
-      return;
-    }
-    avatar.onerror = () => { avatar.onerror = null; avatar.src = FALLBACK_AVATAR; };
-    avatar.src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/64`;
-  });
-}
-
-function refreshSkinUi() {
-  const canvas = $('skin-preview');
-  withSkinImage((img) => {
-    if (img) drawHead(canvas, img);
-    else canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-  });
-  $('skin-slim').checked = !!(currentSkin && currentSkin.slim);
-  $('skin-slim').disabled = !currentSkin;
-  $('btn-skin-remove').disabled = !currentSkin;
-  const nick = $('player-nick').textContent;
-  if (nick) setNick(nick);
-}
-
-function skinHint(text, isError) {
-  const h = $('skin-hint');
-  h.textContent = text;
-  h.classList.toggle('erro', !!isError);
+  avatar.onerror = () => { avatar.onerror = null; avatar.src = FALLBACK_AVATAR; };
+  avatar.src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/64`;
 }
 
 async function atualizarVersoes() {
@@ -288,7 +241,6 @@ async function init() {
   atualizarVersoes();
 
   const settings = await window.launcher.getSettings();
-  currentSkin = await window.launcher.getSkin();
   if (settings.nick && settings.senha) {
     setNick(settings.nick);
     show('home');
@@ -367,27 +319,9 @@ async function openSettings() {
   $('ram-value').textContent = formatGb(settings.ramMb);
   $('ram-hint').textContent = `Seu PC tem ${formatGb(info.totalRamMb)}. Recomendado: 6 a 8 GB (deixe pelo menos 2 GB para o Windows).`;
   $('som-ligado').checked = somLigado;
-  refreshSkinUi();
-  skinHint('Skin do Minecraft em PNG, 64x64. Todos no servidor veem.');
   $('settings-modal').hidden = false;
 }
 $('btn-settings').addEventListener('click', openSettings);
-$('btn-skin-choose').addEventListener('click', async () => {
-  const res = await window.launcher.chooseSkin();
-  if (!res.ok) { if (res.error) skinHint(res.error, true); return; }
-  currentSkin = res.skin;
-  refreshSkinUi();
-  skinHint('Skin salva! Com o jogo aberto, ela troca em poucos segundos.');
-});
-$('btn-skin-remove').addEventListener('click', async () => {
-  currentSkin = await window.launcher.removeSkin();
-  refreshSkinUi();
-  skinHint('Skin removida.');
-});
-$('skin-slim').addEventListener('change', async (e) => {
-  currentSkin = await window.launcher.setSkinSlim(e.target.checked);
-  refreshSkinUi();
-});
 $('ram-slider').addEventListener('input', (e) => { $('ram-value').textContent = formatGb(Number(e.target.value)); });
 $('som-ligado').addEventListener('change', (e) => { somLigado = e.target.checked; localStorage.setItem('aslen-som', somLigado ? '1' : '0'); });
 $('btn-close-settings').addEventListener('click', async () => {
