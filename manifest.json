@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226143259",
+  "version": "20261226191718",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.16.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.16.0.jar",
-      "sha1": "fa9f2b8547803a731725af50198382b72e46ef8a",
-      "size": 29610875,
+      "path": "mods/aslen-core-1.17.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.0.jar",
+      "sha1": "d2c2d6a60e43da36991839f277eaca60438cade3",
+      "size": 30894898,
       "mode": "always"
     },
     {
@@ -410,6 +410,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.17.0",
+      "data": "26/12/2026",
+      "titulo": "Interface nova",
+      "itens": [
+        "Menu, inventário e HUD novos, no estilo Sword Art Online",
+        "Teclas: TAB abre o menu, E abre o personagem e M mostra o minimapa. A lista de jogadores fica na tecla à esquerda do 1",
+        "Estamina: correr, atacar e rolar gastam a barra azul, que volta quando você para",
+        "Tela de morte nova: caído, você pode pedir resgate ou renascer",
+        "Amizade, party e mensagens com telas próprias; os convites são para quem está perto de você",
+        "Barra de vida curva nos monstros e aviso na tela quando a sua vida está baixa",
+        "Clarão e brilho ao teleportar e ao entrar no mundo"
+      ]
+    },
     {
       "versao": "1.16.0",
       "data": "26/12/2026",
