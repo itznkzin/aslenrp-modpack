@@ -1,4 +1,4 @@
-/* Aslen RP · launcher (v0.7, dez/2026)
+/* Aslen RP · launcher (v0.8, dez/2026)
    Inspiração: as janelas do menu do SAO (painéis claros, faixa laranja, botões redondos) sobre um céu de fim de tarde
    com a torre flutuante. Regras: o LINK START é a coisa mais forte da tela; o resto é calmo e sempre no mesmo lugar. */
 @font-face { font-family: "Cinzel"; src: url("Cinzel.ttf"); }
@@ -122,8 +122,11 @@ input[type="range"] { width: 100%; accent-color: var(--laranja); }
 /* ---------------- coluna da direita ---------------- */
 .lado { position: absolute; right: 28px; top: 86px; bottom: 124px; width: 360px; display: flex; flex-direction: column; gap: 14px; z-index: 2; }
 .jogador-corpo { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
-.avatar { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #dfe4ec; box-shadow: inset 0 0 0 2px #fff, 0 4px 12px rgba(0, 0, 0, .18); flex: none; }
-.avatar img { width: 100%; height: 100%; image-rendering: pixelated; }
+.avatar { position: relative; width: 62px; height: 62px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #dbe6f3, #b9c9dd); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(30, 40, 60, .16), 0 4px 12px rgba(0, 0, 0, .18); flex: none; }
+.avatar img { display: block; width: 100%; height: 100%; }
+.interrogacao { display: none; position: absolute; inset: 0; place-items: center; font-family: "Cinzel", serif; font-size: 34px; font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 1px 6px rgba(30, 50, 90, .45); }
+.avatar.sem-rosto { background: linear-gradient(180deg, #a9b7cb, #7f90aa); }
+.avatar.sem-rosto .interrogacao { display: grid; }
 .jogador-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .nick { font-size: 17px; font-weight: 600; color: var(--texto); }
 .versoes { font-size: 11.5px; color: var(--suave); white-space: pre-line; line-height: 1.45; }
@@ -199,6 +202,25 @@ body.jogando .link-start { background: linear-gradient(180deg, #7ad66a, #3aa12d)
   .heroi { top: 120px; }
   .h1-num { font-size: 76px; }
 }
+/* ---------------- carregando (a mesma cena do visor do jogo) ---------------- */
+.carga { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 42%, #10305e 0%, #0a1a38 34%, #060b16 72%); animation: carga-entra .35s ease-out; }
+@keyframes carga-entra { from { opacity: 0; } }
+.carga.saindo { opacity: 0; transition: opacity .35s; pointer-events: none; }
+.carga-meio { position: relative; width: min(470px, 62vh); aspect-ratio: 1; display: grid; place-items: center; }
+.carga-aneis { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carga-logo { position: relative; width: 46%; transform: translateY(-14%); }
+.carga-pct { position: absolute; left: 0; right: 0; top: 62%; text-align: center; font-weight: 300; font-size: clamp(22px, 4.6vh, 36px); color: #eaf7ff; font-variant-numeric: tabular-nums; }
+.carga-titulo { margin-top: 6px; padding-left: .34em; font-size: 19px; font-weight: 600; letter-spacing: .34em; color: #eaf7ff; }
+.carga-fio { width: 340px; height: 1px; margin: 14px 0 12px; background: linear-gradient(90deg, rgba(127, 214, 255, 0), rgba(127, 214, 255, .8), rgba(127, 214, 255, 0)); }
+.carga-texto { min-height: 20px; font-size: 13px; color: #9fb4cc; }
+.carga.pronta .carga-titulo { font-weight: 300; font-size: 30px; letter-spacing: .5em; padding-left: .5em; }
+.carga-canto { position: absolute; top: 24px; color: rgba(255, 255, 255, .75); font-weight: 300; font-size: 19px; font-variant-numeric: tabular-nums; }
+.carga-canto.dir { right: 30px; }
+.carga-canto.esq { left: 30px; display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.carga-canto.esq i { width: 4px; background: rgba(127, 214, 255, .8); height: 35%; }
+.carga-canto.esq i:nth-child(2) { height: 57%; } .carga-canto.esq i:nth-child(3) { height: 78%; } .carga-canto.esq i:nth-child(4) { height: 100%; }
+.carga-canto.esq b { width: 30px; height: 15px; margin-left: 10px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 3px; background: rgba(127, 214, 255, .8) content-box; padding: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

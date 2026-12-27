@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' data: https://mc-heads.net; style-src 'self'; script-src 'self'; media-src 'self'; font-src 'self'">
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self'; font-src 'self'">
   <title>Aslen RP</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -89,7 +89,9 @@
       <section class="janela jogador">
         <div class="janela-topo"><span class="pino"></span>JOGADOR<button id="btn-logout" class="link">sair</button></div>
         <div class="janela-corpo jogador-corpo">
-          <div class="avatar"><img id="avatar" alt="" src=""></div>
+          <div class="avatar sem-rosto" id="moldura" title="Crie o seu personagem no jogo para o rosto aparecer aqui">
+            <img id="avatar" alt="" hidden><span class="interrogacao">?</span>
+          </div>
           <div class="jogador-info">
             <span id="player-nick" class="nick"></span>
             <span id="versoes" class="versoes"></span>
@@ -145,6 +147,21 @@
     </div>
   </div>
 
+  <!-- ============================ CARREGANDO ============================ -->
+  <section id="carga" class="carga" hidden>
+    <div class="carga-canto esq" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <span class="carga-canto dir" id="carga-hora">--:--</span>
+    <div class="carga-meio">
+      <canvas id="carga-aneis" class="carga-aneis"></canvas>
+      <img class="carga-logo" src="../../assets/logo.png" alt="Aslen RP">
+      <span class="carga-pct" id="carga-pct"></span>
+    </div>
+    <p class="carga-titulo" id="carga-titulo">PREPARANDO</p>
+    <span class="carga-fio" aria-hidden="true"></span>
+    <p class="carga-texto" id="carga-texto"></p>
+  </section>
+
+  <script src="carga.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,82 @@
+{
+  "config_version": 4,
+  "loadbuiltin": true,
+  "quark": false,
+  "dark": false,
+  "oldChooseWheel": false,
+  "perspective": true,
+  "default3rdPersonFront": false,
+  "showicon": true,
+  "enableNSFW": false,
+  "alwaysOpenScreen": false,
+  "debug": false,
+  "validate": false,
+  "validationThreshold": 8.0,
+  "emotesFolderOnLogicalServer": false,
+  "emotesDirectory": "emotes",
+  "autoFixEmoteStop": true,
+  "alwaysValidateEmote": false,
+  "playersafety": true,
+  "stopthreshold": 0.04,
+  "yratio": 0.75,
+  "showHiddenConfig": false,
+  "neverRemoveBadIcon": false,
+  "exportBuiltin": false,
+  "hideWarning": false,
+  "fastmenu": {
+    "0": {
+      "0": "b6546509-9eb1-542e-97b8-57ebac33a05b",
+      "1": "d21d5ae2-470e-558f-ab66-40d755bd38b2",
+      "2": "f38c7193-7e03-5755-9fda-68cba8f79039",
+      "3": "a74c52c3-e67a-5480-9eca-97bb2e702198",
+      "4": "80347a52-20d5-579b-9f9c-48d5931ddbdc",
+      "5": "0b013fb3-8bc5-5378-b291-1fedf0a7460a",
+      "6": "c62a05d3-0c75-542b-b8df-5efe179cb2da",
+      "7": "c0ef5d1e-029f-58f3-9752-680185d246e5"
+    },
+    "1": {
+      "0": "f05cf0cd-bb82-5941-9672-386764a8ace5",
+      "1": "1476868c-b146-5b34-a076-69c1ec51d100",
+      "2": "5f7b48cc-7ecb-59ec-96aa-1dd31e3db21b",
+      "3": "d57c8c70-eed1-57d8-8e0c-5082008958f6",
+      "4": "cf1cf31d-d704-53c6-95d8-9f5ceaa690d5",
+      "5": "cc0022f0-2f81-53c3-b3f1-504dc9193b1a",
+      "6": "c98d1c9f-26bf-5b4d-af17-b34566ccf3b3",
+      "7": "46fa676c-20f3-5341-9932-dccf81665279"
+    },
+    "2": {
+      "0": "0aca29b8-463a-5b21-ab64-ba8801ec6d03",
+      "1": "0fe5338e-7e0d-5fe5-8198-9c614f0edfad",
+      "2": "3e34daf7-de76-53bc-bb46-87d5defac974",
+      "3": "f269e514-fcdf-5fd3-8dbf-dc310229c845",
+      "4": "8155d00e-ad1e-5ba1-accf-f3d858fc9147",
+      "5": "581545f0-6d6a-5122-8fae-b6952bd59aeb",
+      "6": "90ae8cc7-8190-50f5-b883-d4ef155d88d0",
+      "7": "f161de0d-f45c-5f34-b79b-9e9a951fdb60"
+    },
+    "3": {
+      "0": "1099af9e-0dd4-5e3a-afbe-5d13d547e7b8",
+      "1": "e67bf0d3-8947-5be7-b448-e9491533a48e",
+      "2": "c129dc23-a76c-5084-865f-5e1016cd84e1",
+      "3": "900b4d96-2fa0-58d6-8fde-0f29b1b48f90",
+      "4": "b3564901-6c7f-5b17-939e-556efbebec14",
+      "5": "88b9b16d-3041-565a-bcd7-335f427401f0",
+      "6": "25a716a3-4611-5c3b-ae4e-88af47fc686f"
+    },
+    "4": {
+      "0": "35aa93c7-f9b6-5e31-9aaa-cc112af07748",
+      "1": "d794445f-34aa-5805-85fc-93bb34adcb9e",
+      "2": "4f53a253-f6ca-5f31-b707-266c546c68d7",
+      "3": "0f757e19-c679-56c6-8288-a6fcde4ced38",
+      "4": "52ad45c7-6d80-51f4-958f-380ad3b559cb",
+      "5": "33b16e94-1840-5713-99a2-2b0bb2e99d8d",
+      "6": "8f1f64ce-b5f7-549c-b526-2142c281757b",
+      "7": "6709cd7e-bbaf-5c1a-a467-95258178305b"
+    },
+    "5": {
+      "0": "3903d2ac-0fbf-50aa-a0bd-c65c0765b03f",
+      "1": "27c92a6d-a60b-5ca8-b258-8c2c270cfcb1"
+    }
+  },
+  "keys": {}
+}

@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226224731",
+  "version": "20261227164901",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.17.2.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.2.jar",
-      "sha1": "3ecfe39e8e64c2afdbf2958ab9fbd7701b2d42d6",
-      "size": 30334677,
+      "path": "mods/aslen-core-1.19.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.19.0.jar",
+      "sha1": "fa90fd2518e722d28265db9d814324f4ea962d32",
+      "size": 39619187,
       "mode": "always"
     },
     {
@@ -32,13 +32,6 @@
       "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/cloth-config-11.1.136-fabric.jar",
       "sha1": "d5fe84a0cc9ed5c7290a76ba570e1f8716afecab",
       "size": 1172214,
-      "mode": "always"
-    },
-    {
-      "path": "mods/bettercombat-fabric-1.9.0+1.20.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/bettercombat-fabric-1.9.0%2B1.20.1.jar",
-      "sha1": "5a86bc3e543c764411bd20c56d1a33d7d73de26d",
-      "size": 907055,
       "mode": "always"
     },
     {
@@ -229,10 +222,591 @@
       "sha1": "9cbd93106dd90fcb94962783b4f0f571b7902fce",
       "size": 2102784,
       "mode": "always"
+    },
+    {
+      "path": "emotes/abraco_1.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/abraco_1.json",
+      "sha1": "8e7e06bc754ece0986ea1eff1ebf5a5a53e4402a",
+      "size": 15710,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/abraco_1.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/abraco_1.png",
+      "sha1": "12c09c0d7c86ac6854a3271d9ec2798fd151b0c8",
+      "size": 12495,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/abraco_2.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/abraco_2.json",
+      "sha1": "9557ca34c1daf6ff1a6ad2e34f5461884e0e1de5",
+      "size": 13660,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/abraco_2.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/abraco_2.png",
+      "sha1": "31a2fe190533479f53cb818bb32fe8ced3c561bb",
+      "size": 13225,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/acenar.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/acenar.json",
+      "sha1": "1ab66dc4e4ccbbc9189ec28080ab0db38c45310b",
+      "size": 13835,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/acenar.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/acenar.png",
+      "sha1": "09eb3a1538205fa2cc230fd2800f580c3f0cf1f2",
+      "size": 17151,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/ajoelhar.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/ajoelhar.json",
+      "sha1": "49087dfd1d94c617e363f497af3d75b4a2ccf033",
+      "size": 1551,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/ajoelhar.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/ajoelhar.png",
+      "sha1": "10c09b30a3770e16f327071974ac6dd913e643cd",
+      "size": 11520,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/alaude_imaginario.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/alaude_imaginario.json",
+      "sha1": "6044aef597a5ba319d314aaaebb1607663bce885",
+      "size": 9128,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/alaude_imaginario.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/alaude_imaginario.png",
+      "sha1": "09c31429549acf4b15e89ef16c9c5ce1bac8d6ff",
+      "size": 13018,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/aperto_de_mao.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/aperto_de_mao.json",
+      "sha1": "5b68e5dc60d562506d61f2f118eec9ea04248300",
+      "size": 8934,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/aperto_de_mao.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/aperto_de_mao.png",
+      "sha1": "8e5c37d494eabdbb0bd779a9ea687598f2396e2b",
+      "size": 10126,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/aplauso_lento.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/aplauso_lento.json",
+      "sha1": "88b8ffb4cea99b8232ca9f25f424c5195260cd64",
+      "size": 7306,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/aplauso_lento.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/aplauso_lento.png",
+      "sha1": "af7d3b53d7cf456f9d66d425229b2c47c55e7483",
+      "size": 10621,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/bracos_cruzados.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/bracos_cruzados.json",
+      "sha1": "a5b807517817c4a0c158c83a3cc41a95e9a10e69",
+      "size": 1294,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/bracos_cruzados.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/bracos_cruzados.png",
+      "sha1": "38c1c338c080ebc9212afd1c740d7dce6f697616",
+      "size": 10410,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/chorar.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/chorar.json",
+      "sha1": "32b4448c220d4072e1e7c1d92d3b4144fb90691a",
+      "size": 4560,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/chorar.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/chorar.png",
+      "sha1": "329393f710e0188ba8b31607d8612373169b96b4",
+      "size": 10968,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/comemorar.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/comemorar.json",
+      "sha1": "da2b9056d7d293a7a46ee377b8586471196b7b83",
+      "size": 11338,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/comemorar.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/comemorar.png",
+      "sha1": "e84f0477f38d1bdef6745404fca2a2726d4341bd",
+      "size": 14379,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/continencia.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/continencia.json",
+      "sha1": "2c446547d2e1dbb3badcb5816207014a51ccbfc3",
+      "size": 5819,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/continencia.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/continencia.png",
+      "sha1": "4f96d9352c9470436d8919901853b3f658b45596",
+      "size": 12422,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_a_dois_1.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_a_dois_1.json",
+      "sha1": "7a9671ae031c7e9608edf063965d30bbece06b05",
+      "size": 9247,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_a_dois_1.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_a_dois_1.png",
+      "sha1": "2ba35b83b48e28b02b94f5ffa20679e9e4e62c72",
+      "size": 13859,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_a_dois_2.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_a_dois_2.json",
+      "sha1": "f777fc0d04d7f1f0172c1c6e16c1599762815089",
+      "size": 9333,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_a_dois_2.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_a_dois_2.png",
+      "sha1": "5d3cc9952396a94874d76287dd815853d900021c",
+      "size": 14552,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_animada.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_animada.json",
+      "sha1": "8af8dae221d7a76234c3aeea44cd5600c7e2ab10",
+      "size": 60748,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_animada.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_animada.png",
+      "sha1": "dc9bc4cc181393de0850f27e7b82b328c1acfc00",
+      "size": 10368,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_da_masmorra.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_da_masmorra.json",
+      "sha1": "9b7c178db4b46faba65d3c2f185532aa1a59170f",
+      "size": 11154,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_da_masmorra.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_da_masmorra.png",
+      "sha1": "0836c6d085495711b39e8be7cc2f1b3e128768f5",
+      "size": 12508,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_da_provocacao.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_da_provocacao.json",
+      "sha1": "af38ef4e053378a2cd2017caf37809e4958d83d0",
+      "size": 38026,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_da_provocacao.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_da_provocacao.png",
+      "sha1": "e160860f80f8f5b732fdd02661f0f4011495379f",
+      "size": 15357,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_das_maozinhas.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_das_maozinhas.json",
+      "sha1": "5a1a8768c1b5e5c5cac7b8ee7e7dea418395d112",
+      "size": 22484,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_das_maozinhas.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_das_maozinhas.png",
+      "sha1": "d55b9c0da2d0e8f9dd7ceec8b9b8eab7206744d9",
+      "size": 14363,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_gingado.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_gingado.json",
+      "sha1": "c20d430a7ee9e20887457fcdb3f7fb12dd7a52af",
+      "size": 6943,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_gingado.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_gingado.png",
+      "sha1": "453cc54eb76df62c7ef46e4eccb65b85f58164b3",
+      "size": 13291,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_passo_lateral.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_passo_lateral.json",
+      "sha1": "773f688fced3ff0f80e63c9175666e3c65b86965",
+      "size": 58539,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_passo_lateral.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_passo_lateral.png",
+      "sha1": "3668e98e3efc34e215b5fa1dc258fa365a0d7986",
+      "size": 17539,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_pinguim.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_pinguim.json",
+      "sha1": "2ad4239329dd7240937d9064bc07affdcf8c7348",
+      "size": 53741,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_pinguim.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_pinguim.png",
+      "sha1": "12ccd8f4d7068460ab8cdb97bd0c596ddb0cc6fa",
+      "size": 7048,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_robo.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_robo.json",
+      "sha1": "2eb89418902d01b0e27c5ff7c13db93ceaaf244e",
+      "size": 14942,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_do_robo.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_do_robo.png",
+      "sha1": "7136bff906f3bbd58bc0aaacef91b5ca4f6a0e17",
+      "size": 8398,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_dos_zumbis.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_dos_zumbis.json",
+      "sha1": "9a15562b65fffa6fb75d82db9cec36e33a0d61a7",
+      "size": 20519,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/danca_dos_zumbis.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/danca_dos_zumbis.png",
+      "sha1": "aa514e8b8028f1af90a014298f1fa6c28b5c2485",
+      "size": 13263,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/de_vigia.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/de_vigia.json",
+      "sha1": "92330a591e9f726ed6cb7b7d42d7c945c45b924a",
+      "size": 8750,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/de_vigia.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/de_vigia.png",
+      "sha1": "3a0df83da64395e91dc2e6315a1392d81347346d",
+      "size": 11486,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/deitar_1.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/deitar_1.json",
+      "sha1": "fd5a15936dea76d1024dffcd286666a3c030fdb1",
+      "size": 3813,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/deitar_1.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/deitar_1.png",
+      "sha1": "3c1a90edbc3b99293d723ebbdc69cdeb3c037740",
+      "size": 11652,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/deitar_2.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/deitar_2.json",
+      "sha1": "f3818e08492872b657a19b4947a3733fbbe95770",
+      "size": 3796,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/deitar_2.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/deitar_2.png",
+      "sha1": "426cae2a27949bfa9075eb7593b73e2b6aa2294c",
+      "size": 11611,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/depois_de_voce.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/depois_de_voce.json",
+      "sha1": "060f0f6a140b58eddcf1ba98962d0d4923666309",
+      "size": 11428,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/depois_de_voce.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/depois_de_voce.png",
+      "sha1": "947abe9776ca768c0bdd15c03858e8fd8b811582",
+      "size": 13973,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_1.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_1.json",
+      "sha1": "d705c98e2e038b56f7fccd666bb03fa4492b27cb",
+      "size": 5066,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_1.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_1.png",
+      "sha1": "f1e94f0a47e08b62eafee3b3a92f7e48d9fa64df",
+      "size": 11413,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_2.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_2.json",
+      "sha1": "5c986003cee5eb8700372dbee86d0e3a3f321822",
+      "size": 4458,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_2.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_2.png",
+      "sha1": "0cf769e697d3bddbe3ec6aa000f68ef681b90671",
+      "size": 13134,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_3.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_3.json",
+      "sha1": "7ff564c2ab269e3e0d3b1a01fcf8f86958fa0464",
+      "size": 6629,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/encostar_3.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/encostar_3.png",
+      "sha1": "82f5596d0fdf855bd9ee4755325293d2bff0c889",
+      "size": 13147,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/espera_ai.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/espera_ai.json",
+      "sha1": "fa4e656b4c8b748e68cfb1732eab978d50b88966",
+      "size": 2159,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/espera_ai.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/espera_ai.png",
+      "sha1": "f4b1b45b39407ff5d236f495551835ffde505947",
+      "size": 10508,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/giro_no_chao.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/giro_no_chao.json",
+      "sha1": "a937610039358a99492d14751dab5dc54bbaff9d",
+      "size": 48226,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/giro_no_chao.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/giro_no_chao.png",
+      "sha1": "b78f7b6d9907fcbdc6ce022389fe93699b5f8b1a",
+      "size": 14733,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/mao_na_testa.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/mao_na_testa.json",
+      "sha1": "a2b1e475c1623f31f7ceac36584885ace48d56b1",
+      "size": 7859,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/mao_na_testa.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/mao_na_testa.png",
+      "sha1": "0e3e2cd0cdaf862f7654d959b2a09d51b2ad1739",
+      "size": 9025,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/onda_com_os_bracos.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/onda_com_os_bracos.json",
+      "sha1": "7cf0e47b034f7c2183dbee06abba06d07c7a6e0c",
+      "size": 10086,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/onda_com_os_bracos.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/onda_com_os_bracos.png",
+      "sha1": "a4ed8edb95240292850453c92d479527b332bdbe",
+      "size": 11234,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/polichinelo.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/polichinelo.json",
+      "sha1": "03e37d535f219a832056e6049c2552bd4bb35b67",
+      "size": 31581,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/polichinelo.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/polichinelo.png",
+      "sha1": "8f64e8a528e05088d474fde584e40eb37f5573fb",
+      "size": 13925,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/pulo_da_vitoria.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/pulo_da_vitoria.json",
+      "sha1": "13f8b6e71d1e5a8fc93fbf0b96d66cbd2a23f593",
+      "size": 11099,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/pulo_da_vitoria.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/pulo_da_vitoria.png",
+      "sha1": "5dbfc79db16e3cd4de946dc685160026dafd1189",
+      "size": 14888,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/reverencia.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/reverencia.json",
+      "sha1": "024a704da34d49b7020f574df26205ff965b95c3",
+      "size": 9369,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/reverencia.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/reverencia.png",
+      "sha1": "2a52d787b208c8e4db87319d5807ef8ac08518dc",
+      "size": 12924,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_1.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_1.json",
+      "sha1": "a1cf8f66aa62e28278cee495ab26fb548bb6e613",
+      "size": 3738,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_1.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_1.png",
+      "sha1": "92db540461d073a385cfcd955aa71ec496747dd6",
+      "size": 11141,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_2.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_2.json",
+      "sha1": "bedee6033d2b52528c78221e3fa07f0d896241f0",
+      "size": 4058,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_2.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_2.png",
+      "sha1": "395141f410449415a384adbd9a5469b6349c4c64",
+      "size": 12740,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_3.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_3.json",
+      "sha1": "fbfb88053b8f7b88f56e237cb03be2010a33ca49",
+      "size": 6229,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/sentar_3.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/sentar_3.png",
+      "sha1": "e9ba7d48ba4331def2e58015c5371659c1293abf",
+      "size": 12279,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/toca_aqui.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/toca_aqui.json",
+      "sha1": "b054f847acd3d42c71569d0e81579f89a90b6186",
+      "size": 10654,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/toca_aqui.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/toca_aqui.png",
+      "sha1": "51e771323ddb6a0c159738458dc846c83cf0fe9c",
+      "size": 12549,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/venham_aqui.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/venham_aqui.json",
+      "sha1": "8f178c655f22e9e89a8a1abc82eff188bd82c0f3",
+      "size": 9687,
+      "mode": "always"
+    },
+    {
+      "path": "emotes/venham_aqui.png",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/emotes/venham_aqui.png",
+      "sha1": "4471174ea487fd10752e2fb180be3deab5a07718",
+      "size": 9850,
+      "mode": "always"
+    },
+    {
+      "path": "config/emotecraft.json",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/config/emotecraft.json",
+      "sha1": "a596d0e937d1a5d9d1a69813ea094e0605579d78",
+      "size": 2843,
+      "mode": "once"
     }
   ],
   "launcher": {
-    "version": "0.7.8",
+    "version": "0.8.0",
     "files": [
       {
         "path": "src/config.js",
@@ -261,8 +835,8 @@
       },
       {
         "path": "src/main.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/main.js.zip",
-        "sha1": "e5f96dd3da6f0793219636f4192ccf1ad9b19308"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/main.js.zip",
+        "sha1": "5baf29fef68a90fe6f49aeb633321348fcff0afb"
       },
       {
         "path": "src/modpack.js",
@@ -271,8 +845,8 @@
       },
       {
         "path": "src/preload.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/preload.js.zip",
-        "sha1": "c1f19eb5daa16eda185996b39c0e170224b70b9a"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/preload.js.zip",
+        "sha1": "081256d3850d17611062992c5063a0261e74d9b3"
       },
       {
         "path": "src/selfupdate.js",
@@ -316,18 +890,18 @@
       },
       {
         "path": "src/renderer/index.html",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/index.html.zip",
-        "sha1": "bc80a3343a9f4e9348522c9da64d4d1964f44e76"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/renderer/index.html.zip",
+        "sha1": "39ca083c8554b2f05a0193ddac643d021c9f8ceb"
       },
       {
         "path": "src/renderer/style.css",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/style.css.zip",
-        "sha1": "f3ec3f93cc4fccdad63258aae899e930069ff713"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/renderer/style.css.zip",
+        "sha1": "cff68c13ae7fd26d7fea498911e6d54b6a6a259f"
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.8/src/renderer/app.js.zip",
-        "sha1": "c330c92b8553334d4a7567c51f37918d88a686e4"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/renderer/app.js.zip",
+        "sha1": "f5edab27f87c7be59dfd3e9a35e7556f587902b2"
       },
       {
         "path": "src/renderer/Inter-Light.woff",
@@ -373,6 +947,11 @@
         "path": "src/renderer/fundo2.jpg",
         "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.7.2/src/renderer/fundo2.jpg.zip",
         "sha1": "96defdc2dc303abd426e2dd5d97e971d44d5fb1f"
+      },
+      {
+        "path": "src/renderer/carga.js",
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/renderer/carga.js.zip",
+        "sha1": "4432b090f4f14bc9fef3cb44ba4e8d0d0eabd8db"
       }
     ]
   },
@@ -410,6 +989,26 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.19.0",
+      "data": "27/12/2026",
+      "titulo": "Combate novo e relíquias",
+      "itens": [
+        "Combate novo do Aslen: combo de 5 golpes próprio para cada tipo de arma, com som e animação de cada golpe",
+        "Rolamento para os quatro lados, deslize no chão (agachar correndo), passo no ar e pouso pesado",
+        "Relíquias: 129 espadas, 34 escudos, 114 armaduras e mantos e 23 elmos e coroas com visual próprio, em dungeons e nos chefes das torres",
+        "Roupas e enfeites de cabeça à venda nas costureiras dos Andares 2, 5 e 17 (só mudam o visual)",
+        "Lampejo e faíscas nos golpes de lâmina e ao aparar; efeito novo quando um monstro morre",
+        "24 olhos novos na criação de personagem",
+        "Moradores gesticulam quando conversam; ferreiro, cozinheiro, alquimista, fazendeiro e minerador têm animação de trabalho",
+        "41 emotes novos na roda de emotes",
+        "Animação nova para beber poções e para cada habilidade de espada e escudo",
+        "40 cabelos novos na criação de personagem",
+        "Casas mais separadas em 38 vilas, com jardins, ruas e postes no espaço novo",
+        "Tela de início refeita, com o rosto do seu personagem",
+        "Replays abrem direto, sem tela de início e sem o chat"
+      ]
+    },
     {
       "versao": "1.17.2",
       "data": "26/12/2026",

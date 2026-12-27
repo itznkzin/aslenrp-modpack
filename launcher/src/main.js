@@ -229,6 +229,15 @@ ipcMain.handle('andar:get', () => {
   // o jogo grava aqui o andar em que o jogador está (mod aslen-core)
   try { return JSON.parse(fs.readFileSync(path.join(game.gameDir(), '.launcher', 'andar.json'), 'utf8')); } catch { return null; }
 });
+// O rosto do personagem: o jogo desenha e guarda em .launcher/rostos/<nick>.png (e apaga se o personagem deixa de existir).
+ipcMain.handle('rosto:get', (_e, nick) => {
+  const n = String(nick || '').toLowerCase();
+  if (!/^[a-z0-9_]{3,16}$/.test(n)) return null;
+  try {
+    const b = fs.readFileSync(path.join(game.gameDir(), '.launcher', 'rostos', n + '.png'));
+    return b.length > 100 && b.readUInt32BE(0) === 0x89504e47 ? 'data:image/png;base64,' + b.toString('base64') : null;
+  } catch { return null; }
+});
 ipcMain.handle('settings:get', () => { const s = settings.get(); return { ...s, senha: s.senha ? true : false }; });
 ipcMain.handle('settings:save', (_e, partial) => { const { senha, nick, ...rest } = partial || {}; const s = settings.save(rest); return { ...s, senha: !!s.senha }; });
 

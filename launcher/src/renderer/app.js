@@ -1,4 +1,4 @@
-// Interface do launcher (v0.7): login, andar atual, status do servidor, atualizações, LINK START e ajustes.
+// Interface do launcher (v0.8): login, andar atual, status do servidor, atualizações, LINK START e ajustes.
 const $ = (id) => document.getElementById(id);
 
 const screens = { login: $('screen-login'), home: $('screen-home') };
@@ -33,16 +33,22 @@ function show(name) {
   document.body.classList.toggle('na-home', name === 'home');
 }
 
-const FALLBACK_AVATAR = 'data:image/svg+xml,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#6b4a2b"/><rect y="0" width="8" height="2" fill="#3b2614"/><rect x="1" y="3" width="2" height="1" fill="#fff"/><rect x="5" y="3" width="2" height="1" fill="#fff"/><rect x="2" y="3" width="1" height="1" fill="#2a3f8f"/><rect x="5" y="3" width="1" height="1" fill="#2a3f8f"/><rect x="3" y="5" width="2" height="1" fill="#4a2e1a"/></svg>'
-);
-
 function setNick(nick) {
   $('player-nick').textContent = nick;
   $('hud-nick').textContent = nick;
-  const avatar = $('avatar');
-  avatar.onerror = () => { avatar.onerror = null; avatar.src = FALLBACK_AVATAR; };
-  avatar.src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/64`;
+  atualizarRosto(nick);
+}
+
+/** O rosto do personagem (o jogo grava a imagem); quem ainda não criou vê a moldura com a interrogação. */
+async function atualizarRosto(nick) {
+  let img = null;
+  try { img = await window.launcher.rosto(nick); } catch { /* fica a interrogação */ }
+  if (nick !== $('player-nick').textContent) return;   // trocou de conta enquanto lia
+  const avatar = $('avatar'), moldura = $('moldura');
+  if (img) avatar.src = img; else avatar.removeAttribute('src');
+  avatar.hidden = !img;
+  moldura.classList.toggle('sem-rosto', !img);
+  moldura.title = img ? '' : 'Crie o seu personagem no jogo para o rosto aparecer aqui';
 }
 
 async function atualizarVersoes() {
@@ -202,7 +208,9 @@ function mostrarChangelog(lista) {
 
 // ---------- status do jogo ----------
 function setStatus({ phase, text, progress }) {
+  Carga.status({ phase, text, progress });
   if (phase === 'running' || phase === 'idle') atualizarVersoes();
+  if (phase === 'idle' || phase === 'error') atualizarRosto($('player-nick').textContent);   // voltou do jogo: pode ter criado ou mudado o personagem
   const status = $('status-text');
   const fill = $('bar-fill');
   status.textContent = text || '';

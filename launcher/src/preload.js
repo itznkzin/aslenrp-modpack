@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('launcher', {
   info: () => ipcRenderer.invoke('app:info'),
   modpackInfo: () => ipcRenderer.invoke('modpack:info'),
   andar: () => ipcRenderer.invoke('andar:get'),
+  rosto: (nick) => ipcRenderer.invoke('rosto:get', nick),
   serverStatus: () => ipcRenderer.invoke('server:status'),
   news: () => ipcRenderer.invoke('news:get'),
   openUrl: (url) => ipcRenderer.invoke('open:url', url),
