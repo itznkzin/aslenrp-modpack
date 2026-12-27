@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226194710",
+  "version": "20261226224731",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.17.1.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.1.jar",
-      "sha1": "0b23d5fc35059fb7a4c1730f536e6722d6862f05",
-      "size": 30895466,
+      "path": "mods/aslen-core-1.17.2.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.2.jar",
+      "sha1": "3ecfe39e8e64c2afdbf2958ab9fbd7701b2d42d6",
+      "size": 30334677,
       "mode": "always"
     },
     {
@@ -410,6 +410,20 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.17.2",
+      "data": "26/12/2026",
+      "titulo": "Torres e criaturas",
+      "itens": [
+        "Andares 11 a 20 com 80 criaturas novas, cada uma com modelo e animações próprias",
+        "Torres dos Andares 1, 2, 3, 4 e 7 refeitas por dentro, com salões, escadas e arenas novas",
+        "O mapa agora é de cada personagem e começa vazio",
+        "Andares 11 a 20 em modo aventura: não dá para quebrar nem colocar blocos",
+        "A barra de itens não some mais com a vida baixa",
+        "O corte vermelho aparece no corpo de quem levou o golpe",
+        "A barra de vida do monstro não tapa mais a tela de perto"
+      ]
+    },
     {
       "versao": "1.17.1",
       "data": "26/12/2026",
