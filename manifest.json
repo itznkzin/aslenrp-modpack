@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261226191718",
+  "version": "20261226194710",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.17.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.0.jar",
-      "sha1": "d2c2d6a60e43da36991839f277eaca60438cade3",
-      "size": 30894898,
+      "path": "mods/aslen-core-1.17.1.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.17.1.jar",
+      "sha1": "0b23d5fc35059fb7a4c1730f536e6722d6862f05",
+      "size": 30895466,
       "mode": "always"
     },
     {
@@ -410,6 +410,14 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.17.1",
+      "data": "26/12/2026",
+      "titulo": "Correção",
+      "itens": [
+        "Corrigido o erro que fechava o jogo ao abrir"
+      ]
+    },
     {
       "versao": "1.17.0",
       "data": "26/12/2026",
