@@ -1,0 +1,17 @@
+# segredos e dados de jogador: nunca no repositório (ele é público)
+aslen-discord.txt
+aslen-conta/
+*.p12
+*.pfx
+*.jks
+*.key
+*.pem
+.env
+.env.*
+easyauth.db
+*.sqlite
+*.sqlite3
+ops.json
+usercache.json
+playerdata/
+node_modules/
