@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261227164901",
+  "version": "20261227202517",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.19.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.19.0.jar",
-      "sha1": "fa90fd2518e722d28265db9d814324f4ea962d32",
-      "size": 39619187,
+      "path": "mods/aslen-core-1.20.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.20.0.jar",
+      "sha1": "e45abe52794868b3d981c24fea8e26cb0cacc97d",
+      "size": 40111353,
       "mode": "always"
     },
     {
@@ -989,6 +989,30 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.20.0",
+      "data": "27/12/2026",
+      "titulo": "Sacar a espada",
+      "itens": [
+        "A arma agora fica no equipamento, na sua cintura ou nas costas: R saca e guarda",
+        "Combate em primeira pessoa, com a câmera livre e golpes feitos para ela (F5 continua valendo)",
+        "Os ataques seguem só o ritmo das animações: acabou a recarga do Minecraft",
+        "Barra de guarda: cada golpe defendido gasta um pedaço, e se zerar a guarda quebra. Aparar devolve um pouco",
+        "Barra de consumo ao beber, e em combate a tecla do número bebe a poção com a outra mão",
+        "Tela limpa no combate, com a hotbar de sempre",
+        "Correr não gasta mais estamina",
+        "Sword Skills desligadas por enquanto: o sistema vai ser refeito. As Shield Skills continuam na tecla C",
+        "Foco agora corta a recarga do rolamento e das Shield Skills",
+        "Cabelos antigos saíram: quem tinha um ficou com o corte novo mais parecido",
+        "Três cabelos novos, e o cabelo balança com o vento e a corrida. Os olhos piscam",
+        "Troca entre jogadores com janela própria: TAB > Social > Trocar",
+        "Duelo com três modos (Normal, Tempo Limite e Primeiro Golpe), contagem e placar na tela",
+        "Códex no lugar do Guia de Mobs: equipamentos, monstros e regiões que você já descobriu",
+        "Waypoints no mapa, com nome, cor e forma. Os lugares só aparecem depois que você passa por eles",
+        "O que você pega do chão vai para os Itens, e não para a hotbar",
+        "Avisos de amizade, party e troca aparecem numa janelinha, e não mais no chat"
+      ]
+    },
     {
       "versao": "1.19.0",
       "data": "27/12/2026",
