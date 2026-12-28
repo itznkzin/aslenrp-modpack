@@ -256,18 +256,96 @@ function decryptPassword(stored) {
   return '';
 }
 
-ipcMain.handle('auth:login', (_e, nick, senha) => {
+const conta = require('./conta');
+/** Lê do manifesto o certificado do servidor e o número do aplicativo do Discord. */
+async function prepararConta() {
+  let endereco = `${config.serverHost}:${config.serverPort}`, m = null;
+  try { m = await manifestRecente(); } catch { /* sem internet: usa o que já tinha */ }
+  if (!m && conta.pronta()) return true;
+  if (m && typeof m.server === 'string' && m.server.trim()) endereco = m.server.trim();
+  conta.configurar(m && m.conta, endereco);
+  return conta.pronta();
+}
+/** Pedido com o nick e a senha guardados neste PC. */
+async function pedirComoDono(pedido) {
+  const s = settings.get(), senha = decryptPassword(s.senha);
+  if (!s.nick || !senha) return { ok: false, codigo: 'login', erro: 'Entre de novo com seu nick e senha.' };
+  await prepararConta();
+  return conta.pedir({ ...pedido, nick: s.nick, senha });
+}
+const NICK_CERTO = /^[A-Za-z0-9_]{3,16}$/;
+
+ipcMain.handle('auth:login', async (_e, nick, senha) => {
   const clean = String(nick || '').trim();
-  if (!/^[A-Za-z0-9_]{3,16}$/.test(clean)) {
-    return { ok: false, error: 'O nick precisa ter de 3 a 16 caracteres: letras, números ou _' };
-  }
+  if (!NICK_CERTO.test(clean)) return { ok: false, error: 'O nick precisa ter de 3 a 16 caracteres: letras, números ou _' };
   const pw = String(senha || '');
-  if (pw.length < 4 || pw.length > 32 || /\s/.test(pw)) {
-    return { ok: false, error: 'A senha precisa ter de 4 a 32 caracteres, sem espaços.' };
+  if (pw.length < 4 || pw.length > 32 || /\s/.test(pw)) return { ok: false, error: 'A senha precisa ter de 4 a 32 caracteres, sem espaços.' };
+  let nome = clean;
+  if (await prepararConta()) {
+    const r = await conta.pedir({ o: 'entrar', nick: clean, senha: pw });
+    if (r.ok) nome = r.nick;
+    // servidor fechado: guarda e deixa entrar no launcher, como antes; a senha é conferida quando ele abrir
+    else if (r.codigo !== 'fora') return { ok: false, codigo: r.codigo, error: r.erro };
   }
-  settings.save({ nick: clean, senha: encryptPassword(pw) });
-  return { ok: true, nick: clean };
+  settings.save({ nick: nome, senha: encryptPassword(pw) });
+  return { ok: true, nick: nome };
 });
+
+ipcMain.handle('conta:info', async () => {
+  const pronta = await prepararConta();
+  const base = { sistema: pronta, discordLigado: conta.temDiscord(), politica: conta.politica(), links: conta.links() };
+  if (!pronta) return { ...base, ok: false };
+  return { ...await pedirComoDono({ o: 'entrar' }), ...base };
+});
+ipcMain.handle('conta:criar', async (_e, nick, senha, aceite) => {
+  if (!await prepararConta()) return { ok: false, codigo: 'fora', erro: 'O servidor está fora do ar. Tente de novo mais tarde.' };
+  const pw = String(senha || '');
+  const r = await conta.pedir({ o: 'criar', nick: String(nick || '').trim(), senha: pw, aceito: !!(aceite && aceite.regras), maior16: !!(aceite && aceite.idade), politica: conta.politica() });
+  if (r.ok) settings.save({ nick: r.nick, senha: encryptPassword(pw) });
+  return r;
+});
+ipcMain.handle('conta:trocar', async (_e, atual, nova) => {
+  const s = settings.get();
+  await prepararConta();
+  const r = await conta.pedir({ o: 'trocar', nick: s.nick, senha: String(atual || ''), nova: String(nova || '') });
+  if (r.ok) settings.save({ senha: encryptPassword(String(nova)) });
+  return r;
+});
+async function comDiscord(pedir) {
+  await prepararConta();
+  const a = await conta.autorizarDiscord((url) => shell.openExternal(url));
+  if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+  if (!a.ok) return a;
+  try { return await pedir(a.token); } finally { conta.esquecerToken(a.token); }
+}
+ipcMain.handle('conta:discord', (_e, ligar) => (ligar ? comDiscord((token) => pedirComoDono({ o: 'discord', token })) : pedirComoDono({ o: 'discord_tirar' })));
+ipcMain.handle('conta:cancelar-discord', () => conta.cancelarDiscord());
+ipcMain.handle('conta:recuperar', (_e, nick, nova) => comDiscord(async (token) => {
+  const r = await conta.pedir({ o: 'recuperar', nick: String(nick || '').trim(), nova: String(nova || ''), token });
+  if (r.ok) settings.save({ nick: r.nick, senha: encryptPassword(String(nova)) });
+  return r;
+}));
+ipcMain.handle('conta:dados', async () => {
+  const r = await pedirComoDono({ o: 'dados' });
+  if (!r.ok) return r;
+  const { canceled, filePath } = await dialog.showSaveDialog(win, { title: 'Salvar os meus dados', defaultPath: path.join(app.getPath('downloads'), `aslen-meus-dados-${settings.get().nick}.json`), filters: [{ name: 'Dados', extensions: ['json'] }] });
+  if (canceled || !filePath) return { ok: false, codigo: 'cancelado' };
+  fs.writeFileSync(filePath, JSON.stringify(r.arquivo, null, 2));
+  shell.showItemInFolder(filePath);
+  return { ok: true };
+});
+ipcMain.handle('conta:excluir', async (_e, senha, confirma) => {
+  const s = settings.get();
+  await prepararConta();
+  const r = await conta.pedir({ o: 'excluir', nick: s.nick, senha: String(senha || ''), confirma: String(confirma || '') });
+  if (r.ok) {
+    settings.save({ nick: '', senha: '' });
+    try { fs.unlinkSync(path.join(game.gameDir(), '.launcher', 'rostos', s.nick.toLowerCase() + '.png')); } catch { /* não tinha */ }
+  }
+  return r;
+});
+ipcMain.handle('conta:lista', () => pedirComoDono({ o: 'contas' }));
+ipcMain.handle('conta:excluir-outro', (_e, alvo, confirma, motivo) => pedirComoDono({ o: 'conta_excluir', alvo: String(alvo || ''), confirma: String(confirma || ''), motivo: String(motivo || '') }));
 
 ipcMain.handle('auth:logout', () => {
   settings.save({ nick: '', senha: '' });
@@ -281,10 +359,18 @@ ipcMain.handle('game:play', async () => {
   const senha = decryptPassword(s.senha);
   if (!senha) return { ok: false, error: 'Entre de novo com seu nick e senha (clique em "Sair da conta").' };
 
-  // Entrega a senha pro jogo num arquivo que o mod lê e apaga assim que o Minecraft abre.
+  // Entrega o login ao jogo num arquivo que o mod lê e apaga assim que o Minecraft abre. Com o sistema de contas, vai só um
+  // bilhete que vale uma vez; a senha só vai quando o servidor ainda não tem o sistema ou está fora do ar.
+  let entrega = senha;
+  if (await prepararConta()) {
+    const r = await conta.pedir({ o: 'bilhete', nick: s.nick, senha });
+    if (r.ok) entrega = 'bilhete:' + r.bilhete;
+    else if (r.codigo === 'sem_conta') return { ok: false, codigo: 'sem_conta', error: 'A sua conta não existe mais no servidor. Clique em "sair" e crie outra.' };
+    else if (r.codigo !== 'fora') return { ok: false, codigo: r.codigo, error: r.codigo === 'senha' ? 'A senha guardada neste PC não vale mais. Clique em "sair" e entre de novo.' : r.erro };
+  }
   try {
     fs.mkdirSync(game.gameDir(), { recursive: true });
-    fs.writeFileSync(path.join(game.gameDir(), '.aslen-login'), Buffer.from(senha, 'utf8').toString('base64'));
+    fs.writeFileSync(path.join(game.gameDir(), '.aslen-login'), Buffer.from(entrega, 'utf8').toString('base64'), { mode: 0o600 });
   } catch { /* sem o arquivo, o jogador digita /login no jogo */ }
 
   try {

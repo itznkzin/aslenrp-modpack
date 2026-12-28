@@ -232,3 +232,52 @@ body.jogando .link-start { background: linear-gradient(180deg, #7ad66a, #3aa12d)
 .modo-leve small { font-size: 10px; letter-spacing: .08em; opacity: .8; }
 .modo-leve:hover:not(:disabled) { background: rgba(20, 30, 52, .78); border-color: #fff; transform: translateY(-1px); }
 .modo-leve:disabled { opacity: .45; }
+
+/* ---------------- conta (v0.9) ---------------- */
+.login-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.login-links .link { margin: 0; }
+.texto { font-size: 13px; line-height: 1.5; color: #4a5368; margin-bottom: 14px; user-select: text; }
+.check a, .bloco-links a { color: var(--laranja-esc); font-weight: 600; text-decoration: none; }
+.check a:hover, .bloco-links a:hover { text-decoration: underline; }
+.check { line-height: 1.4; align-items: flex-start; }
+.check input { margin-top: 1px; flex: none; }
+.btn-discord { width: 100%; padding: 13px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 14.5px; font-weight: 600; transition: background .15s; }
+.btn-discord:hover:not(:disabled) { background: #4752c4; }
+.btn-discord:disabled { opacity: .7; }
+.jogador .link + .link { margin-left: 16px; }
+.link.sair { color: #6b7488; }
+.conta-janela { width: 560px; max-width: calc(100vw - 48px); max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
+.conta-janela .fechar { margin-left: auto; }
+.conta-abas { display: flex; gap: 4px; margin: -6px 0 -12px 10px; }
+.conta-corpo { overflow-y: auto; padding: 6px 18px 16px; }
+.conta-corpo::-webkit-scrollbar, .todas-lista::-webkit-scrollbar { width: 6px; }
+.conta-corpo::-webkit-scrollbar-thumb, .todas-lista::-webkit-scrollbar-thumb { background: rgba(30, 40, 60, .2); border-radius: 3px; }
+.bloco { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--linha); }
+.bloco > div { flex: 1; min-width: 0; }
+.bloco b { display: block; font-size: 14px; font-weight: 600; color: var(--texto); }
+.bloco small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--suave); }
+.bloco .btn { flex: none; min-width: 112px; }
+.bloco-links { gap: 18px; font-size: 12.5px; flex-wrap: wrap; }
+.bloco-links span { margin-left: auto; color: var(--suave); user-select: text; }
+.bloco.perigo { border-bottom: 0; }
+.btn.vermelho { color: #c23a3f; }
+.btn.vermelho:hover:not(:disabled) { border-color: var(--erro); color: #c23a3f; box-shadow: 0 0 0 3px rgba(229, 72, 77, .14); }
+.btn.vermelho.cheio { background: #c9353a; border-color: #c9353a; color: #fff; }
+.btn.vermelho.cheio:hover:not(:disabled) { background: #b12c31; color: #fff; }
+.btn.forte { background: var(--laranja-esc); border-color: var(--laranja-esc); color: #fff; }
+.btn.forte:hover:not(:disabled) { color: #fff; filter: brightness(1.08); }
+.gaveta { padding: 14px 16px 14px; margin: 12px 0; border-radius: 10px; background: var(--vidro-2); border: 1px solid var(--linha); }
+.gaveta.perigo { border-color: rgba(229, 72, 77, .4); }
+.gaveta .linha.fim { margin-top: 4px; }
+.aviso-conta { margin: 12px 0 4px; padding: 10px 14px; border-radius: 10px; font-size: 13px; line-height: 1.45; background: rgba(47, 191, 113, .14); color: #1d7a47; }
+.aviso-conta.erro { background: rgba(229, 72, 77, .12); color: #b32f34; }
+.todas-topo { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+.todas-topo span { flex: none; font-size: 12.5px; color: var(--suave); }
+.todas-lista { max-height: 340px; overflow-y: auto; border: 1px solid var(--linha); border-radius: 10px; background: var(--vidro-2); }
+.conta-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--linha); }
+.conta-item:last-child { border-bottom: 0; }
+.conta-item > div { flex: 1; min-width: 0; }
+.conta-item b { font-size: 13.5px; font-weight: 600; color: var(--texto); }
+.conta-item small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.4; color: var(--suave); }
+.conta-item .etiqueta { margin-left: 8px; letter-spacing: .04em; }
+.conta-item .btn { flex: none; padding: 6px 14px; font-size: 12.5px; }

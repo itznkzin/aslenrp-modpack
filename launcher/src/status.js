@@ -67,4 +67,4 @@ async function consultar(address, timeoutMs = 5000) {
   });
 }
 
-module.exports = { consultar };
+module.exports = { consultar, resolver };

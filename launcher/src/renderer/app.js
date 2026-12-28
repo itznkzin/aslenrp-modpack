@@ -269,10 +269,18 @@ async function init() {
 // ---------- login ----------
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const result = await window.launcher.login($('nick-input').value, $('senha-input').value);
+  const botao = $('login-form').querySelector('.btn-principal'), txt = botao.querySelector('span'), err = $('login-error');
+  botao.disabled = true; txt.textContent = 'ENTRANDO...';
+  let result;
+  try { result = await window.launcher.login($('nick-input').value, $('senha-input').value); } finally { botao.disabled = false; txt.textContent = 'ENTRAR'; }
+  if (!result.ok) {
+    // nick livre: em vez de só reclamar, leva para criar a conta com o que já foi escrito
+    if (result.codigo === 'sem_conta') { $('criar-nick').value = $('nick-input').value; $('criar-senha').value = $('senha-input').value; window.mostrarEntrada('criar'); $('criar-senha2').focus(); return; }
+    $('senha-input').value = '';
+    err.textContent = result.error; err.hidden = false;
+    return;
+  }
   $('senha-input').value = '';
-  const err = $('login-error');
-  if (!result.ok) { err.textContent = result.error; err.hidden = false; return; }
   err.hidden = true;
   setNick(result.nick);
   som('abrir');

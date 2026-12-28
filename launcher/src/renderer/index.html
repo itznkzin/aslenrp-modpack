@@ -21,7 +21,7 @@
     <div class="login-coluna">
       <img class="login-logo" src="../../assets/logo.png" alt="Aslen RP">
       <div class="janela login-janela">
-        <div class="janela-topo"><span class="pino"></span>ENTRAR NO SISTEMA<span class="janela-id">NERVEGEAR · ASLEN</span></div>
+        <div class="janela-topo"><span class="pino"></span><span id="login-titulo">ENTRAR NO SISTEMA</span><span class="janela-id">NERVEGEAR · ASLEN</span></div>
         <form id="login-form" class="janela-corpo" autocomplete="off">
           <label class="campo">
             <span>Nick</span>
@@ -33,7 +33,32 @@
           </label>
           <p id="login-error" class="erro" hidden></p>
           <button type="submit" class="btn-principal"><span>ENTRAR</span></button>
-          <p class="dica">Primeira vez? Escolha um nick e uma senha: a conta é criada quando você entra no servidor.</p>
+          <div class="login-links">
+            <button type="button" class="link" id="ir-criar">Criar conta</button>
+            <button type="button" class="link" id="ir-recuperar">Esqueci a senha</button>
+          </div>
+        </form>
+
+        <form id="criar-form" class="janela-corpo" autocomplete="off" hidden>
+          <label class="campo"><span>Nick</span><input id="criar-nick" type="text" maxlength="16" placeholder="como você vai aparecer no servidor" spellcheck="false"></label>
+          <label class="campo"><span>Senha</span><input id="criar-senha" type="password" maxlength="32" placeholder="8 letras ou números, no mínimo"></label>
+          <label class="campo"><span>Repita a senha</span><input id="criar-senha2" type="password" maxlength="32"></label>
+          <label class="check"><input id="criar-idade" type="checkbox"> Tenho 16 anos ou mais</label>
+          <label class="check"><input id="criar-aceite" type="checkbox"> <span>Li e aceito as <a href="#" data-link="regras">Regras</a>, os <a href="#" data-link="termos">Termos de Uso</a> e a <a href="#" data-link="privacidade">Política de Privacidade</a></span></label>
+          <p id="criar-erro" class="erro" role="alert" hidden></p>
+          <button type="submit" class="btn-principal"><span>CRIAR CONTA</span></button>
+          <div class="login-links"><button type="button" class="link voltar-login">Já tenho conta</button></div>
+        </form>
+
+        <form id="recuperar-form" class="janela-corpo" autocomplete="off" hidden>
+          <p class="texto">Funciona se você conectou o Discord à sua conta. Escolha a senha nova e confirme no Discord que é você.</p>
+          <label class="campo"><span>Nick</span><input id="rec-nick" type="text" maxlength="16" spellcheck="false"></label>
+          <label class="campo"><span>Senha nova</span><input id="rec-senha" type="password" maxlength="32" placeholder="8 letras ou números, no mínimo"></label>
+          <label class="campo"><span>Repita a senha nova</span><input id="rec-senha2" type="password" maxlength="32"></label>
+          <p id="rec-erro" class="erro" role="alert" hidden></p>
+          <button type="submit" class="btn-discord" id="rec-botao">Confirmar com o Discord</button>
+          <p class="dica">Não conectou o Discord? Escreva para contato.aslenrp@gmail.com</p>
+          <div class="login-links"><button type="button" class="link voltar-login">Voltar</button></div>
         </form>
       </div>
       <p class="rodape-login">A equipe do Aslen nunca pede a sua senha.</p>
@@ -87,7 +112,7 @@
     <!-- coluna da direita -->
     <aside class="lado">
       <section class="janela jogador">
-        <div class="janela-topo"><span class="pino"></span>JOGADOR<button id="btn-logout" class="link">sair</button></div>
+        <div class="janela-topo"><span class="pino"></span>JOGADOR<button id="btn-conta" class="link">minha conta</button><button id="btn-logout" class="link sair">sair</button></div>
         <div class="janela-corpo jogador-corpo">
           <div class="avatar sem-rosto" id="moldura" title="Crie o seu personagem no jogo para o rosto aparecer aqui">
             <img id="avatar" alt="" hidden><span class="interrogacao">?</span>
@@ -147,6 +172,65 @@
     </div>
   </div>
 
+  <!-- ============================ MINHA CONTA ============================ -->
+  <div id="conta-modal" class="modal" hidden>
+    <div class="janela modal-janela conta-janela" role="dialog" aria-label="Minha conta">
+      <div class="janela-topo"><span class="pino"></span>MINHA CONTA
+        <span class="conta-abas" id="conta-abas" hidden>
+          <button class="aba ativa" id="aba-minha">Minha</button><button class="aba" id="aba-todas">Contas dos jogadores</button>
+        </span>
+        <button class="link fechar" id="conta-fechar">fechar</button>
+      </div>
+
+      <div class="janela-corpo conta-corpo" id="conta-minha">
+        <p id="conta-aviso" class="aviso-conta" role="status" hidden></p>
+        <div class="bloco">
+          <div><b id="conta-nick">-</b><small id="conta-criada"></small></div>
+        </div>
+        <div class="bloco">
+          <div><b>Discord</b><small id="conta-discord">Serve para recuperar a senha se você esquecer.</small></div>
+          <button class="btn" id="conta-discord-botao">Conectar</button>
+        </div>
+        <div class="bloco">
+          <div><b>Senha</b><small>Ninguém da equipe consegue ver. A equipe nunca pede.</small></div>
+          <button class="btn" id="conta-senha-botao">Trocar</button>
+        </div>
+        <form class="gaveta" id="conta-senha-form" autocomplete="off" hidden>
+          <label class="campo"><span>Senha atual</span><input id="ts-atual" type="password" maxlength="32"></label>
+          <label class="campo"><span>Senha nova</span><input id="ts-nova" type="password" maxlength="32" placeholder="8 letras ou números, no mínimo"></label>
+          <label class="campo"><span>Repita a senha nova</span><input id="ts-nova2" type="password" maxlength="32"></label>
+          <div class="linha fim"><button type="submit" class="btn forte">Salvar a senha nova</button></div>
+        </form>
+        <div class="bloco">
+          <div><b>Meus dados</b><small>Tudo o que o Aslen guarda sobre você, em um arquivo.</small></div>
+          <button class="btn" id="conta-dados-botao">Ver meus dados</button>
+        </div>
+        <div class="bloco bloco-links"><a href="#" data-link="privacidade">Política de Privacidade</a><a href="#" data-link="termos">Termos de Uso</a><a href="#" data-link="regras">Regras</a><span>contato.aslenrp@gmail.com</span></div>
+        <div class="bloco perigo">
+          <div><b>Excluir minha conta</b><small>Apaga o personagem, os itens, o dinheiro e o login. Não tem volta.</small></div>
+          <button class="btn vermelho" id="conta-excluir-botao">Excluir</button>
+        </div>
+        <form class="gaveta perigo" id="conta-excluir-form" autocomplete="off" hidden>
+          <label class="campo"><span>Escreva o seu nick para confirmar</span><input id="ex-nick" type="text" maxlength="16" spellcheck="false"></label>
+          <label class="campo"><span>Sua senha</span><input id="ex-senha" type="password" maxlength="32"></label>
+          <div class="linha fim"><button type="button" class="btn" id="ex-cancelar">Cancelar</button><button type="submit" class="btn vermelho cheio">Excluir para sempre</button></div>
+        </form>
+      </div>
+
+      <div class="janela-corpo conta-corpo" id="conta-todas" hidden>
+        <p id="todas-aviso" class="aviso-conta" role="status" hidden></p>
+        <div class="todas-topo"><input id="todas-busca" type="text" placeholder="Procurar por nick ou personagem" spellcheck="false"><span id="todas-total"></span></div>
+        <div class="todas-lista" id="todas-lista"></div>
+        <form class="gaveta perigo" id="todas-form" autocomplete="off" hidden>
+          <p class="texto">Excluir a conta <b id="todas-alvo"></b>: apaga o personagem, os itens e o login. Não tem volta.</p>
+          <label class="campo"><span>Motivo (fica no registro)</span><input id="todas-motivo" type="text" maxlength="200"></label>
+          <label class="campo"><span>Escreva o nick da conta para confirmar</span><input id="todas-confirma" type="text" maxlength="16" spellcheck="false"></label>
+          <div class="linha fim"><button type="button" class="btn" id="todas-cancelar">Cancelar</button><button type="submit" class="btn vermelho cheio">Excluir para sempre</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- ============================ CARREGANDO ============================ -->
   <section id="carga" class="carga" hidden>
     <div class="carga-canto esq" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
@@ -163,5 +247,6 @@
 
   <script src="carga.js"></script>
   <script src="app.js"></script>
+  <script src="conta.js"></script>
 </body>
 </html>
