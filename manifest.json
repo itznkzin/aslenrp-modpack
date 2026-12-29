@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261227202517",
+  "version": "20261229185126",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.20.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.20.0.jar",
-      "sha1": "e45abe52794868b3d981c24fea8e26cb0cacc97d",
-      "size": 40111353,
+      "path": "mods/aslen-core-1.24.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.24.0.jar",
+      "sha1": "61f6f3a0bac98225734e71b58c0f2ca5f9f3f2ba",
+      "size": 41705435,
       "mode": "always"
     },
     {
@@ -989,6 +989,105 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.24.0",
+      "data": "29/12/2026",
+      "titulo": "Mãos à Obra",
+      "itens": [
+        "Carpinteiro, Coureiro e Joalheiro ganharam bancada própria: Banco de Carpinteiro, Bancada de Curtume e Bancada de Ourives",
+        "Cada peça é feita em três etapas, e a sua mão decide a raridade do arco, da armadura de couro e da joia",
+        "Mochila caprichada ganha uma fileira a mais, sela caprichada deixa o cavalo mais rápido e Cabo Firme ajuda o Ferreiro",
+        "Quem erra quase tudo perde a peça e recebe metade do material de volta",
+        "Quem já era do ofício recebe a bancada (ou o Canteiro) ao entrar",
+        "Minerador: Ler o Veio. Agachado, clique com o botão direito no minério e bata em cada nó da rachadura: o veio cai de uma vez",
+        "Fazendeiro: o Canteiro vale por 16 pés. Prepare, plante, pode e colha no ponto; a colheita vai de 1 a 5 estrelas",
+        "Colheita especial vale mais no Mercado e melhora o prato do Cozinheiro",
+        "Doze oficinas novas para alugar ao lado dos mestres e canteiros de aluguel em três cidades",
+        "Oficina em casa: peça na sua casa alugada, no menu TAB > Casa",
+        "Na casa alugada, o dono e quem divide a casa podem pôr e tirar os móveis do Carpinteiro. Ao sair, tudo volta para a mochila",
+        "Os móveis agora têm nome em português",
+        "Na cidade, dá para abrir bancada, forno e baú com qualquer coisa na mão",
+        "Ouro melhorado: armas, armaduras, escudo e arco ficam entre o aço e o diamante, e duram muito mais",
+        "Carvão Processado sai em 37 segundos: o carvão de um conjunto de aço leva 15 minutos, e não 72",
+        "Veneno arremessado em monstro cresce com o nível de quem joga e com a pureza da poção",
+        "O dano do anel e do amuleto diminuiu; vida, defesa e velocidade continuam iguais",
+        "Na cidade, consertar e pôr ametista na bigorna é só para quem alugou a forja. Coureiro e Carpinteiro também consertam na bancada deles",
+        "Forja, cozinha e laboratório em casa são só para quem tem a classe ou divide a casa com alguém que tem"
+      ]
+    },
+    {
+      "versao": "1.23.0",
+      "data": "29/12/2026",
+      "titulo": "O Grimório",
+      "itens": [
+        "Alquimia nova, em três passos: moer no Pilão, ferver no Caldeirão e encher os frascos, cada um com o seu acerto no tempo",
+        "Pureza de 1 a 5 estrelas: muda a força e a duração de cada poção, e a pura vale mais",
+        "Quem erra quase tudo na fervura estoura o caldeirão: fumaça roxa, metade das ervas perdida e uns segundos tonto",
+        "Grimório: o mestre ensina as primeiras receitas e as outras você descobre misturando ervas. Cada descoberta dá XP",
+        "Tônicos novos: Antídoto, Estanca-Sangue, Clareia-Mente, Tônico de Fôlego e Panaceia",
+        "Laboratórios para alugar nos mestres alquimistas, de Rovia a Micélia, e o Laboratório em casa na sua casa alugada",
+        "A Nkiru tem uma cabana ao norte da praça de Rovia, e a Porcina agora mora num cogumelo",
+        "Quem já era Alquimista ganha o Grimório com o que já sabia e um Pilão",
+        "As poções entraram no EMI: a receita aparece depois que você descobre",
+        "A bancada voltou a respeitar as classes: só fabrica quem tem a profissão e o nível da peça",
+        "Mochila: não dá mais para copiar o que está dentro, e o mestre não aceita mochila cheia",
+        "Os mestres levam primeiro o item mais simples, e não o raro ou o melhorado",
+        "Minério é só do Minerador: explosão e Toque Suave não tiram mais, e picareta errada não dá bônus",
+        "Arma de duas mãos aceita ametista e conserto; o Coureiro conserta couro e pele, e o Carpinteiro conserta arco de metal",
+        "Arcos de metal duram mais, escudo melhor poupa a barra de guarda e pele de lobo protege do frio",
+        "Forja em casa vem com a Fornalha de Tijolo",
+        "Jamil, Nhá Benta e Musgo também compram a colheita, com o dobro do limite por dia",
+        "A party do cozinheiro se serve na cozinha alugada, e prato com mais estrelas vale mais",
+        "Pescador: de vez em quando fisga peixe comum, o peixe rende mais filé e o limite de venda é de 25 por dia",
+        "A loja da Mizuki agora vende o que o alquimista usa: ervas, Pilão, frascos e pólvora"
+      ]
+    },
+    {
+      "versao": "1.22.0",
+      "data": "29/12/2026",
+      "titulo": "Escolha seu caminho",
+      "itens": [
+        "Árvore de habilidades no lugar dos espaços: 8 caminhos, e cada passo é um bônus ou uma habilidade de apertar",
+        "Espada → Duas Mãos, Adaga → Katana, Espada Curva → Rapiera, Machado de Batalha → Martelo, Lança → Foice, Tanque, Curandeiro e Arqueiro",
+        "Pontos a cada nível, e cada vez mais por nível. No 30 abre o segundo caminho. Resetar a árvore é de graça, mas leva metade dos pontos",
+        "Quem já jogava recebe os pontos do nível que tem e monta a árvore do zero",
+        "Sword Skills de volta no X e no C, sem gastar estamina, com habilidades novas de Lança e de Machado de Batalha",
+        "Arqueiro: arcos de madeira até cristalita e 8 tiros especiais. Curandeiro e Arqueiro não erram mais com espada",
+        "Mineração, Cultivo, Pesca, Herbalismo, Lenhador e Caça saíram das habilidades: o bônus agora é da classe que vive disso",
+        "Pescador é uma classe nova, aprendida com o Tião: brigue com o peixe e pegue 48 espécies, com raridade e peso",
+        "Varas e iscas do Pescador. O peixe dele vale mais e vira filé na tábua. Quem não é da classe pesca como sempre",
+        "Cozinhas para alugar no andar de cima dos mestres cozinheiros, e casa nova para a Mama Zuri em Rovia",
+        "Cenoura e batata agora entram na Panela dentro da cidade, e agachado vai mais de uma por vez",
+        "EMI refeito: páginas de Alto-Forno, Bigorna, Conserto, Melhoria, Panela e Pesca, com a classe e o nível de cada receita. O que não se faz em Aslen saiu de lá",
+        "Tela de entrada nova: o título aparece, se aproxima e você atravessa para Aslen",
+        "Armas equilibradas entre si: martelo, machado e duas mãos batem mais, katana um pouco menos"
+      ]
+    },
+    {
+      "versao": "1.21.0",
+      "data": "29/12/2026",
+      "titulo": "Martelo e panela",
+      "itens": [
+        "Ferreiro agora faz armas e ferramentas; Armeiro faz armaduras e escudos. Quem já era das duas classes recomeça e escolhe de novo",
+        "Forja nova na bigorna: aqueça o minério no Alto-Forno, escolha a peça em TAB > Mundo > Forjar, dê 5 marteladas e encaixe o Cabo Reforçado",
+        "As marteladas decidem a raridade. Errar 4 das 5 racha o molde e devolve metade do metal",
+        "Minerador é uma classe nova, aprendida com a Graça, no Andar -1. Só ele quebra os minérios dos andares negativos",
+        "Nenhuma loja vende mais arma, armadura ou ferramenta de metal: tudo vem dos jogadores",
+        "Forjas para alugar no andar de cima dos ferreiros: Vila Inicial, Zumfut, Cidadela e Fornax",
+        "Casa alugada pode ganhar Forja (Alto-Forno e bigorna) e Cozinha (Fogão e Panela)",
+        "Duas armas novas: Lança e Machado de Batalha",
+        "Cozinha nova: corte, ponha na Panela, mexa, controle o fogo e tire no ponto. O prato ganha de 1 a 5 estrelas e a party se serve",
+        "O Guia tem uma aba só das Classes, e as classes saíram da criação de personagem",
+        "Movimentos novos: dash no Q com duas cargas, superpulo com Shift + Espaço, deslize e mergulho refeitos",
+        "A sede cai na metade do ritmo, e há bebedouros nas capitais e nas vilas",
+        "Acampamento do Portão antes da torre, com estrada até ela. A lápide de quem morre na torre fica lá",
+        "Chefes pedem party de 5, e a vida deles cresce com quem entrou",
+        "Morrer tira no máximo 2 níveis. Dá para abandonar missão, e ela paga pelo andar",
+        "Espadas de madeira e de pedra na loja da Marta",
+        "Quem cai da conexão tem 5 minutos para voltar sem perder a party",
+        "Menus só funcionam depois do login, e dezenas de bugs dos testes foram corrigidos"
+      ]
+    },
     {
       "versao": "1.20.0",
       "data": "27/12/2026",
