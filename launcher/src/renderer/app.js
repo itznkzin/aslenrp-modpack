@@ -39,10 +39,39 @@ function setNick(nick) {
   atualizarRosto(nick);
 }
 
+/** Corta as sobras transparentes em volta do rosto, para ele encher a moldura (um cabelo alto continua cabendo inteiro). */
+function enquadrarRosto(src) {
+  return new Promise((ok) => {
+    const im = new Image();
+    im.onerror = () => ok(src);
+    im.onload = () => {
+      try {
+        const L = im.naturalWidth, A = im.naturalHeight, tela = document.createElement('canvas');
+        tela.width = L; tela.height = A;
+        const c = tela.getContext('2d', { willReadFrequently: true });
+        c.drawImage(im, 0, 0);
+        const d = c.getImageData(0, 0, L, A).data;
+        let x0 = L, y0 = A, x1 = -1, y1 = -1;
+        for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) if (d[(y * L + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 < x0) return ok(src);
+        // quadrado encostado no queixo e centrado no rosto; 1 pixel para dentro some com a borda meio transparente
+        const lado = Math.max(x1 - x0 + 1, y1 - y0 + 1) - 2, x = (x0 + x1 + 1 - lado) / 2, y = y1 - lado;
+        const fim = document.createElement('canvas');
+        fim.width = fim.height = 256;
+        const f = fim.getContext('2d');
+        f.imageSmoothingQuality = 'high';
+        f.drawImage(tela, x, y, lado, lado, 0, 0, 256, 256);
+        ok(fim.toDataURL());
+      } catch { ok(src); }
+    };
+    im.src = src;
+  });
+}
+
 /** O rosto do personagem (o jogo grava a imagem); quem ainda não criou vê a moldura com a interrogação. */
 async function atualizarRosto(nick) {
   let img = null;
-  try { img = await window.launcher.rosto(nick); } catch { /* fica a interrogação */ }
+  try { img = await window.launcher.rosto(nick); if (img) img = await enquadrarRosto(img); } catch { /* fica a interrogação */ }
   if (nick !== $('player-nick').textContent) return;   // trocou de conta enquanto lia
   const avatar = $('avatar'), moldura = $('moldura');
   if (img) avatar.src = img; else avatar.removeAttribute('src');

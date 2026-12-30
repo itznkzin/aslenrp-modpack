@@ -1,6 +1,6 @@
 {
   "name": "Aslen RP",
-  "version": "20261229205936",
+  "version": "20261229223011",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
@@ -806,7 +806,7 @@
     }
   ],
   "launcher": {
-    "version": "0.8.0",
+    "version": "0.8.1",
     "files": [
       {
         "path": "src/config.js",
@@ -900,8 +900,8 @@
       },
       {
         "path": "src/renderer/app.js",
-        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.0/src/renderer/app.js.zip",
-        "sha1": "f5edab27f87c7be59dfd3e9a35e7556f587902b2"
+        "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/launcher-dl/0.8.1/src/renderer/app.js.zip",
+        "sha1": "c904d6a2922c765acdfacdcd62f821854a31bd33"
       },
       {
         "path": "src/renderer/Inter-Light.woff",
