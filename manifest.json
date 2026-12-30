@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261229185126",
+  "version": "20261229205936",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.24.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.24.0.jar",
-      "sha1": "61f6f3a0bac98225734e71b58c0f2ca5f9f3f2ba",
-      "size": 41705435,
+      "path": "mods/aslen-core-1.25.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.25.0.jar",
+      "sha1": "fe04f6c05e5a20b6073f42139c721def6d0fb0db",
+      "size": 41796782,
       "mode": "always"
     },
     {
@@ -989,6 +989,22 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.25.0",
+      "data": "29/12/2026",
+      "titulo": "A nova guilda",
+      "itens": [
+        "Guilda refeita: mural com recado, membros com nível e última vez online, banco com ranking, mapa do território e escolha de emblema e cor",
+        "O personagem começa com a arma do caminho escolhido, de pedra; Arqueiro e Curandeiro também levam uma espada",
+        "A arma equipada aparece ao lado da hotbar, guardada ou na mão",
+        "Minigames das profissões e a pesca ficaram mais difíceis",
+        "O martelo da forja gasta a cada martelada",
+        "Status com os nomes por extenso e a explicação de cada atributo",
+        "Bebedouro novo: um chafariz de quatro bicas, nas cores de cada andar",
+        "O Caldeirão de Alquimia aparece no EMI, e os mestres dizem de onde sai cada item que falta",
+        "Corrigido: Manto do Viajante que não saía e escondia o cabelo, braço solto no menu E e NPCs que viravam a cabeça para trás"
+      ]
+    },
     {
       "versao": "1.24.0",
       "data": "29/12/2026",
