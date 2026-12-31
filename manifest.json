@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261230192536",
+  "version": "20261230220532",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.30.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.30.0.jar",
-      "sha1": "291413ebc27723007e43d8e86e288491c5c5c19f",
-      "size": 43165339,
+      "path": "mods/aslen-core-1.31.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.31.0.jar",
+      "sha1": "b0caf98866cb523cfd09484ae35b23945be98cd2",
+      "size": 43190411,
       "mode": "always"
     },
     {
@@ -989,6 +989,24 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.31.0",
+      "data": "30/12/2026",
+      "titulo": "Hotbar nova, menu no E e cursor vermelho",
+      "itens": [
+        "A hotbar mostra só o que você colocou nela, mais um espaço vazio para continuar coletando. O que você pega vai direto para os Itens",
+        "Para pôr na hotbar: E > Personagem > Itens, clique no item e escolha a tecla de 1 a 9. Para tirar, o botão Tirar na aba Hotbar",
+        "O menu agora abre no E, sempre pelo começo, e o TAB voltou a mostrar os jogadores online",
+        "Com a arma na mão, o círculo dela esvazia conforme a durabilidade",
+        "O deslize não interrompe mais a corrida, e correr gasta um pouquinho de estamina",
+        "Mais javalis e trembling cows durante o dia, no Andar 1",
+        "Carvão: qualquer jogador pode minerar, também no subsolo. Os outros minérios continuam só do Minerador",
+        "Quem mata outro jogador fica com o cursor vermelho por 24 horas",
+        "Aviso embaixo da vida quando há pontos de habilidade para gastar",
+        "Casas: lareira acesa, fornalha e defumador apagados e baú virado para dentro",
+        "Corrigidos o ícone de voz com \"aperte para falar\" e o texto dos manuais em cima do desenho"
+      ]
+    },
     {
       "versao": "1.30.0",
       "data": "30/12/2026",
