@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261229223011",
+  "version": "20261230192536",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.25.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.25.0.jar",
-      "sha1": "fe04f6c05e5a20b6073f42139c721def6d0fb0db",
-      "size": 41796782,
+      "path": "mods/aslen-core-1.30.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.30.0.jar",
+      "sha1": "291413ebc27723007e43d8e86e288491c5c5c19f",
+      "size": 43165339,
       "mode": "always"
     },
     {
@@ -989,6 +989,68 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.30.0",
+      "data": "30/12/2026",
+      "titulo": "Doenças, machucados e a profissão de Médico",
+      "itens": [
+        "15 doenças e machucados: perna quebrada em queda alta, resfriado no frio, queimadura na lava, e males próprios dos andares 6, 9, 11 e 14. Nenhum mata",
+        "Um ícone ao lado da vida mostra o que você tem; clique nele no menu do personagem para ver o que faz e como tratar",
+        "Nova profissão: Médico. Aprenda com a Íris, na Enfermaria da Vila Inicial. Ele faz talas e curativos, examina com o Estojo e levanta mais rápido quem caiu",
+        "O Alquimista ganhou 8 remédios no Caldeirão, um para cada doença",
+        "Enfermaria na capital de todos os andares, marcada no mapa: trata tudo na hora, por Aslen",
+        "Bandagem: devolve vida fora de combate"
+      ]
+    },
+    {
+      "versao": "1.29.0",
+      "data": "30/12/2026",
+      "titulo": "Cidades com vida",
+      "itens": [
+        "Os moradores comuns agora andam pelas ruas das capitais e das vilas, cada um do seu jeito: guardas em ronda, crianças aos pulinhos, idosos com calma e feridos mancando",
+        "Quem mora dentro de casa sai pela porta e volta depois",
+        "Chegue perto ou fale com um morador e ele para. Quem dá missão, vende ou ensina profissão continua no lugar de sempre"
+      ]
+    },
+    {
+      "versao": "1.28.1",
+      "data": "30/12/2026",
+      "titulo": "Campos, terrenos de guilda e modo edição",
+      "itens": [
+        "Modo aventura em todos os andares de cima: gravetos e pedrinhas se pegam no chão, 4 pedrinhas viram 1 pedra, e as ferramentas de madeira acabaram",
+        "Nestor, o Lenhador, vende madeira no mercado da Vila Inicial; o mercador de cada capital vende a madeira da região",
+        "10 campos e 4 estufas espalhados por cada andar (menos no 14 e no 19): 3 campos e 1 estufa são de todos, os outros se alugam na placa, por semana. Cada jogador pode ter 1 campo, e o Fazendeiro também 1 estufa",
+        "5 terrenos de 30 x 30 por andar para as guildas alugarem e construírem (1 por guilda); a construção fica guardada se o aluguel acabar",
+        "O que você aluga aparece em azul no mapa: a casa, o campo, a estufa e o terreno da guilda",
+        "Fogueira de acampamento: queima 5 minutos, apaga e se quebra em cacos de luz",
+        "Modo edição da casa: mude os móveis de lugar, compre cama, bancada e baú no catálogo e use os móveis dos Carpinteiros e os tapetes dos Coureiros",
+        "Validade das comidas: cada uma dura alguns dias de verdade; o frio e a Caixa de Gelo conservam, e a que vence vira adubo"
+      ]
+    },
+    {
+      "versao": "1.27.0",
+      "data": "30/12/2026",
+      "titulo": "Capas, acessórios e o rastro da espada",
+      "itens": [
+        "Capa, acessório, lampião e roupa agora têm espaço próprio no menu do personagem; a roupa fica por cima da armadura, que continua protegendo",
+        "Lampião na cintura: pendure e ele ilumina em volta de você",
+        "8 acessórios novos (máscaras, óculos, tapa-olho, laço, cachecol e flor) e 4 mantos, com a Fátima, a Celina e a Penumbra",
+        "Rastro novo nas armas: segue a lâmina em cada golpe do combo, na cor do metal",
+        "Cosméticos ganharam categoria própria na lista de itens"
+      ]
+    },
+    {
+      "versao": "1.26.0",
+      "data": "30/12/2026",
+      "titulo": "Frio, calor e estações",
+      "itens": [
+        "Estações do ano: cada uma dura 7 dias de verdade e muda a paisagem dos andares, com neve no inverno e folhas caindo no outono",
+        "Cada plantação tem a sua época; fora dela só cresce em estufa, com vidro por cima. A estação aparece no menu do personagem > Mundo",
+        "Frio: vista couro ou pele de lobo, ou fique perto de uma fogueira",
+        "Calor: no deserto a armadura de metal esquenta; procure sombra, beba água ou use couro",
+        "Colheita fora de época vale 25% a mais no Mercado e com os mestres da roça"
+      ]
+    },
     {
       "versao": "1.25.0",
       "data": "29/12/2026",
