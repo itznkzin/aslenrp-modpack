@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261230220532",
+  "version": "20261230230721",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.31.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.31.0.jar",
-      "sha1": "b0caf98866cb523cfd09484ae35b23945be98cd2",
-      "size": 43190411,
+      "path": "mods/aslen-core-1.32.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.32.0.jar",
+      "sha1": "f96c956882205d1e3809aff14737816f39b82d81",
+      "size": 43211939,
       "mode": "always"
     },
     {
@@ -989,6 +989,24 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.32.0",
+      "data": "30/12/2026",
+      "titulo": "Todo mundo minera, comida na feirinha e o Armeiro da vila",
+      "itens": [
+        "A classe Minerador acabou: qualquer jogador tira qualquer minério do subsolo, com a picareta certa. Quem era Minerador recebe de volta o que entregou aos mestres e fica livre para escolher outra classe",
+        "Dalva, a Quitandeira: a barraca amarela da feirinha da Vila Inicial vende só comida, a preço justo",
+        "Gregório, o Armeiro, agora atende separado do Ferreiro, na mesma casa-forja",
+        "Cabos: peça de cobre usa o Cabo de Palha (o antigo Graveto Reforçado), de ferro usa o de cobre, de ouro o de ferro, de aço o de ouro, e o resto o de aço",
+        "O metal aquecido esfria 5 minutos depois de sair do Alto-Forno e volta a ser minério bruto",
+        "O nível dos monstros aparece ao lado do nome",
+        "O círculo dourado da hotbar mostra a durabilidade das ferramentas também, e os números das teclas podem ser desligados em Ajustar HUD",
+        "A linha DUR saiu do painel de vida, e a aba Equipamentos voltou ao menu do E",
+        "Microfone azul só quando você está falando; calado, fica só o ícone cinza",
+        "Depois do deslize você continua correndo na hora. Correr gasta 2 de estamina por segundo",
+        "O cursor vermelho de quem mata outro jogador dura 15 dias"
+      ]
+    },
     {
       "versao": "1.31.0",
       "data": "30/12/2026",
