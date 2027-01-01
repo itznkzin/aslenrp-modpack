@@ -1,16 +1,16 @@
 {
   "name": "Aslen RP",
-  "version": "20261230230721",
+  "version": "20270101125200",
   "server": "dismissed-corey.tun.ply.gg",
   "strictFolders": [
     "mods"
   ],
   "files": [
     {
-      "path": "mods/aslen-core-1.32.0.jar",
-      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.32.0.jar",
-      "sha1": "f96c956882205d1e3809aff14737816f39b82d81",
-      "size": 43211939,
+      "path": "mods/aslen-core-1.34.0.jar",
+      "url": "https://raw.githubusercontent.com/itznkzin/aslenrp-modpack/main/mods/aslen-core-1.34.0.jar",
+      "sha1": "2456591130492317fb6809b3435d5c9aaace6789",
+      "size": 43657979,
       "mode": "always"
     },
     {
@@ -989,6 +989,31 @@
     }
   ],
   "changelog": [
+    {
+      "versao": "1.34.0",
+      "data": "01/01/2027",
+      "titulo": "Dungeons e torres em labirinto, e uma árvore de habilidades para cada arma",
+      "itens": [
+        "As 40 dungeons agora são labirintos, cada uma com o seu tema: ache o guardião, pegue a chave e abra o portão do chefe. Tem armadilha, emboscada, passagem secreta e baú. O mapa aparece na tecla M, conforme o grupo anda",
+        "As 20 torres dos chefes têm pisos em labirinto até a arena: 2 até o Andar 10 e 3 do 11 em diante. Cada torre combina com o seu andar",
+        "Árvore de habilidades nova: uma para cada arma. Os pontos vêm da maestria, que sobe batendo em monstro com a arma, e as habilidades têm ranks e melhorias",
+        "Segunda arma no nível 30, e empunhadura dupla para quem usa espada de uma mão",
+        "Tela de level up nova, e dá para entregar um item direto para quem está do seu lado",
+        "Curandeiro e tanque recebem a mesma parte da experiência que os outros do grupo",
+        "A armadura gasta bem menos: 1 por golpe. O conserto no ferreiro ficou mais barato, e as armas de pedra, cobre e ferro duram mais",
+        "O chefe não sai mais da arena nem entra na parede. Quem cai da arena durante a luta volta para ela",
+        "A vida dos chefes foi acertada, para a luta não acabar em poucos segundos",
+        "Cada baú de labirinto só pode ser aberto uma vez por dia por pessoa",
+        "Nas minas, baú, bancada e fornalha que você colocar só abrem para você, a sua party e a sua guilda",
+        "Casas: a porta dupla tranca inteira, e o que não cabe na bolsa ao desalugar fica guardado até você abrir espaço",
+        "Guildas: o terreno fica livre quando a guilda acaba, e quem é de fora não mexe em nada dentro dele",
+        "Armas mais equilibradas: o Martelo Gigante deixou de bater 50% acima das outras, e as habilidades da Katana e da Espada Curva ficaram mais fortes",
+        "Cada ponto de Vitalidade agora dá 0,5 de vida (era 0,2)",
+        "Correr gasta metade da fome",
+        "Campos e estufas ficaram bem mais baratos nos andares altos: o campo vai de 30 a 125 Aslen por semana (ia até 1.170), e a estufa de 50 a 240",
+        "Mais de cem acertos em textos, lojas, missões, campos e profissões"
+      ]
+    },
     {
       "versao": "1.32.0",
       "data": "30/12/2026",
